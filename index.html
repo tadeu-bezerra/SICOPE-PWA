@@ -337,7 +337,7 @@ function vLogin(){
  const opts=[['PLAN','Planejamento','Chefe do Planejamento','icPLAN'],['BASE','Base Niterói','Chefe de Plantão · Turma C','icBASE'],['VTR','VTR (tablet fixo)','Policial · Base Niterói','icVTR'],['CEC','CECOPEN','Chefe de Plantão do CECOPEN','icCEC'],['SUP','Supervisão','Superintendente · Subsecretário · Chefe de Base','icSUP']];
  const sel=U.loginSel||'BASE';
  return `<div class="login"><div class="l" aria-hidden="true"><img src="${IMG.hero}" alt=""></div><div class="r"><div class="lcard">
- <div class="brand"><b>SICOPE</b><i></i><span>SISTEMA DE<br>CONTROLE<br>OPERACIONAL<br>DE ESCOLTA</span></div>
+ <img src="img/logo-sicope.png" alt="" style="width:120px;height:120px;align-self:center;border-radius:26px;box-shadow:0 0 28px rgba(34,211,238,.45)"><div class="brand"><b>SICOPE</b><i></i><span>SISTEMA DE<br>CONTROLE<br>OPERACIONAL<br>DE ESCOLTA</span></div>
  <div style="font-size:12px;font-weight:800;letter-spacing:1.2px;color:#22D3EE">PROTÓTIPO NAVEGÁVEL · SEM LOGIN REAL · DADOS FICTÍCIOS</div>
  <div class="col" style="gap:8px">${opts.map(o=>`<button class="pf" data-a="loginSel" data-x="${o[0]}" aria-pressed="${sel===o[0]}"><img src="${IMG[o[3]]}" alt=""><span class="col" style="gap:0"><b style="font-size:16px">${o[1]}</b><span style="font-size:13px;color:#C7D1E0">${o[2]}</span></span></button>`).join('')}</div>
  ${sel==='VTR'?`<label class="f" style="color:#C7D1E0">Viatura deste tablet<select id="lvtr" class="inp">${opt(VTRS.filter(v=>v.base==='NIT').map(v=>[v.id,'VTR '+v.id+' · '+v.tipo+' · '+v.cap]),U.vtr)}</select></label>`:''}
