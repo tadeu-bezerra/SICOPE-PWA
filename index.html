@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SICOPE 1.0</title>
+<meta name="description" content="Protótipo navegável do SICOPE 1.0 (dados fictícios).">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04122A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SICOPE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: ferramenta operacional da Polícia Penal, tablet em viatura e desktop
+   IDEA o próprio SICOPE no estilo da prancheta (Glide): fundo de circuitos, trilho lateral, cartões de vidro
+   PICTURE as telas reais de cada módulo funcionando com dados fictícios do piloto Niterói
+   COLOUR fundo #050D1C, tinta #F2F6FB, amarelo #F5B700 (ação), ciano #22D3EE, cor por módulo
+   TYPE Inter 400–900
+   LAYOUT trilho 112px + conteúdo; abaixo de 760px o trilho vira barra superior */
+:root{color-scheme:dark;--bg:#050D1C;--panel:rgba(10,28,54,.88);--panel2:rgba(6,16,32,.85);--line:rgba(56,189,248,.28);--line2:#2D4D7C;--ink:#F2F6FB;--mut:#B6C3D6;--soft:#13315C;--field:#07152A;--rail:rgba(3,11,23,.8);--hd:rgba(10,28,54,.88);--acc:#53B1FD;--yel:#F5B700;--navy:#0B1F3A}
+.claro{color-scheme:light;--bg:#E6ECF3;--panel:rgba(255,255,255,.94);--panel2:#EEF2F7;--line:#C9D4E2;--line2:#B5C3D6;--ink:#0B1F3A;--mut:#475467;--soft:#DCE6F2;--field:#FFFFFF;--rail:rgba(255,255,255,.9);--hd:rgba(255,255,255,.92)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#050D1C}
+body{font:15px/1.45 Inter,system-ui,sans-serif;color:#F2F6FB;overflow-x:clip}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F5B700;outline-offset:2px}
+#app{min-height:100vh}
+.wall{min-height:100vh;background-color:var(--bg);background-size:cover;background-position:center bottom;background-attachment:fixed;color:var(--ink)}
+.claro.wall{background-image:radial-gradient(circle at 20% 10%,#F4F7FB 0,#E6ECF3 60%,#D9E2EE 100%)!important}
+.shell{display:flex;min-height:100vh}
+.rail{flex:0 0 112px;background:var(--rail);backdrop-filter:blur(6px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px;padding:16px 10px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.rail .logo{display:flex;justify-content:center;padding:2px 0 12px;border:0;background:none}
+.rail .logo img{width:70px;height:70px;border-radius:18px;object-fit:cover;box-shadow:0 0 0 2px rgba(34,211,238,.45),0 0 18px rgba(34,211,238,.45);background:#0B1F3A}
+.nav{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:14px;color:var(--mut);background:none;border:0;font-size:13px;font-weight:700;text-align:center}
+.nav:hover{background:rgba(56,189,248,.18);color:var(--ink)}
+.nav[aria-current=page]{background:#F5B700;color:#0B1F3A}
+.nav svg{width:26px;height:26px}
+.badge{position:absolute;top:4px;right:14px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#D92D20;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.body{flex:1 1 auto;display:flex;flex-direction:column}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 26px;background:var(--hd);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:1.4px}
+.hd h1{margin:0;font-size:25px;font-weight:800;line-height:1.15}
+.chip{padding:7px 12px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;background:var(--soft);color:var(--mut)}
+.on{background:#053321;color:#6CE9A6}
+.claro .on{background:#D1FADF;color:#05603A}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 26px;font-size:14px;font-weight:700}
+.strip.V{background:#7A1E16;color:#FFE4E1;border-left:7px solid #F04438}
+.strip.A{background:#F5B700;color:#0B1F3A;border-left:7px solid #93370D}
+.strip.G{background:#3E1C96;color:#EBE9FE;border-left:7px solid #9B8AFB}
+.tag{padding:3px 9px;border-radius:7px;font-size:12px;font-weight:900;letter-spacing:.4px;background:rgba(0,0,0,.25)}
+main{flex:1 1 auto;padding:20px 26px 32px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(2,8,20,.18)}
+.pad{padding:16px 18px}
+h2{margin:0;font-size:19px;font-weight:800}
+h3{margin:0;font-size:16px;font-weight:800}
+.mut{color:var(--mut)}
+.sm{font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.col{display:flex;flex-direction:column;gap:10px}
+.grow{flex:1 1 auto}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.two{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.two>.a{flex:1.7 1 460px}.two>.b{flex:1 1 300px}
+.btn{height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.y{background:#F5B700;border-color:#F5B700;color:#0B1F3A}
+.btn.c{background:linear-gradient(90deg,#06B6D4,#22D3EE);border:0;color:#04122A;box-shadow:0 0 22px rgba(34,211,238,.4)}
+.btn.r{background:#D92D20;border-color:#D92D20;color:#fff}
+.btn.b{background:#1570EF;border-color:#1570EF;color:#fff}
+.btn.g{background:#0E9384;border-color:#0E9384;color:#fff}
+.btn.p{background:#6941C6;border-color:#6941C6;color:#fff}
+.btn.n{background:#0B1F3A;border-color:#0B1F3A;color:#fff}
+.btn.big{height:64px;font-size:19px;border-radius:16px;letter-spacing:.5px}
+.btn.sm{height:38px;font-size:13px;padding:0 12px;border-radius:10px}
+.stat{padding:14px 16px;display:flex;flex-direction:column;gap:2px;border-top:5px solid var(--c,#0E9384)}
+.stat b{font-size:30px;font-weight:800;line-height:1.1}
+.stat span{font-size:13.5px;font-weight:700;color:var(--mut)}
+.st{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
+tr.sel td{background:rgba(245,183,0,.14)}
+.it{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:16px;background:var(--panel2);border:3px solid transparent;color:var(--ink);text-align:left;width:100%}
+.it[aria-pressed=true]{border-color:#F5B700;background:var(--soft)}
+.it img{width:78px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#0B1F3A}
+.box{width:28px;height:28px;flex-shrink:0;border-radius:8px;border:2px solid #5A7298;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0B1F3A}
+.it[aria-pressed=true] .box{background:#F5B700;border-color:#F5B700}
+.it .st{white-space:normal;text-align:center;max-width:118px;flex-shrink:0}
+.flag{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:6px;background:#F5B700;color:#0B1F3A}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.f input,.f select,.f textarea,.inp{height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font-size:15px}
+.f textarea,textarea.inp{height:auto;min-height:74px;padding:10px 12px;line-height:1.4;resize:vertical}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line2);background:var(--panel);color:var(--mut);font-weight:800;font-size:13.5px}
+.tab[aria-pressed=true]{background:#F5B700;border-color:#F5B700;color:#0B1F3A}
+.tile{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--panel);border:2px solid var(--line);color:var(--ink);text-align:left;padding:0}
+.tile[aria-pressed=true]{border-color:#F5B700;box-shadow:0 0 0 2px #F5B700}
+.tile img{width:100%;height:96px;object-fit:cover;display:block;background:#0B1F3A}
+.tile span{padding:10px 12px;display:flex;flex-direction:column;gap:1px}
+.ok{padding:10px 14px;border-radius:12px;background:#053321;color:#A6F4C5;font-weight:700;font-size:14px}
+.claro .ok{background:#D1FADF;color:#05603A}
+.warn{padding:10px 14px;border-radius:12px;background:rgba(122,46,14,.85);color:#FEDF89;font-weight:700;font-size:14px}
+.claro .warn{background:#FEF0C7;color:#7A2E0E}
+.notice{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c,#F5B700)}
+.hero{border-radius:24px;overflow:hidden;display:flex;flex-wrap:wrap;background:linear-gradient(135deg,#061229 0%,#0A2A4F 60%,#06324A 100%);box-shadow:0 0 0 1px rgba(34,211,238,.35),0 10px 40px rgba(6,18,41,.45);color:#fff}
+.hero .pic{flex:1 1 260px;padding:22px;display:flex;align-items:center;justify-content:center}
+.hero .pic img{width:100%;max-width:300px;aspect-ratio:1;border-radius:28px;object-fit:cover;box-shadow:0 0 0 2px rgba(34,211,238,.5),0 0 40px rgba(34,211,238,.35);background:#0B1F3A}
+.hero .txt{flex:1.3 1 320px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.hero .txt p{margin:0;color:#C7D1E0;line-height:1.5}
+.hero .mini{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(34,211,238,.25)}
+.hero .mini b{font-size:24px;display:block}
+.hero .mini span{font-size:12.5px;color:#9FB0C8;font-weight:600}
+.map{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:#0B1F3A}
+.map>img{width:100%;height:100%;object-fit:cover;display:block}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.pin b{padding:3px 8px;border-radius:8px;font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.pin i{width:12px;height:12px;border-radius:50%;border:2px solid #fff}
+.pin.pulse i{animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;padding:4px}
+.bub{max-width:78%;padding:9px 12px;border-radius:14px;background:var(--soft);font-size:14.5px}
+.bub.me{align-self:flex-end;background:#1570EF;color:#fff}
+.bub small{display:block;font-size:11.5px;opacity:.75;margin-bottom:2px;font-weight:700}
+.bub.sys{align-self:center;background:transparent;border:1px dashed var(--line2);color:var(--mut);font-size:13px}
+.conv{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:0;background:none;color:var(--ink);text-align:left;width:100%}
+.conv[aria-pressed=true]{background:var(--soft)}
+.conv img{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#0B1F3A}
+.dot{width:10px;height:10px;border-radius:5px;background:#0E9384;flex-shrink:0}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(2,8,20,.66);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.dlg{width:640px;max-width:100%;max-height:92vh;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;border-radius:20px;background:var(--panel);border:2px solid var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.dlg.wide{width:900px}
+.claro .dlg{background:#fff}
+/* tampa */
+.lidwrap{display:flex;justify-content:center;padding:6px 0 14px}
+.lid{position:relative;width:620px;max-width:100%;aspect-ratio:880/310;user-select:none;-webkit-user-select:none}
+.lid img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.lid.segurando img{filter:drop-shadow(0 0 10px rgba(34,211,238,.75)) brightness(1.08)}
+.lid.toque{animation:shake .35s linear 1}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.glass{position:absolute;left:4%;right:4%;top:8%;bottom:4%;border:0;border-radius:24px;background:transparent;padding:0;touch-action:none;-webkit-touch-callout:none}
+.prog{position:absolute;left:32.6%;top:84.6%;height:1.6%;width:0;max-width:34%;border-radius:3px;background:#22D3EE;box-shadow:0 0 8px #22D3EE;pointer-events:none}
+.lid.segurando .prog{animation:fill 3s linear forwards}
+@keyframes fill{to{width:34%}}
+.hit{position:absolute;top:41%;height:30%;width:35%;border:0;border-radius:14px;background:transparent;padding:0}
+.hit:hover{box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.lidtxt{position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-size:12.5px;font-weight:800;color:#C7D1E0;pointer-events:none}
+.lid.aberta .glass,.lid.aberta .prog{display:none}
+.lid:not(.aberta) .hit{display:none}
+/* roteiro */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;height:52px;padding:0 18px;border-radius:999px;border:0;background:#22D3EE;color:#04122A;font-weight:900;box-shadow:0 6px 24px rgba(34,211,238,.45)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;z-index:45;background:#071833;border-left:2px solid #22D3EE;color:#F2F6FB;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.stp{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(255,255,255,.05)}
+.stp .n{width:28px;height:28px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;background:#1B3558;color:#C7D1E0;font-size:13px}
+.stp.done .n{background:#12B76A;color:#fff}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:max(14px,env(safe-area-inset-top,0px));z-index:60;max-width:min(560px,92vw);padding:12px 18px;border-radius:14px;background:#053321;color:#A6F4C5;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.45);border:1px solid #12B76A}
+/* login */
+.login{min-height:100vh;display:flex;flex-wrap:wrap;background:radial-gradient(circle at 20% 30%,#0A3358 0%,#04122A 55%,#020A18 100%);color:#fff}
+.login .l{flex:1 1 420px;min-height:300px;position:relative;overflow:hidden}
+.login .l img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.login .l::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,42,0) 55%,rgba(4,18,42,.92) 100%)}
+.login .r{flex:1 1 460px;display:flex;align-items:center;justify-content:center;padding:28px max(16px,4vw)}
+.lcard{width:100%;max-width:580px;padding:30px;border-radius:28px;background:linear-gradient(160deg,rgba(14,60,96,.55),rgba(4,18,42,.72));border:1.5px solid rgba(34,211,238,.6);box-shadow:0 0 30px rgba(34,211,238,.25);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:16px;justify-content:center;padding-bottom:4px}
+.brand b{font-size:54px;font-weight:900;letter-spacing:1px;line-height:1}
+.brand i{width:3px;align-self:stretch;background:#22D3EE;border-radius:2px}
+.brand span{font-size:14px;font-weight:600;line-height:1.25;letter-spacing:.5px}
+.pf{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(199,209,224,.35);background:rgba(4,18,42,.55);color:#E4ECF5;text-align:left;width:100%}
+.pf[aria-pressed=true]{border-color:#22D3EE;background:rgba(34,211,238,.16)}
+.pf img{width:44px;height:44px;border-radius:12px;object-fit:cover;background:#0B1F3A}
+@media (max-width:760px){
+.shell{flex-direction:column}
+.rail{position:static;height:auto;flex:0 0 auto;flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
+.rail .logo{padding:0 6px 0 0}.rail .logo img{width:48px;height:48px}
+.nav{min-width:78px}
+.hd,main,.strip{padding-left:16px;padding-right:16px}
+.brand b{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){.pin.pulse i,.lid.toque,.lid.segurando .prog{animation:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+{
+/* ===== Imagens (arte da prancheta rev. 7) ===== */
+const IMG={bg:'img/4f28ec142c1b7d4c2b2f62422acf816d.svg',hero:'img/7bfb804ccf00a3b2e6f3d5e90520ff15.jpg',icPLAN:'img/e139ab133b72981eb7894cc0c3e620f8.jpg',icCEC:'img/073dab24c28d2a4c52bc5ce7db80f741.jpg',icVTR:'img/050bed26d6f49d0e2ce557e2ca7e9172.jpg',icBASE:'img/d9dde5c2f0e1cb78621ed21a3cd732a1.jpg',icSUP:'img/6d8ac9f9c88a0e6ddb7018c05e8f57b8.jpg',mapa:'img/4c3393e176243065b98589df68272c8a.svg',lidF:'img/3b46623d446429425818769c0f5f561a.png',lidT:'img/1084ec79282643297fdf1b5063defba8.png',lidA:'img/2a728dbf17814cd8335b6811942d37eb.png',tOS:'img/423228eb30e4e1939371a035a0f312fb.svg',tCI:'img/ef0884c99bae1032bc17ebbd5819b1f2.svg',tEP:'img/f247b5ac615273c8b3e3fdd11381c78c.svg',tEM:'img/6e7999cd6ecbd33b7a54fc49086a1952.svg',tAA:'img/23e6847a01445fedfd073e6d6dc0da60.svg',iHosp:'img/ae396f8c4e69db2f5c92e98c3dac7d75.svg',iForum:'img/dca505c6e2d775d9314217a9d0e0e016.svg',iUnid:'img/d166273f487b262db8f23ec3f0de8e93.svg'};
+
+/* ===== Cadastros do piloto (listas_referencia_piloto.md) ===== */
+const BASES=[['GER','Gericinó'],['GRR','Grande Rio'],['NIT','Niterói'],['JAP','Japeri'],['MAG','Magé'],['CAM','Campos'],['ITA','Itaperuna'],['VLR','Volta Redonda']];
+const BN=Object.fromEntries(BASES);
+const UNID={SEPPENJP:'Unidade Prisional Patrícia Aciolli',SEPPENTD:'Unidade Prisional Thiago Telles',SEPPENFS:'Unidade Prisional Francisco Spargolli',SEPPENIP:'Unidade Prisional Ismael Sirielo',SEPPENCK:'Unidade Prisional Constantino Cokotos',SEPPENHR:'Hospital Prisional Psiquiátrico Henrique Roxo',SEPPENEC:'Unidade Prisional Edgar Costa'};
+const FORUNS=['Fórum São Gonçalo','Fórum Niterói','Fórum Capital','Fórum Duque de Caxias','Fórum Nova Iguaçu','Fórum Belford Roxo'];
+const HOSP={SEPPENHH:'Hospital Prisional Heitor Carrilho',SEPPENHA:'UPA Hamilton Agostinho'};
+const LOCAIS=[...Object.keys(UNID),...FORUNS,...Object.keys(HOSP)];
+const MOTIVOS=['Transferência','Audiência','Exame Médico','Emergência Médica','Atendimento Ambulatorial'];
+const PERIC=['BAIXA','MÉDIA','ALTA','ALTÍSSIMA'];
+const NR_MOT=['Desistência (termo assinado em papel)','Interno não apresentado pela Unidade','Audiência cancelada pelo Juízo','Sem condições de segurança','Outro'];
+const OCUP=['VTR VAZIA','VTR C/ PASSAGEIROS','VTR COMPLETA'];
+const VTRS=[
+ {id:'06-2590',tipo:'Ranger',cap:'até 6 internos',base:'NIT',x:74,y:63},
+ {id:'06-2600',tipo:'Ranger',cap:'6 internos',base:'NIT',x:77,y:57},
+ {id:'06-2695',tipo:'Sprinter',cap:'20 internos',base:'NIT',x:71,y:68},
+ {id:'06-2711',tipo:'Scudo',cap:'12 internos',base:'NIT',x:79,y:66},
+ {id:'01-1104',tipo:'Sprinter',cap:'20 internos',base:'GER',x:47,y:60},
+ {id:'02-1310',tipo:'Ranger',cap:'6 internos',base:'GRR',x:55,y:55},
+ {id:'05-1702',tipo:'Scudo',cap:'12 internos',base:'CAM',x:86,y:22},
+ {id:'08-1415',tipo:'Ranger',cap:'6 internos',base:'VLR',x:18,y:70}];
+const TIPOS={OS:'Ordem de Serviço',CI:'C.I. de Acautelamento',EP:'Extra-Pauta',RET:'Retorno de Acautelado',REC:'Recolhimento de Pauta',EM:'Emergência Médica',AA:'Atendimento Ambulatorial',RETIF:'Retificação'};
+const TSIG={OS:'OS',CI:'CI',EP:'Extra-Pauta',RET:'Retorno',REC:'Recolhimento',EM:'Emerg. Médica',AA:'Atend. Ambulatorial',RETIF:'Retificação'};
+const TIMG={OS:'tOS',CI:'tCI',EP:'tEP',RET:'tCI',REC:'tEP',EM:'tEM',AA:'tAA',RETIF:'tCI'};
+const ST={
+ 'Criado':['#344054','#D0D8E6','✎'],'Enviado':['#475467','#fff','↗'],'Pautado':['#6941C6','#fff','▤'],'Designado':['#0E7090','#fff','➔'],
+ 'Designação Recebida':['#2E90FA','#fff','✓'],'Em Andamento':['#1570EF','#fff','▶'],'Realizado':['#12B76A','#fff','✔'],
+ 'Encerrado':['#344054','#fff','■'],'Não Realizado':['#B54708','#fff','✕'],'Cancelado':['#B42318','#fff','⊘'],
+ 'Em Análise':['#7A5AF8','#fff','?'],'Retirado da Pauta':['#667085','#fff','↷']};
+const STLIST=Object.keys(ST);
+const ATIVOS=['Pautado','Designado','Designação Recebida','Em Andamento','Em Análise'];
+
+/* ===== Perfis ===== */
+const PERFIS={
+ PLAN:{nome:'Planejamento',quem:'Chefe do Planejamento · planej.exemplo01',cor:'#BDB4FE',eb:'PLANEJAMENTO',ini:'plantao'},
+ BASE:{nome:'Base Niterói',quem:'Chefe de Plantão · Turma C · 0000-27',cor:'#53B1FD',eb:'BASE OPERACIONAL · NITERÓI',ini:'plantao'},
+ VTR:{nome:'VTR (tablet)',quem:'Policial Exemplo 12',cor:'#F5B700',eb:'',ini:'plantao'},
+ CEC:{nome:'CECOPEN',quem:'Chefe de Plantão · CECOPEN · cecopen.exemplo45',cor:'#5FE9D0',eb:'CECOPEN · CENTRO DE COMUNICAÇÃO',ini:'plantao'},
+ SUP:{nome:'Supervisão',quem:'Superintendente de Operações · sup.exemplo03',cor:'#6CE9A6',eb:'SUPERVISÃO · SOMENTE LEITURA',ini:'painel'}};
+const NAVS={
+ PLAN:[['plantao','Plantão','clock'],['inicio','Início','home'],['criar','Criar','plus'],['documentos','Documentos','doc'],['diaria','Diária','cal'],['pedidos','Pedidos','inbox'],['mapa','Mapa','map']],
+ BASE:[['plantao','Plantão','clock'],['missoes','Missões','list'],['documentos','Documentos','doc'],['criar','Criar','plus'],['mapa','Mapa e alertas','map'],['chat','Mensagens','chat'],['diaria','Diária','cal']],
+ VTR:[['plantao','Plantão','clock'],['inicio','Início','home'],['missao','Missão','list'],['mensagem','Mensagem','mail'],['alertas','Alertas','tri']],
+ CEC:[['plantao','Plantão','clock'],['painel','Painel','grid'],['analises','Análises','search'],['criar','Criar','plus'],['mapa','Mapa','map'],['chat','Mensagens','mail']],
+ SUP:[['painel','Painel','grid'],['relatorios','Relatórios','doc'],['mapa','Mapa','map']]};
+const ICO={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',plus:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/>',doc:'<path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h8M9 17h6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',tri:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',grid:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',out:'<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',phone:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>'};
+const svg=(k,s)=>`<svg width="${s||26}" height="${s||26}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+
+/* ===== Utilidades ===== */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const fd=d=>d.slice(8,10)+'/'+d.slice(5,7);
+const fdl=d=>fd(d)+'/'+d.slice(0,4);
+const addDia=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const pad3=n=>n>999?String(n):String(n).padStart(3,'0');
+const locNome=c=>UNID[c]?c:(HOSP[c]?HOSP[c]:c);
+const locImg=c=>FORUNS.includes(c)?IMG.iForum:(HOSP[c]?IMG.iHosp:IMG.iUnid);
+const stTag=s=>{const m=ST[s]||['#475467','#fff','•'];return `<span class="st" style="background:${m[0]};color:${m[1]}">${m[2]} ${esc(s)}</span>`};
+const opt=(arr,v)=>arr.map(a=>{const k=Array.isArray(a)?a[0]:a,l=Array.isArray(a)?a[1]:a;return `<option value="${esc(k)}"${k===v?' selected':''}>${esc(l)}</option>`}).join('');
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+
+/* ===== Estado ===== */
+const KEY='sicope-mvp-proto-v1';
+let S,U={perfil:null,vtr:'06-2590',tela:{},sel:[],modal:null,toast:'',roteiro:false,lid:'fechada',filtro:{},conv:{},criar:null,fRSD:null};
+function seed(){
+ const dia='2026-12-04',ontem='2026-12-03';
+ const s={v:1,dia,seq:{OS:158,CI:41,RETIF:0,base:{GER:51,GRR:44,NIT:37,JAP:19,MAG:77,CAM:22,ITA:9,VLR:30}},docs:[],itens:[],pedidos:[],alertas:[],avisos:[],msgs:[],relatorios:[],diarias:[],tema:{},
+  pl:{PLAN:{st:'fechado'},CEC:{st:'fechado'},NIT:{st:'fechado',turma:'C'}},
+  vtr:{}, sipen:[]};
+ VTRS.forEach(v=>s.vtr[v.id]={pl:v.base==='NIT'?'fechado':'ativo',km:'',op:v.base!=='NIT'&&v.id!=='08-1415',kmIni:''});
+ let n=0;const id=()=> 'i'+(++n);let dn=0;const did=()=>'d'+(++dn);
+ const mk=(tipo,num,base,data,rows,st,extra)=>{const d=Object.assign({id:did(),tipo,num,base,data,estado:'Distribuído',recebido:st!=='Enviado',criadoPor:'Planejamento',criadoEm:'18:40',distEm:ontem+' 19:02',itens:[]},extra||{});
+  rows.forEach(r=>{const it={id:id(),doc:d.id,base,data,hora:r[0],interno:r[1],origem:r[2],destino:r[3],motivo:r[4],peric:r[5],status:r[6]||st,prev:null,vtr:r[7]||null,hist:[{st:'Enviado',por:'Planejamento',em:'19:02 de '+fd(ontem),de:'Distribuição'}],verif:null,nr:null,cancel:null,flags:[]};
+   if(it.status!=='Enviado')it.hist.push({st:'Pautado',por:'Base '+BN[base],em:'07:04',de:'Recebimento de Plantão'});
+   if(['Designado','Designação Recebida','Em Andamento','Realizado','Encerrado'].includes(it.status))it.hist.push({st:it.status,por:'Base '+BN[base],em:'08:10',de:'Desktop da Base'});
+   s.itens.push(it);d.itens.push(it.id)});s.docs.push(d);return d};
+ mk('OS','157/2026','NIT',dia,[['09:30','Interno Exemplo 01','SEPPENTD','Fórum Niterói','Audiência','MÉDIA'],['09:30','Interno Exemplo 02','SEPPENTD','Fórum Niterói','Audiência','BAIXA'],['10:00','Interno Exemplo 03','SEPPENJP','Fórum São Gonçalo','Audiência','ALTA'],['13:00','Interno Exemplo 04','SEPPENFS','SEPPENHA','Exame Médico','MÉDIA']],'Enviado');
+ mk('OS','158/2026','NIT',dia,[['08:00','Interno Exemplo 05','SEPPENIP','SEPPENHH','Exame Médico','BAIXA'],['11:00','Interno Exemplo 06','SEPPENCK','Fórum Capital','Audiência','ALTÍSSIMA'],['14:00','Interno Exemplo 07','SEPPENEC','SEPPENJP','Transferência','MÉDIA']],'Enviado');
+ mk('CI','041/2026','NIT',dia,[['15:00','Interno Exemplo 08','SEPPENTD','SEPPENEC','Transferência','MÉDIA'],['15:00','Interno Exemplo 09','SEPPENTD','SEPPENEC','Transferência','BAIXA']],'Enviado');
+ const other=[['GER','150/2026',['Realizado','Encerrado','Em Andamento','Designado','Pautado','Realizado','Não Realizado']],['GRR','151/2026',['Encerrado','Realizado','Designação Recebida','Pautado','Pautado']],['JAP','152/2026',['Realizado','Encerrado','Pautado','Designado']],['MAG','153/2026',['Encerrado','Em Andamento','Pautado','Cancelado']],['CAM','154/2026',['Realizado','Designação Recebida','Em Andamento','Pautado','Pautado']],['ITA','155/2026',['Encerrado','Realizado','Pautado']],['VLR','156/2026',['Realizado','Encerrado','Em Andamento','Pautado']]];
+ let k=10;other.forEach(o=>{const vt=VTRS.find(v=>v.base===o[0]);mk('OS',o[1],o[0],dia,o[2].map((st,j)=>{k++;return [String(8+j).padStart(2,'0')+':00','Interno Exemplo '+k,Object.keys(UNID)[j%7],FORUNS[j%6],j%3?'Audiência':'Exame Médico',PERIC[j%4],st,['Designado','Designação Recebida','Em Andamento','Realizado','Encerrado'].includes(st)&&vt?vt.id:null]}),'Pautado')});
+ s.itens.filter(i=>i.status==='Cancelado'||i.status==='Não Realizado').forEach(i=>i.hist.push({st:i.status,por:i.status==='Cancelado'?'CECOPEN':'Base '+BN[i.base],em:'10:20',de:'Desktop',just:'Registro de exemplo.'}));
+ s.diarias.push({data:dia,em:ontem+' 19:02',docs:s.docs.map(d=>d.id)});
+ s.sipen=[['Interno Exemplo 41','SEPPENTD','Fórum Niterói','Audiência','09:00','MÉDIA'],['Interno Exemplo 42','SEPPENTD','Fórum Niterói','Audiência','09:00','BAIXA'],['Interno Exemplo 43','SEPPENJP','Fórum São Gonçalo','Audiência','10:30','ALTA'],['Interno Exemplo 44','SEPPENFS','SEPPENHH','Exame Médico','08:30','BAIXA'],['Interno Exemplo 45','SEPPENIP','Fórum Capital','Audiência','13:00','ALTÍSSIMA'],['Interno Exemplo 46','SEPPENCK','SEPPENEC','Transferência','14:00','MÉDIA'],['Interno Exemplo 47','SEPPENEC','SEPPENHA','Exame Médico','11:00','MÉDIA'],['Interno Exemplo 48','SEPPENHR','Fórum Duque de Caxias','Audiência','10:00','ALTA'],['Interno Exemplo 49','SEPPENTD','SEPPENEC','Transferência','16:00','BAIXA'],['Interno Exemplo 50','SEPPENJP','Fórum Nova Iguaçu','Audiência','09:30','MÉDIA']].map((r,j)=>({id:'s'+j,interno:r[0],origem:r[1],destino:r[2],motivo:r[3],hora:r[4],peric:r[5],usado:false}));
+ s.alertas.push({id:'a1',tipo:'A',vtr:'05-1702',base:'CAM',desc:'Pane mecânica na BR-101, sem risco imediato.',ocup:'VTR VAZIA',em:'06:40',ativo:true,por:'VTR 05-1702'});
+ s.msgs.push({c:'CEC|NIT',de:'CEC',t:'Bom dia, Niterói. CECOPEN Turma B na escuta.',em:'07:01'},{c:'CEC|GER',de:'GER',t:'VTR 01-1104 saindo para o Fórum Capital.',em:'07:40'},{c:'NIT|GER',de:'GER',t:'Niterói, há vaga na Sprinter para 2 internos ao Fórum Capital?',em:'07:45'});
+ s.nid=n;s.ndoc=dn;return s;
+}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===1)return o}}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load();
+
+/* ===== Regras ===== */
+const P=()=>U.perfil;
+const ator=()=>U.perfil==='VTR'?'VTR '+U.vtr+' · '+PERFIS.VTR.quem:PERFIS[U.perfil].nome+' · '+PERFIS[U.perfil].quem.split(' · ')[0];
+const origemAcao=()=>U.perfil==='VTR'?'Tablet da VTR '+U.vtr:'Desktop '+PERFIS[U.perfil].nome;
+const item=id=>S.itens.find(i=>i.id===id);
+const doc=id=>S.docs.find(d=>d.id===id);
+const docNum=d=>d?(TSIG[d.tipo]+' '+(d.num||'s/nº')):'';
+function setSt(it,st,just,extra){if(it.status!==st)it.prev=it.status;it.status=st;it.hist.push(Object.assign({st,por:ator(),em:hhmm(),de:origemAcao(),just:just||''},extra||{}))}
+function nota(it,txt,just){it.hist.push({acao:txt,por:ator(),em:hhmm(),de:origemAcao(),just:just||''})}
+function aviso(para,t){S.avisos.unshift({id:'v'+Date.now()+Math.random(),para,t,em:hhmm(),lido:false})}
+function sysMsg(c,t){S.msgs.push({c,de:'SYS',t,em:hhmm()})}
+function newItem(base,data,r,docId,st){S.nid++;const it={id:'i'+S.nid,doc:docId,base,data,hora:r.hora||'',interno:r.interno||'',qtd:r.qtd||null,origem:r.origem||'',destino:r.destino||'',motivo:r.motivo||'',peric:r.peric||'',status:st,prev:null,vtr:null,hist:[],verif:null,nr:null,cancel:null,flags:[]};S.itens.push(it);return it}
+function newDoc(tipo,base,data,estado,extra){S.ndoc++;let num='';
+ if(tipo==='OS'||tipo==='CI'){S.seq[tipo]++;num=pad3(S.seq[tipo])+'/2026'}
+ else if(['EP','EM','AA'].includes(tipo)){S.seq.base[base]++;num=pad3(S.seq.base[base])+'/2026'+base}
+ else if(tipo==='RETIF'){S.seq.RETIF++;num=pad3(S.seq.RETIF)+'/2026'}
+ const d=Object.assign({id:'d'+S.ndoc,novo:true,tipo,num,base,data,estado,recebido:false,criadoPor:PERFIS[U.perfil].nome,criadoEm:hhmm(),itens:[]},extra||{});S.docs.push(d);return d}
+const baseAtiva=()=>S.pl.NIT.st==='ativo';
+const itensBase=b=>S.itens.filter(i=>i.base===b&&i.data<=S.dia&&!(i.status==='Enviado'&&!doc(i.doc).recebido&&S.pl.NIT.st!=='ativo'&&false));
+const itensDia=b=>S.itens.filter(i=>(!b||i.base===b)&&i.data===S.dia);
+const vtrItens=v=>S.itens.filter(i=>i.vtr===v&&i.data===S.dia&&i.status!=='Retirado da Pauta');
+const alertasAtivos=()=>S.alertas.filter(a=>a.ativo);
+const avisosDe=k=>S.avisos.filter(a=>a.para===k&&!a.lido);
+const pedidosPara=k=>S.pedidos.filter(p=>p.para===k&&p.st==='aberto');
+const docsAReceber=()=>S.docs.filter(d=>d.base==='NIT'&&d.estado==='Distribuído'&&!d.recebido&&d.data<=S.dia&&S.pl.NIT.st==='ativo');
+function receberDoc(d){d.recebido=true;d.recebidoEm=hhmm();d.itens.map(item).forEach(it=>{if(it.status==='Enviado')setSt(it,'Pautado','',{de:'Recebimento de '+docNum(d)})})}
+
+/* ===== Renderização ===== */
+const app=document.getElementById('app');
+function render(){
+ save();
+ let h='';
+ if(!U.perfil)h=vLogin();
+ else h=vShell();
+ if(U.modal)h+=vModal();
+ if(U.roteiro)h+=vRoteiro();
+ h+=`<button class="fab" data-a="roteiro">${U.roteiro?'Fechar roteiro':'Roteiro da demonstração'}</button>`;
+ if(U.toast)h+=`<div class="toast" role="status">${esc(U.toast)}</div>`;
+ app.innerHTML=h;
+ const w=app.querySelector('.wall');if(w&&!w.classList.contains('claro'))w.style.backgroundImage=`url(${IMG.bg})`;
+ const ms=app.querySelector('.msgs');if(ms)ms.scrollTop=ms.scrollHeight;
+}
+let toastT;function toast(t){U.toast=t;clearTimeout(toastT);toastT=setTimeout(()=>{U.toast='';render()},3800)}
+
+function vLogin(){
+ const opts=[['PLAN','Planejamento','Chefe do Planejamento','icPLAN'],['BASE','Base Niterói','Chefe de Plantão · Turma C','icBASE'],['VTR','VTR (tablet fixo)','Policial · Base Niterói','icVTR'],['CEC','CECOPEN','Chefe de Plantão do CECOPEN','icCEC'],['SUP','Supervisão','Superintendente · Subsecretário · Chefe de Base','icSUP']];
+ const sel=U.loginSel||'BASE';
+ return `<div class="login"><div class="l" aria-hidden="true"><img src="${IMG.hero}" alt=""></div><div class="r"><div class="lcard">
+ <div class="brand"><b>SICOPE</b><i></i><span>SISTEMA DE<br>CONTROLE<br>OPERACIONAL<br>DE ESCOLTA</span></div>
+ <div style="font-size:12px;font-weight:800;letter-spacing:1.2px;color:#22D3EE">PROTÓTIPO NAVEGÁVEL · SEM LOGIN REAL · DADOS FICTÍCIOS</div>
+ <div class="col" style="gap:8px">${opts.map(o=>`<button class="pf" data-a="loginSel" data-x="${o[0]}" aria-pressed="${sel===o[0]}"><img src="${IMG[o[3]]}" alt=""><span class="col" style="gap:0"><b style="font-size:16px">${o[1]}</b><span style="font-size:13px;color:#C7D1E0">${o[2]}</span></span></button>`).join('')}</div>
+ ${sel==='VTR'?`<label class="f" style="color:#C7D1E0">Viatura deste tablet<select id="lvtr" class="inp">${opt(VTRS.filter(v=>v.base==='NIT').map(v=>[v.id,'VTR '+v.id+' · '+v.tipo+' · '+v.cap]),U.vtr)}</select></label>`:''}
+ <button class="btn big c" data-a="entrar">ENTRAR</button>${window.__instalar?'<button class="btn" style="background:transparent;color:#22D3EE;border-color:#22D3EE" data-a="instalar">Instalar o app neste aparelho</button>':''}
+ <div class="row" style="justify-content:space-between"><span style="font-size:13px;color:#C7D1E0">Plantão de ${fdl(S.dia)} · piloto Base Niterói</span><button class="btn sm" style="background:transparent;color:#C7D1E0;border-color:rgba(199,209,224,.4)" data-a="reset">Reiniciar demonstração</button></div>
+ </div></div></div>`;
+}
+
+function vShell(){
+ const p=P(),pf=PERFIS[p],tela=U.tela[p]||pf.ini,claro=S.tema[p]==='claro';
+ const badges={PLAN:{pedidos:pedidosPara('PLAN').length,documentos:S.docs.filter(d=>d.estado==='Criado').length},BASE:{missoes:pedidosPara('NIT').length+S.itens.filter(i=>i.base==='NIT'&&((i.cancel&&!i.cancel.base)||(i.nr&&i.status!=='Não Realizado'))).length,documentos:docsAReceber().length,chat:unread('NIT')},VTR:{missao:vtrItens(U.vtr).filter(i=>i.status==='Designado'||(i.cancel&&i.cancel.vtr===false)).length,mensagem:unread('VTR:'+U.vtr)},CEC:{analises:pedidosPara('CEC').length,chat:unread('CEC')},SUP:{relatorios:S.relatorios.length?0:0}}[p]||{};
+ const nav=NAVS[p].map(n=>`<button class="nav" data-a="tela" data-x="${n[0]}" ${tela===n[0]?'aria-current="page"':''}>${svg(n[2])}${n[1]}${badges[n[0]]?`<span class="badge">${badges[n[0]]}</span>`:''}</button>`).join('');
+ const title={plantao:p==='VTR'?'Recebimento de Plantão':'Plantão',inicio:'Início',criar:'Criar documento',documentos:'Documentos',diaria:'Diária',pedidos:'Pedidos das Bases',mapa:p==='BASE'?'Mapa e alertas':'Mapa',missoes:'Missões da Base',chat:'Mensagens',missao:'Missão',mensagem:'Mensagens',alertas:'Alertas',painel:p==='SUP'?'Painel das 8 Bases':'Painel do plantão',analises:'Análises e pedidos',relatorios:'Relatórios de fim de plantão'}[tela]||'';
+ const eb=p==='VTR'?'VTR '+U.vtr+' · BASE NITERÓI':pf.eb;
+ const plChip=p==='VTR'?S.vtr[U.vtr].pl:(p==='BASE'?S.pl.NIT.st:(S.pl[p]?S.pl[p].st:''));
+ const plTxt={fechado:'Plantão não recebido',ativo:'Plantão ativo',passado:'Plantão passado'}[plChip];
+ const av=avisosKey();const nAv=av?avisosDe(av).length:0;
+ let body='';
+ try{body=(V[p][tela]||(()=>'<p>Tela em construção.</p>'))()}catch(e){body=`<div class="warn">Erro ao montar a tela: ${esc(e.message)}</div>`;console.error(e)}
+ const lid=p==='VTR'&&tela!=='plantao'?vLid():'';
+ return `<div class="wall${claro?' claro':''}"><div class="shell">
+ <nav class="rail" aria-label="${pf.nome}"><button class="logo" data-a="sair" aria-label="Voltar à entrada do SICOPE"><img src="${IMG['ic'+p]}" alt=""></button>${nav}<span style="flex-grow:1"></span>
+ <button class="nav" data-a="tema">${svg(claro?'moon':'sun')}${claro?'Modo escuro':'Modo claro'}</button><button class="nav" data-a="sair">${svg('out')}Sair</button></nav>
+ <div class="body"><header class="hd"><div class="col grow" style="gap:1px"><span class="eyebrow" style="color:${pf.cor}">${eb}</span><h1>${title}</h1></div>
+ <span class="chip">${fdl(S.dia)}</span>${plTxt?`<span class="chip">${plTxt}</span>`:''}${navigator.onLine?'<span class="chip on">● online</span>':'<span class="chip" style="background:#7A2E0E;color:#FEDF89">○ offline · dados ficam no aparelho</span>'}
+ ${p==='VTR'?`<span class="chip" style="${S.vtr[U.vtr].op?'background:#0B4A6F;color:#7CD4FD':''}">${S.vtr[U.vtr].op?'● Em operação · enviando localização':'Fora de Operação de Escolta'}</span>`:''}
+ ${av?`<button class="btn sm" data-a="avisos" aria-label="Avisos">${svg('bell',18)} Avisos${nAv?` <span class="badge" style="position:static">${nAv}</span>`:''}</button>`:''}
+ <span class="sm mut" style="font-weight:600">${esc(p==='VTR'?PERFIS.VTR.quem+' (operador)':pf.quem)}</span></header>
+ ${vStrip()}<main>${body}</main>${lid}</div></div></div>`;
+}
+function avisosKey(){return {PLAN:'PLAN',BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC',SUP:'SUP'}[P()]}
+function vStrip(){
+ return alertasAtivos().map(a=>{const nome={V:'ALERTA VERMELHO',A:'ALERTA AMARELO',G:'ALERTA GERAL'}[a.tipo];
+  const quem=a.tipo==='G'?'Emitido por '+a.por:'VTR '+a.vtr+' · Base '+BN[a.base];
+  return `<div class="strip ${a.tipo}" role="alert"><span class="tag">${nome}</span><span class="grow">${esc(quem)} · ${a.em}${a.desc?' · '+esc(a.desc):''}${a.ocup?' · '+a.ocup:''}</span>${a.tipo!=='G'&&P()!=='VTR'&&P()!=='SUP'?`<button class="btn sm" data-a="tela" data-x="${P()==='BASE'||P()==='CEC'||P()==='PLAN'?'mapa':'painel'}" style="background:rgba(0,0,0,.25);color:inherit;border-color:rgba(255,255,255,.3)">Ver no mapa</button>`:''}</div>`}).join('');
+}
+function unread(k){return S.msgs.filter(m=>m.c.split('|').includes(k)&&m.de!==k&&m.de!=='SYS'&&!(m.lido||[]).includes(k)).length}
+
+/* ===== Componentes ===== */
+function itemRow(it,opts){
+ opts=opts||{};const on=U.sel.includes(it.id);const d=doc(it.doc);
+ const flags=[];if(it.verif)flags.push(it.verif.resp?'Verificação respondida':'Verificação pedida');if(it.nr&&it.status!=='Não Realizado')flags.push('Não Realizado apontado');if(it.cancel&&(!it.cancel.base||it.cancel.vtr===false))flags.push('Cancelamento a confirmar');(it.flags||[]).forEach(f=>flags.push(f));
+ const quem=it.qtd?it.qtd+' internos (recolhimento)':it.interno;
+ return `<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="it" data-a="${opts.noSel?'verItem':'sel'}" data-x="${it.id}" aria-pressed="${on}">${opts.noSel?'':`<span class="box">${on?'✓':''}</span>`}<img src="${locImg(it.destino)}" alt=""><span class="col grow" style="gap:2px"><span class="row" style="gap:8px"><b style="font-size:18px">${esc(it.hora||'--:--')}</b><b>${esc(quem)}</b>${it.peric?`<span class="sm mut">${esc(it.peric)}</span>`:''}</span><span class="sm mut">${esc(locNome(it.origem))} → ${esc(locNome(it.destino))} · ${esc(it.motivo)} · ${esc(docNum(d))}${it.vtr?' · VTR '+it.vtr:''}${opts.base?' · '+BN[it.base]:''}</span>${flags.length?`<span class="row" style="gap:4px">${flags.map(f=>`<span class="flag">${esc(f)}</span>`).join('')}</span>`:''}</span>${stTag(it.status==='Designado'&&P()==='VTR'?'Designado':it.status)}</button>${opts.noSel?'':`<button class="btn sm" data-a="verItem" data-x="${it.id}" aria-label="Histórico do item">Histórico</button>`}</div>`;
+}
+function selItens(){return U.sel.map(item).filter(Boolean)}
+function mapa(filtro){
+ const al=alertasAtivos();
+ const pins=VTRS.filter(v=>{const st=S.vtr[v.id];const a=al.find(x=>x.vtr===v.id);if(filtro==='NIT'&&v.base!=='NIT')return false;if(filtro==='alerta'&&!a)return false;return st.op||(a&&a.tipo==='V')||(a&&a.tipo==='A'&&st.op)||(a&&a.tipo==='A')}).map(v=>{const a=al.find(x=>x.vtr===v.id);const bg=a?(a.tipo==='V'?'#D92D20':'#F5B700'):'#1570EF';const fg=a&&a.tipo==='A'?'#0B1F3A':'#fff';
+  return `<span class="pin${a?' pulse':''}" style="left:${v.x}%;top:${v.y}%"><b style="background:${bg};color:${fg};${a?'border:2px solid #fff':''}">VTR ${v.id} · ${v.base}</b><i style="background:${bg}"></i></span>`}).join('');
+ return `<div class="map"><img src="${IMG.mapa}" alt="Mapa do estado do Rio com as VTRs em operação">${pins}<span style="position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:9px;background:rgba(11,31,58,.85);color:#fff;font-size:12px;font-weight:700">Localização só em missão (Receber → Encerrar Etapa) e sempre no Alerta Vermelho</span></div>`;
+}
+function alertList(podeEncerrar){
+ const al=alertasAtivos();if(!al.length)return '<p class="mut sm" style="margin:0">Nenhum alerta ativo.</p>';
+ return al.map(a=>{const nome={V:'VERMELHO',A:'AMARELO',G:'GERAL'}[a.tipo],cor={V:'#D92D20',A:'#F5B700',G:'#7A5AF8'}[a.tipo];
+  const pode=podeEncerrar(a);
+  return `<div class="notice" style="--c:${cor}"><span class="col grow" style="gap:2px"><b>${nome} · ${a.tipo==='G'?esc(a.por):'VTR '+a.vtr+' · '+BN[a.base]} · ${a.em}</b><span class="sm mut">${esc(a.desc||'Emergência da equipe. Enviado sem preenchimento.')}${a.ocup?' · '+a.ocup:''}${a.por&&a.tipo!=='G'?' · emitido por '+esc(a.por):''}</span></span>${pode?`<button class="btn sm" data-a="encAlerta" data-x="${a.id}">${a.tipo==='V'?'Desativar (com justificativa)':a.tipo==='A'?'Encerrar (aviso ao CECOPEN)':'Desativar'}</button>`:''}</div>`}).join('');
+}
+function chatView(eu,convs){
+ const cur=U.conv[eu]&&convs.find(c=>c[0]===U.conv[eu])?U.conv[eu]:convs[0][0];
+ const key=[eu,cur].sort().join('|');
+ S.msgs.forEach(m=>{if(m.c===key){m.lido=m.lido||[];if(!m.lido.includes(eu))m.lido.push(eu)}});
+ const list=convs.map(c=>{const k=[eu,c[0]].sort().join('|');const last=S.msgs.filter(m=>m.c===k).slice(-1)[0];const nova=S.msgs.some(m=>m.c===k&&m.de!==eu&&m.de!=='SYS'&&!(m.lido||[]).includes(eu));
+  return `<button class="conv" data-a="conv" data-x="${esc(c[0])}" aria-pressed="${c[0]===cur}"><img src="${IMG[c[2]]}" alt=""><span class="col grow" style="gap:0"><b>${esc(c[1])}</b><span class="sm mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(last?last.t:'Sem mensagens')}</span></span>${nova?'<span class="dot"></span>':''}</button>`}).join('');
+ const nomeDe=d=>d==='CEC'?'CECOPEN':(d.startsWith('VTR:')?'VTR '+d.slice(4):'Base '+(BN[d]||d));
+ const ms=S.msgs.filter(m=>m.c===key).map(m=>m.de==='SYS'?`<div class="bub sys">${esc(m.t)} · ${m.em}</div>`:`<div class="bub${m.de===eu?' me':''}"><small>${esc(nomeDe(m.de))} · ${m.em}</small>${esc(m.t)}</div>`).join('')||'<p class="mut sm">Nenhuma mensagem ainda.</p>';
+ const curNome=convs.find(c=>c[0]===cur)[1];
+ return `<div class="two"><div class="card pad b col" style="flex:1 1 260px">${list}</div><div class="card pad a col" style="flex:2 1 420px"><h2>${esc(curNome)}</h2><div class="msgs">${ms}</div>
+ <form class="row" data-f="msg" data-x="${esc(cur)}" style="flex-wrap:nowrap"><input id="msgtxt" class="inp grow" placeholder="Escreva a mensagem" aria-label="Mensagem" autocomplete="off"><button class="btn y" type="submit">Enviar</button></form>
+ <span class="sm mut">Voz segue por rádio e telefone. As mensagens ficam registradas (prazo de guarda pendente).</span></div></div>`;
+}
+
+/* ===== Telas por módulo ===== */
+const V={PLAN:{},BASE:{},VTR:{},CEC:{},SUP:{}};
+
+/* Plantão genérico (Planejamento e CECOPEN) */
+function plantaoSimples(k,icon,texto,resumo){
+ const st=S.pl[k].st;
+ if(st!=='ativo')return `<section class="hero"><div class="pic"><img src="${IMG[icon]}" alt=""></div><div class="txt"><span class="eyebrow" style="color:#22D3EE">PRIMEIRO ATO DO PLANTÃO</span><h2 style="font-size:30px">Recebimento de Plantão</h2><p>${texto}</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${resumo.map(r=>`<div class="mini"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div><button class="btn big c" data-a="recPl" data-x="${k}">RECEBER PLANTÃO</button></div></section>`;
+ return `<div class="card pad row"><img src="${IMG[icon]}" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover"><span class="col grow" style="gap:2px;flex:1 1 260px"><b style="font-size:19px">Plantão recebido às ${S.pl[k].em}</b><span class="mut">Plantão de 7h às 7h. Use o menu ao lado para trabalhar.</span></span><button class="btn n" data-a="passPl" data-x="${k}">PASSAR PLANTÃO</button></div>`;
+}
+
+/* ---------- PLANEJAMENTO ---------- */
+V.PLAN.plantao=()=>plantaoSimples('PLAN','icPLAN','O Planejamento monta as OSs e C.I. ao longo do dia, sem enviar, e às 19h distribui tudo com a Diária do dia seguinte.',[[S.docs.filter(d=>d.estado==='Criado').length,'Documentos criados, não distribuídos'],[pedidosPara('PLAN').length,'Pedidos das Bases'],[S.sipen.filter(s=>!s.usado).length,'Movimentações no SIPEN (simulado)'],[alertasAtivos().length,'Alertas ativos']]);
+V.PLAN.inicio=()=>{
+ const criados=S.docs.filter(d=>d.estado==='Criado');
+ const tiles=['OS','CI','EP','RET','EM','AA'].map(t=>`<button class="tile" data-a="criarTipo" data-x="${t}"><img src="${IMG[TIMG[t]]}" alt=""><span><b>Criar ${TSIG[t]}</b><span class="sm mut">${TIPOS[t]}</span></span></button>`).join('');
+ return `<section class="col"><div class="row"><h2 class="grow">Criar documento</h2><button class="btn p" data-a="alertaGeral">Alerta Geral</button></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${tiles}</div></section>
+ <section class="grid g4"><div class="card stat" style="--c:#BDB4FE"><b>${criados.length}</b><span>Criados, aguardando a distribuição</span></div><div class="card stat" style="--c:#0E9384"><b>${S.docs.filter(d=>d.estado==='Distribuído').length}</b><span>Documentos distribuídos</span></div><button class="card stat" data-a="tela" data-x="pedidos" style="--c:#F5B700;text-align:left;color:var(--ink)"><b style="color:#FEC84B">${pedidosPara('PLAN').length}</b><span>Pedidos das Bases ›</span></button><div class="card stat" style="--c:#D92D20"><b>${alertasAtivos().length}</b><span>Alertas ativos</span></div></section>
+ <section class="card pad col"><div class="row"><h2 class="grow">Distribuição das 19h</h2><button class="btn y" data-a="distribuir" ${criados.length?'':'disabled'}>DISTRIBUIR AGORA (${criados.length})</button></div><span class="mut">Distribui por um botão todos os documentos criados e publica a Diária do dia seguinte (${fdl(addDia(S.dia,1))}). Cada Base recebe os seus.</span>${criados.map(d=>`<div class="notice" style="--c:#BDB4FE"><b class="grow">${docNum(d)} · Base ${BN[d.base]} · ${d.itens.length} itens · para ${fd(d.data)}</b><span class="chip">Criado · distribui às 19h</span></div>`).join('')}</section>`;
+};
+V.PLAN.criar=()=>criarWizard();
+function criarWizard(){
+ const c=U.criar||(U.criar={passo:1,tipo:null,sel:[],base:'NIT'});
+ const tipos=P()==='PLAN'?['OS','CI','EP','RET','EM','AA']:P()==='CEC'?['EP','EM','AA']:['EP','RET','REC','EM','AA'];
+ const passos=P()==='PLAN'?['Tipo','Internos (SIPEN)','Base e data']:['Tipo','Dados'];
+ let h=`<div class="tabs">${passos.map((p,i)=>`<span class="tab" aria-pressed="${c.passo===i+1}">${i+1}. ${p}</span>`).join('')}</div>`;
+ if(c.passo===1){
+  h+=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${tipos.map(t=>`<button class="tile" data-a="criarTipo" data-x="${t}" aria-pressed="${c.tipo===t}"><img src="${IMG[TIMG[t]]}" alt=""><span><b>${TSIG[t]}</b><span class="sm mut">${TIPOS[t]}</span></span></button>`).join('')}</div>`;
+  if(P()!=='PLAN')h+=`<p class="mut sm" style="margin:0">${P()==='BASE'?'A Base cria para si: o Item já entra Pautado. Extra-Pauta, Emergência Médica e Atendimento Ambulatorial são numerados pela Base (ex.: 038/2026NIT); Retorno e Recolhimento não têm número.':'O CECOPEN cria Extra-Pauta, Emergência Médica e Atendimento Ambulatorial para qualquer Base (inclusive de madrugada). A Base precisa receber o documento.'}</p>`;
+  return `<section class="card pad col">${h}</section>`;
+ }
+ if(P()==='PLAN'&&c.passo===2){
+  const lista=S.sipen.filter(s=>!s.usado);
+  h+=`<div class="row"><h2 class="grow">Movimentações do SIPEN · ${TIPOS[c.tipo]}</h2><span class="chip">${c.sel.length} selecionados</span></div><p class="mut sm" style="margin:0">Simulação: a forma de obter as movimentações do SIPEN ainda está pendente (dúvida 71). Toque para incluir no documento.</p>
+  <div class="col" style="gap:6px">${lista.map(s=>{const on=c.sel.includes(s.id);return `<button class="it" data-a="sipenSel" data-x="${s.id}" aria-pressed="${on}"><span class="box">${on?'✓':''}</span><img src="${locImg(s.destino)}" alt=""><span class="col grow" style="gap:2px"><span class="row" style="gap:8px"><b style="font-size:17px">${s.hora}</b><b>${esc(s.interno)}</b><span class="sm mut">${s.peric}</span></span><span class="sm mut">${esc(locNome(s.origem))} → ${esc(locNome(s.destino))} · ${s.motivo}</span></span></button>`}).join('')||'<p class="mut">Todas as movimentações simuladas já foram usadas.</p>'}</div>
+  <div class="row"><button class="btn" data-a="criarVolta">Voltar</button><span class="grow"></span><button class="btn y" data-a="criarPasso" data-x="3" ${c.sel.length?'':'disabled'}>Avançar</button></div>`;
+  return `<section class="card pad col">${h}</section>`;
+ }
+ if(P()==='PLAN'&&c.passo===3){
+  const amanha=addDia(S.dia,1),def=c.tipo==='OS'?amanha:S.dia;
+  h+=`<h2>Base responsável e data</h2><div class="grid g3"><label class="f">Base executora<select id="cbase">${opt(BASES.map(b=>[b[0],b[1]+' ('+b[0]+')']),c.base)}</select></label><label class="f">Data de execução<input id="cdata" type="date" value="${def}"></label><label class="f">Data final (OS de mais de um dia)<input id="cdataf" type="date"></label></div>
+  <div class="notice" style="--c:#BDB4FE"><span>${['OS','CI'].includes(c.tipo)?'O documento é criado e numerado na sequência estadual, mas NÃO é enviado: sai na distribuição das 19h.':'Extra-Pauta, Retorno, Emergência Médica e Atendimento Ambulatorial seguem na hora para a Base, que precisa receber.'}</span></div>
+  <div class="row"><button class="btn" data-a="criarVolta">Voltar</button><span class="grow"></span><button class="btn y big" data-a="criarFim">Criar ${TSIG[c.tipo]}</button></div>`;
+  return `<section class="card pad col">${h}</section>`;
+ }
+ /* Base / CECOPEN: formulário */
+ const t=c.tipo;
+ const ehRec=t==='REC';
+ h+=`<h2>${TIPOS[t]}</h2><div class="grid g3">
+ ${P()==='CEC'?`<label class="f">Base executora<select id="fbase">${opt(BASES.map(b=>[b[0],b[1]]),'NIT')}</select></label>`:''}
+ ${ehRec?`<label class="f">Nº de internos (obrigatório)<input id="fqtd" type="number" min="1" value="3"></label><label class="f">Local do recolhimento (obrigatório)<select id="flocal">${opt([...FORUNS,...Object.keys(HOSP).map(k=>[k,HOSP[k]]),['outro','Outro']])}</select></label><label class="f">Destino (opcional, só orienta)<select id="fdest"><option value="">Não informar</option>${opt(['Local de Origem','Unidade de Origem do Interno'])}</select></label><label class="f">Itens recolhidos (opcional)<input id="fint" placeholder="Ex.: Interno Exemplo 01, 02"></label>`:
+ `<label class="f">${t==='RET'?'Interno acautelado':'Nome do interno ou quantidade'}<input id="fint" value="Interno Exemplo ${60+S.nid%30}"></label><label class="f">${t==='RET'?'Unidade Acauteladora (origem)':'Origem'}<select id="forig">${opt(LOCAIS.map(l=>[l,locNome(l)]),'SEPPENTD')}</select></label><label class="f">${t==='RET'?'Unidade de Origem do interno (destino)':'Destino'}<select id="fdest">${opt(LOCAIS.map(l=>[l,locNome(l)]),t==='EM'?'SEPPENHH':t==='AA'?'SEPPENHA':'Fórum Niterói')}</select></label><label class="f">Motivo<select id="fmot">${opt(MOTIVOS,t==='EM'?'Emergência Médica':t==='AA'?'Atendimento Ambulatorial':'Audiência')}</select></label><label class="f">Horário<input id="fhora" type="time" value="${t==='EM'?hhmm():'14:30'}"></label><label class="f">Periculosidade<select id="fper">${opt(PERIC,'MÉDIA')}</select></label>`}
+ </div><label class="f">Justificativa (obrigatória)<textarea id="fjust">${t==='EM'?'Unidade informa interno com dor torácica.':t==='RET'?'Interno ficou acautelado após audiência no Fórum Capital.':ehRec?'Recolher internos deixados no destino.':'Solicitação da Unidade recebida por telefone.'}</textarea></label>
+ <div class="row"><button class="btn" data-a="criarVolta">Voltar</button><span class="grow"></span><button class="btn y big" data-a="criarForm">Criar ${TSIG[t]}</button></div>`;
+ return `<section class="card pad col">${h}</section>`;
+}
+V.PLAN.documentos=()=>{
+ const f=U.filtro.pd||'todos';
+ const docs=S.docs.filter(d=>f==='todos'||(f==='criados'&&d.estado==='Criado')||(f==='dist'&&d.estado==='Distribuído')||(f==='NIT'&&d.base==='NIT')).slice().reverse();
+ const criados=S.docs.filter(d=>d.estado==='Criado').length;
+ return `<div class="row"><div class="tabs grow">${[['todos','Todos'],['criados','Criados'],['dist','Distribuídos'],['NIT','Base Niterói']].map(t=>`<button class="tab" data-a="filtro" data-k="pd" data-x="${t[0]}" aria-pressed="${f===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn y" data-a="distribuir" ${criados?'':'disabled'}>DISTRIBUIR (${criados})</button></div>
+ <section class="card"><div class="tbl"><table><thead><tr><th>Documento</th><th>Base</th><th>Data</th><th>Itens</th><th>Situação</th><th></th></tr></thead><tbody>${docs.map(d=>`<tr><td><b>${docNum(d)}</b>${d.retifica?`<div class="sm mut">retifica ${esc(docNum(doc(d.retifica)))}</div>`:''}</td><td>${d.base}</td><td>${fd(d.data)}${d.dataF?' a '+fd(d.dataF):''}</td><td>${d.itens.length}</td><td>${d.estado==='Criado'?'<span class="chip">Criado</span>':(d.recebido?'<span class="chip on">Recebido pela Base</span>':'<span class="chip">Enviado</span>')}</td><td class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm" data-a="verDoc" data-x="${d.id}">Ver itens</button>${d.tipo==='CI'&&d.estado==='Distribuído'?`<button class="btn sm p" data-a="retificar" data-x="${d.id}">Retificação</button>`:''}</td></tr>`).join('')}</tbody></table></div></section>`;
+};
+V.PLAN.diaria=()=>diariaView();
+V.BASE.diaria=()=>diariaView();
+function diariaView(){
+ const datas=S.diarias.map(d=>d.data);const cur=U.filtro.dia&&datas.includes(U.filtro.dia)?U.filtro.dia:datas[datas.length-1];
+ const di=S.diarias.find(d=>d.data===cur);
+ const porBase=BASES.map(b=>{const its=di.docs.map(doc).filter(d=>d&&d.base===b[0]).flatMap(d=>d.itens.map(item).map(i=>({i,d})));return [b,its]}).filter(x=>x[1].length);
+ return `<div class="row"><div class="tabs grow">${datas.map(d=>`<button class="tab" data-a="filtro" data-k="dia" data-x="${d}" aria-pressed="${d===cur}">Diária de ${fdl(d)}</button>`).join('')}</div></div>
+ <div class="notice" style="--c:#22D3EE"><span class="grow">Publicada em ${fd(di.em.slice(0,10))} às ${di.em.slice(11)} na distribuição. Todas as Bases leem. A Diária não se altera: mudanças saem como Retificação.</span></div>
+ ${porBase.map(([b,its])=>`<section class="card"><div class="pad row"><h2 class="grow">Base ${b[1]} (${b[0]})</h2><span class="chip">${its.length} itens</span></div><div class="tbl"><table><thead><tr><th>Doc.</th><th>Hora</th><th>Interno</th><th>Origem → Destino</th><th>Motivo</th><th>Peric.</th></tr></thead><tbody>${its.map(x=>`<tr><td>${esc(docNum(x.d))}</td><td>${esc(x.i.hora)}</td><td>${esc(x.i.interno)}</td><td>${esc(x.i.origem)} → ${esc(x.i.destino)}</td><td>${esc(x.i.motivo)}</td><td>${esc(x.i.peric)}</td></tr>`).join('')}</tbody></table></div></section>`).join('')}`;
+}
+V.PLAN.pedidos=()=>{
+ const ps=S.pedidos.filter(p=>p.para==='PLAN').slice().reverse();
+ return `<section class="card pad col"><h2>Pedidos de correção das Bases</h2><span class="mut sm">A Base e a VTR não alteram dados recebidos: pedem correção. O Planejamento e o CECOPEN corrigem o Item.</span>${ps.map(p=>{const it=item(p.item);return `<div class="notice" style="--c:${p.st==='aberto'?'#F5B700':'#12B76A'}"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>Correção · ${esc(it.interno||it.qtd+' internos')} · ${esc(docNum(doc(it.doc)))} · Base ${BN[it.base]}</b><span class="sm mut">“${esc(p.just)}” · ${esc(p.de)} · ${p.em}</span>${p.resp?`<span class="sm">Resposta: ${esc(p.resp)}</span>`:''}</span>${p.st==='aberto'?`<button class="btn sm y" data-a="corrigir" data-x="${it.id}" data-p="${p.id}">Corrigir item</button><button class="btn sm" data-a="responder" data-x="${p.id}">Responder sem alterar</button>`:'<span class="chip on">Resolvido</span>'}</div>`}).join('')||'<p class="mut">Nenhum pedido.</p>'}</section>`;
+};
+V.PLAN.mapa=()=>`<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><div class="row"><h2 class="grow">Alertas ativos</h2><button class="btn sm p" data-a="alertaGeral">Alerta Geral</button></div>${alertList(a=>a.tipo==='G'&&a.porK==='PLAN')}</div></div>`;
+
+/* ---------- BASE ---------- */
+V.BASE.plantao=()=>{
+ const st=S.pl.NIT.st;
+ const doDia=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia);
+ const docsDia=S.docs.filter(d=>d.base==='NIT'&&d.data===S.dia&&d.estado==='Distribuído');
+ if(st==='fechado')return `<section class="hero"><div class="pic"><img src="${IMG.icBASE}" alt=""></div><div class="txt"><span class="eyebrow" style="color:#22D3EE">PRIMEIRO ATO DO PLANTÃO · TURMA ${S.pl.NIT.turma}</span><h2 style="font-size:30px">Recebimento de Plantão</h2><p>Disponíveis para o plantão de ${fdl(S.dia)}: ${docsDia.map(docNum).join(', ')||'nenhum documento'}. Ao receber, os Itens passam a Pautado.</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="mini"><b>${doDia.length}</b><span>Itens do plantão</span></div><div class="mini"><b>4</b><span>VTRs da Base</span></div><div class="mini"><b>${docsDia.length}</b><span>Documentos</span></div><div class="mini"><b>${alertasAtivos().length}</b><span>Alertas ativos no Estado</span></div></div><button class="btn big c" data-a="recPlBase">RECEBER PLANTÃO</button></div></section>`;
+ if(st==='passado'){const r=S.relatorios[S.relatorios.length-1];return `<section class="card pad col"><span class="chip on" style="align-self:flex-start">TRABALHOS ENCERRADOS</span><h2 style="font-size:26px">Plantão de ${fdl(r.data)} passado às ${r.em}</h2><span class="mut">Relatório registrado e enviado à Supervisão${r.pend.length?'. '+r.pend.length+' Item(ns) Realizado(s) e não Encerrado(s) sem justificativa viraram alerta ao Chefe de Plantão que sai e ao Chefe de Base.':'.'}</span>${relResumo(r)}<button class="btn big c" data-a="proxPl" style="align-self:flex-start">RECEBER PRÓXIMO PLANTÃO (${fdl(addDia(S.dia,1))} · TURMA ${String.fromCharCode(S.pl.NIT.turma.charCodeAt(0)===68?65:S.pl.NIT.turma.charCodeAt(0)+1)})</button></section>`}
+ const c=contagem(doDia);
+ return `<section class="card pad row"><img src="${IMG.icBASE}" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover"><span class="col grow" style="gap:2px;flex:1 1 260px"><b style="font-size:19px">Plantão recebido às ${S.pl.NIT.em} · Turma ${S.pl.NIT.turma}</b><span class="mut">Plantão de 7h às 7h. Documento que chegar depois (inclusive Retificação) precisa ser recebido.</span></span><button class="btn b" data-a="tela" data-x="missoes">Abrir missões ›</button></section>
+ <section class="card pad col"><div class="row"><h2 class="grow">Passar plantão (último ato)</h2><span class="sm" style="color:#F79009;font-weight:700">Relatório automático</span></div><div class="grid g4">${[['Realizado',c.Realizado],['Encerrado',c.Encerrado],['Não Realizado',c['Não Realizado']],['Cancelado',c.Cancelado],['Pendentes',doDia.filter(i=>ATIVOS.includes(i.status)||i.status==='Enviado').length]].map(x=>`<div class="card stat" style="--c:${(ST[x[0]]||['#F79009'])[0]}"><b>${x[1]||0}</b><span>${x[0]}</span></div>`).join('')}</div><span class="mut sm">Confirme que tudo está encerrado ou justificado. Realizado não Encerrado sem justificativa vira alerta ao Chefe de Plantão que sai e ao Chefe de Base, e o relatório acusa. Passar não é bloqueado.</span><button class="btn n big" data-a="passPlBase" style="align-self:flex-start">PASSAR PLANTÃO</button></section>`;
+};
+function contagem(its){const c={};its.forEach(i=>c[i.status]=(c[i.status]||0)+1);return c}
+function relResumo(r){return `<div class="grid g4">${Object.entries(r.cont).map(([k,v])=>`<div class="card stat" style="--c:${(ST[k]||['#475467'])[0]}"><b>${v}</b><span>${esc(k)}</span></div>`).join('')}</div>${r.pend.length?`<div class="warn">Realizado e não Encerrado sem justificativa: ${r.pend.map(esc).join('; ')}</div>`:''}${r.just.length?`<div class="notice" style="--c:#12B76A"><span>Justificados: ${r.just.map(esc).join('; ')}</span></div>`:''}`}
+V.BASE.missoes=()=>{
+ if(S.pl.NIT.st!=='ativo')return `<div class="warn">Receba o plantão para ver e distribuir as missões.</div><button class="btn c big" data-a="tela" data-x="plantao" style="align-self:flex-start">Ir ao Recebimento de Plantão</button>`;
+ const all=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia&&!(i.status==='Enviado'&&!doc(i.doc).recebido));
+ const modo=U.filtro.rsd||'geral';
+ const ativos=all.filter(i=>!['Encerrado','Cancelado','Retirado da Pauta'].includes(i.status));
+ const grp={};ativos.forEach(i=>{const k=(modo==='vtr'?(i.vtr?'VTR '+i.vtr:'Sem VTR')+' · ':'')+i.origem+' → '+i.destino;grp[k]=(grp[k]||0)+(i.qtd||1)});
+ const f=U.fRSD;const lista=all.filter(i=>!f||((modo==='vtr'?(i.vtr?'VTR '+i.vtr:'Sem VTR')+' · ':'')+i.origem+' → '+i.destino)===f);
+ const sel=selItens();const ss=sel.map(i=>i.status);
+ const can=(...l)=>sel.length&&ss.every(s=>l.includes(s));
+ const pend=pedidosPara('NIT');
+ const conf=all.filter(i=>i.cancel&&!i.cancel.base);
+ const nrs=all.filter(i=>i.nr&&i.status!=='Não Realizado'&&i.status!=='Cancelado');
+ const rec=docsAReceber();
+ return `${rec.length?`<div class="notice" style="--c:#22D3EE"><b class="grow">${rec.length} documento(s) a receber: ${rec.map(docNum).join(', ')}</b><button class="btn sm c" data-a="tela" data-x="documentos">Receber</button></div>`:''}
+ ${conf.map(i=>`<div class="notice" style="--c:#D92D20"><span class="grow"><b>CANCELAMENTO</b> · ${esc(i.interno||i.qtd+' internos')} (${i.hora}) cancelado por ${esc(i.cancel.por)}: “${esc(i.cancel.just)}”</span><button class="btn sm r" data-a="confCancel" data-x="${i.id}">Ciente, confirmar</button></div>`).join('')}
+ ${nrs.map(i=>`<div class="notice" style="--c:#B54708"><span class="grow"><b>NÃO REALIZADO APONTADO</b> pela VTR ${i.vtr} · ${esc(i.interno)}: ${esc(i.nr.motivo)} · “${esc(i.nr.just)}”</span><button class="btn sm" data-a="regNR" data-x="${i.id}">Registrar Não Realizado</button></div>`).join('')}
+ ${pend.map(p=>pedidoBase(p)).join('')}
+ <div class="two"><section class="a col"><div class="card pad col"><div class="row"><h2 class="grow">RSD · Resumo de Serviço Designado</h2><div class="tabs"><button class="tab" data-a="filtro" data-k="rsd" data-x="geral" aria-pressed="${modo==='geral'}">Geral</button><button class="tab" data-a="filtro" data-k="rsd" data-x="vtr" aria-pressed="${modo==='vtr'}">Por VTR</button></div></div>
+ <div class="row" style="gap:6px">${Object.entries(grp).map(([k,n])=>`<button class="tab" data-a="rsdF" data-x="${esc(k)}" aria-pressed="${f===k}"><b>${n} ×</b>&nbsp;${esc(k)}</button>`).join('')||'<span class="mut sm">Nada em aberto.</span>'}${f?'<button class="btn sm" data-a="rsdF" data-x="">Limpar filtro</button>':''}</div></div>
+ <div class="col" style="gap:6px">${lista.map(i=>itemRow(i)).join('')||'<p class="mut">Nenhum item.</p>'}</div></section>
+ <aside class="b card pad col" style="position:sticky;top:12px"><h2>Ações (${sel.length} selecionado${sel.length===1?'':'s'})</h2>
+ <button class="btn y" data-a="designar" ${can('Pautado','Designado','Designação Recebida')?'':'disabled'}>Designar VTR / trocar VTR</button>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px"><button class="btn g sm" data-a="baseSt" data-x="Realizado" ${can('Em Andamento','Designação Recebida','Designado')?'':'disabled'}>Realizado</button><button class="btn n sm" data-a="baseSt" data-x="Encerrado" ${can('Realizado')?'':'disabled'}>Encerrar</button></div>
+ <button class="btn sm" data-a="regNRsel" ${sel.length&&ss.every(s=>ATIVOS.includes(s)||s==='Designado')?'':'disabled'}>Registrar Não Realizado</button>
+ <button class="btn sm" data-a="altSt" ${sel.length?'':'disabled'}>Alterar status (auditoria)</button>
+ <hr style="width:100%;border:0;border-top:1px solid var(--line)">
+ <button class="btn sm" data-a="pedir" data-x="correcao" ${sel.length?'':'disabled'}>Solicitar correção ao Planejamento</button>
+ <button class="btn sm" data-a="pedir" data-x="analise" ${sel.length?'':'disabled'}>Enviar para análise do CECOPEN</button>
+ <button class="btn sm" data-a="pedir" data-x="trocaBase" ${sel.length?'':'disabled'}>Solicitar troca de Base (CECOPEN)</button>
+ <button class="btn sm" data-a="pedir" data-x="cancelamento" ${sel.length?'':'disabled'}>Pedir cancelamento (CECOPEN)</button>
+ <span class="sm mut">Só a Base designa VTR. Status podem pular etapas e ser alterados até o fechamento do plantão; tudo fica no histórico.</span></aside></div>`;
+};
+function pedidoBase(p){
+ const it=item(p.item);const nm={verificacao:'VERIFICAÇÃO',inclusao:'SOLICITAÇÃO DE INCLUSÃO',vtrCorrecao:'PEDIDO DE CORREÇÃO DA VTR',vtrCancel:'PEDIDO DE CANCELAMENTO DA VTR'}[p.tipo]||p.tipo;
+ let acoes='';
+ if(p.tipo==='verificacao')acoes=`<button class="btn sm y" data-a="respVerif" data-x="${p.id}">Responder</button>`;
+ if(p.tipo==='inclusao')acoes=`<button class="btn sm y" data-a="aceitarInc" data-x="${p.id}">Aceitar</button><button class="btn sm" data-a="recusarInc" data-x="${p.id}">Recusar</button>`;
+ if(p.tipo==='vtrCorrecao')acoes=`<button class="btn sm y" data-a="encaminhar" data-x="${p.id}" data-k="PLAN">Encaminhar ao Planejamento</button>`;
+ if(p.tipo==='vtrCancel')acoes=`<button class="btn sm y" data-a="encaminhar" data-x="${p.id}" data-k="CEC">Encaminhar ao CECOPEN</button>`;
+ const desc=p.tipo==='inclusao'?`${TIPOS[p.dados.tipo]} · ${esc(p.dados.interno)} · ${esc(p.dados.origem)} → ${esc(p.dados.destino)}`:esc((it&&(it.interno||it.qtd+' internos'))+' ('+(it&&it.hora)+')');
+ return `<div class="notice" style="--c:#F5B700"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>${nm} · ${esc(p.de)} · ${p.em}</b><span class="sm">${desc}</span><span class="sm mut">“${esc(p.just)}”</span></span>${acoes}</div>`;
+}
+V.BASE.documentos=()=>{
+ const ds=S.docs.filter(d=>d.base==='NIT'&&d.estado==='Distribuído').slice().reverse();
+ return `<section class="card"><div class="pad"><h2>Documentos da Base Niterói</h2><span class="mut sm">OS, C.I., Extra-Pauta, Retificação e demais documentos com data do plantão ou futura.</span></div><div class="tbl"><table><thead><tr><th>Documento</th><th>Data</th><th>Itens</th><th>Situação</th><th></th></tr></thead><tbody>${ds.map(d=>{const fut=d.data>S.dia;return `<tr><td><b>${docNum(d)}</b>${d.retifica?`<div class="sm mut">retifica ${esc(docNum(doc(d.retifica)))}: ${esc(d.obs||'')}</div>`:''}</td><td>${fd(d.data)}</td><td>${d.itens.length}</td><td>${d.recebido?`<span class="chip on">Recebido ${d.recebidoEm||''}</span>`:fut?'<span class="chip">Futuro · entra no plantão do dia</span>':'<span class="chip" style="background:#7A2E0E;color:#FEDF89">A receber</span>'}</td><td class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm" data-a="verDoc" data-x="${d.id}">Ver</button>${!d.recebido&&!fut&&S.pl.NIT.st==='ativo'?`<button class="btn sm c" data-a="receberDoc" data-x="${d.id}">Receber</button>`:''}</td></tr>`}).join('')}</tbody></table></div></section>`;
+};
+V.BASE.criar=()=>S.pl.NIT.st!=='ativo'?'<div class="warn">Receba o plantão para criar documentos.</div>':criarWizard();
+V.BASE.mapa=()=>{const f=U.filtro.mapa||'todas';return `<div class="row"><div class="tabs grow">${[['todas','Todas as Bases'],['NIT','Só Niterói'],['alerta','Em alerta']].map(t=>`<button class="tab" data-a="filtro" data-k="mapa" data-x="${t[0]}" aria-pressed="${f===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn r" data-a="baseAlerta">Criar alerta por uma VTR</button></div><div class="two"><div class="a">${mapa(f==='todas'?null:f)}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.base==='NIT'&&a.tipo!=='G')}<span class="sm mut">A Base encerra alertas das suas VTRs. Vermelho: com justificativa. Amarelo: sem justificativa, com aviso ao CECOPEN. VTR fora de operação não aparece no mapa.</span></div></div>`};
+V.BASE.chat=()=>chatView('NIT',[['CEC','CECOPEN','icCEC'],...VTRS.filter(v=>v.base==='NIT').map(v=>['VTR:'+v.id,'VTR '+v.id,'icVTR']),...BASES.filter(b=>b[0]!=='NIT').map(b=>[b[0],'Base '+b[1],'icBASE'])]);
+
+/* ---------- VTR ---------- */
+V.VTR.plantao=()=>{
+ const st=S.vtr[U.vtr];
+ if(st.pl!=='ativo')return `<section class="hero"><div class="pic"><img src="${IMG.icVTR}" alt=""></div><div class="txt"><span class="eyebrow" style="color:#22D3EE">PRIMEIRO ATO DO PLANTÃO · VTR ${U.vtr}</span><h2 style="font-size:30px">Recebimento de Plantão</h2><p>Conferência da viatura só com o KM inicial. A missão e os dados são da VTR: quem entrar depois vê as mesmas informações.</p><label class="f" style="color:#C7D1E0">KM inicial<input id="km" class="inp" inputmode="numeric" value="84215" style="height:60px;font-size:24px;font-weight:800"></label><button class="btn big c" data-a="recPlVtr">RECEBER PLANTÃO</button></div></section>`;
+ return `<section class="card pad row"><img src="${IMG.icVTR}" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover"><span class="col grow" style="gap:2px;flex:1 1 260px"><b style="font-size:19px">Plantão recebido às ${st.em} · KM inicial ${esc(st.km)}</b><span class="mut">Sessão termina só ao tocar em Sair.</span></span><button class="btn y" data-a="tela" data-x="inicio">Ir ao Início</button></section>`;
+};
+function vtrGuard(){if(S.vtr[U.vtr].pl!=='ativo')return `<div class="warn">Receba o plantão da VTR primeiro (KM inicial).</div><button class="btn c big" data-a="tela" data-x="plantao" style="align-self:flex-start">Ir ao Recebimento de Plantão</button>`;return ''}
+V.VTR.inicio=()=>{
+ const g=vtrGuard();if(g)return g;
+ const its=vtrItens(U.vtr);const novos=its.filter(i=>i.status==='Designado');const c=contagem(its);
+ return `<div class="two"><section class="a col">${novos.length?`<div class="card pad row" style="border:2px solid #F5B700"><span class="col grow" style="gap:2px"><span class="eyebrow" style="color:#F5B700">NOVA MISSÃO DESIGNADA PELA BASE</span><b style="font-size:24px">${novos.length} ${novos.length===1?'item':'itens'} para receber</b></span><button class="btn y big" data-a="tela" data-x="missao">Ver missão</button></div>`:`<div class="card pad"><b style="font-size:20px">${its.length?'Missão em andamento':'Sem missão no momento'}</b><p class="mut" style="margin:4px 0 0">${its.length?'Acompanhe os itens na tela Missão.':'A VTR abre sem missão. Aguarde a designação da Base.'}</p></div>`}
+ <div class="grid g4">${['Designação Recebida','Em Andamento','Realizado','Encerrado'].map(s=>`<div class="card stat" style="--c:${ST[s][0]}"><b>${c[s]||0}</b><span>${s}</span></div>`).join('')}</div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"><button class="btn big" data-a="incluir">Solicitar Inclusão</button><button class="btn big" data-a="tela" data-x="mensagem">Mensagem</button></div></section>
+ <aside class="b card pad col"><h3>Ligações do tablet</h3>${ligar()}<span class="sm mut">Números funcionais do CECOPEN e da Base ainda a informar (dúvida 113).</span></aside></div>`;
+};
+function ligar(){return `<div class="col" style="gap:6px"><button class="btn g" data-a="ligar" data-x="CECOPEN">${svg('phone',18)} Ligar CECOPEN</button><button class="btn b" data-a="ligar" data-x="Base Niterói">${svg('phone',18)} Ligar Base</button><button class="btn r" data-a="ligar" data-x="SAMU 192">${svg('phone',18)} SAMU 192</button></div>`}
+V.VTR.missao=()=>{
+ const g=vtrGuard();if(g)return g;
+ const st=S.vtr[U.vtr];const its=vtrItens(U.vtr);
+ const novos=its.filter(i=>i.status==='Designado');
+ const conf=its.filter(i=>i.cancel&&i.cancel.vtr===false);
+ let h=conf.map(i=>`<div class="notice" style="--c:#D92D20"><span class="grow"><b>CANCELAMENTO</b> · ${esc(i.cancel.por)} cancelou ${i.hora} · ${esc(i.interno||'')}: “${esc(i.cancel.just)}”. Confirme que a equipe está ciente.</span><button class="btn sm r" data-a="confCancelVtr" data-x="${i.id}">Ciente, confirmar</button></div>`).join('');
+ if(novos.length)h+=`<div class="card pad row" style="border:2px solid #F5B700"><span class="col grow" style="gap:4px;flex:1 1 320px"><span class="eyebrow" style="color:#F5B700">NOVA MISSÃO · ${novos.length} ${novos.length===1?'ITEM':'ITENS'}</span><span class="mut">Ao receber, os itens passam a Designação Recebida e o SICOPE começa a enviar a localização até Encerrar Etapa. Pode adiar o Receber, mas não termina o plantão sem receber e executar.</span></span><button class="btn y big" data-a="receberMissao">Receber missão</button></div>`;
+ const vis=its.filter(i=>i.status!=='Designado');
+ if(!vis.length&&!novos.length)return h+`<div class="card pad"><b style="font-size:20px">Sem missão</b><p class="mut" style="margin:4px 0 0">${st.etapaEm?'Etapa encerrada às '+st.etapaEm+'. VTR Fora de Operação de Escolta: pode fazer outros serviços; o SICOPE não envia a localização.':'Aguardando designação da Base.'}</p></div>`;
+ const rsd={};vis.filter(i=>!['Encerrado','Cancelado'].includes(i.status)).forEach(i=>{const k=locNome(i.destino);rsd[k]=(rsd[k]||0)+1});
+ const sel=selItens();const ss=sel.map(i=>i.status);const can=(...l)=>sel.length&&ss.every(s=>l.includes(s));
+ const rec=vis.filter(i=>i.hist.some(x=>x.st==='Em Andamento'||x.st==='Realizado'));
+ const podeEtapa=st.op&&rec.length&&rec.every(i=>['Realizado','Encerrado','Não Realizado','Cancelado'].includes(i.status)||i.nr);
+ return h+`<div class="two"><section class="a col" style="gap:6px"><span class="sm mut" style="font-weight:700">RSD · ${Object.entries(rsd).map(([k,n])=>n+' × '+esc(k)).join(' · ')||'tudo encerrado'} · toque nos itens para selecionar</span>${vis.map(i=>itemRow(i)).join('')}</section>
+ <aside class="b card pad col"><h2>Atualizar status</h2><div class="grid" style="grid-template-columns:1fr 1fr;gap:6px">
+ <button class="btn b" data-a="vtrSt" data-x="Em Andamento" ${can('Designação Recebida')?'':'disabled'}>Recolher</button>
+ <button class="btn g" data-a="vtrSt" data-x="Realizado" ${can('Em Andamento','Designação Recebida')?'':'disabled'}>Apresentar / Entregar</button>
+ <button class="btn n" data-a="vtrSt" data-x="Encerrado" ${can('Realizado')?'':'disabled'}>Encerrar item</button>
+ <button class="btn" style="background:#B54708;border-color:#B54708;color:#fff" data-a="vtrNR" ${can('Designação Recebida','Em Andamento')?'':'disabled'}>Apontar Não Realizado</button></div>
+ <button class="btn sm" style="border-color:#F5B700;color:#F5B700" data-a="vtrPedir" data-x="verificacao" ${sel.length?'':'disabled'}>Solicitar verificação à Base</button>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" data-a="vtrPedir" data-x="vtrCorrecao" ${sel.length?'':'disabled'}>Pedir correção</button><button class="btn sm" data-a="vtrPedir" data-x="vtrCancel" ${sel.length?'':'disabled'}>Pedir cancelamento</button></div>
+ <button class="btn y big" data-a="encEtapa" ${podeEtapa?'':'disabled'}>ENCERRAR ETAPA</button>${podeEtapa?'':'<span class="sm mut">Libera quando todos os itens recolhidos por esta VTR estiverem Realizados.</span>'}
+ <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px"><button class="btn sm g" data-a="ligar" data-x="CECOPEN">CECOPEN</button><button class="btn sm b" data-a="ligar" data-x="Base Niterói">Base</button><button class="btn sm r" data-a="ligar" data-x="SAMU 192">SAMU 192</button></div></aside></div>`;
+};
+V.VTR.mensagem=()=>{const g=vtrGuard();if(g)return g;return chatView('VTR:'+U.vtr,[['NIT','Base Niterói','icBASE'],['CEC','CECOPEN','icCEC']])};
+V.VTR.alertas=()=>{const g=vtrGuard();if(g)return g;return `<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.vtr===U.vtr)}<span class="sm mut">A VTR encerra o próprio alerta, inclusive o criado pela Base. Vermelho exige justificativa; Amarelo avisa o CECOPEN.</span></div></div>`};
+function vLid(){
+ const L=U.lid;const src=L==='toque'?IMG.lidT:L==='aberta'?IMG.lidA:IMG.lidF;
+ return `<div class="lidwrap"><div id="lid" class="lid ${L}" role="group" aria-label="Alerta Operacional"><img id="lidimg" src="${src}" alt="Tampa do Alerta Operacional" draggable="false"><button class="glass" data-lid="1" aria-label="Tampa do Alerta Operacional. Mantenha pressionado por 3 segundos para liberar Vermelho e Amarelo."></button><span class="prog"></span><button class="hit" style="left:13.4%" data-a="alertaV" aria-label="Alerta Vermelho. Envia na hora."></button><button class="hit" style="left:50.8%" data-a="alertaA" aria-label="Alerta Amarelo. Abre os campos."></button><span class="lidtxt" id="lidtxt">${L==='aberta'?'LIBERADO · fecha sozinha em 5 min ou ao trocar de tela':L==='toque'?'Toque curto não libera. Segure por 3 segundos.':'ALERTA OPERACIONAL · segure 3 s para liberar'}</span></div></div>`;
+}
+
+/* ---------- CECOPEN ---------- */
+V.CEC.plantao=()=>plantaoSimples('CEC','icCEC','O CECOPEN recebe toda a documentação do plantão, acompanha as 8 Bases, trata exceções e cria Emergência Médica, Atendimento Ambulatorial e Extra-Pauta.',[[itensDia().length,'Itens do plantão (8 Bases)'],[pedidosPara('CEC').length,'Pedidos pendentes'],[alertasAtivos().length,'Alertas ativos'],[S.docs.filter(d=>d.data===S.dia&&d.estado==='Distribuído').length,'Documentos do dia']]);
+V.CEC.painel=()=>{
+ const its=itensDia();const semConf=S.itens.filter(i=>i.cancel&&(!i.cancel.base||i.cancel.vtr===false)).length;
+ return `<div class="row"><span class="grow"></span><button class="btn p" data-a="alertaGeral">Alerta Geral</button></div>
+ <div class="grid g4">${[[its.length,'Itens do plantão (8 Bases)','#0E9384','analises'],[pedidosPara('CEC').length+its.filter(i=>i.status==='Em Análise').length,'Análises e pedidos','#6941C6','analises'],[alertasAtivos().length,'Alertas ativos','#D92D20','mapa'],[semConf,'Cancelamento sem confirmação','#F5B700','analises']].map(s=>`<button class="card stat" data-a="tela" data-x="${s[3]}" style="--c:${s[2]};text-align:left;color:var(--ink)"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}</div>
+ <div class="two"><section class="a col"><h2>Bases · ${fdl(S.dia)}</h2>${basesCards()}</section><aside class="b col"><div class="card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.tipo==='G'&&a.porK==='CEC')}</div><div class="card pad col"><h2>Avisos recentes</h2>${S.avisos.filter(a=>a.para==='CEC').slice(0,5).map(a=>`<div class="sm"><b>${a.em}</b> · ${esc(a.t)}</div>`).join('')||'<span class="mut sm">Nenhum aviso.</span>'}</div></aside></div>`;
+};
+function basesCards(click){
+ return `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${BASES.map(b=>{const its=itensDia(b[0]);const done=its.filter(i=>['Realizado','Encerrado'].includes(i.status)).length;const pct=its.length?Math.round(done*100/its.length):0;const al=alertasAtivos().some(a=>a.base===b[0]);
+  return `<div class="card" style="overflow:hidden"><div style="position:relative"><img src="${IMG.icBASE}" alt="" style="width:100%;height:64px;object-fit:cover;display:block">${al?'<span style="position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:6px;background:#D92D20;color:#fff;font-size:11px;font-weight:800">ALERTA</span>':''}</div><div class="col" style="gap:6px;padding:10px 12px"><span class="row" style="gap:6px"><b class="grow">${b[1]}</b><b style="color:#6CE9A6">${pct}%</b></span><span style="height:8px;border-radius:4px;background:#1E3A63;overflow:hidden;display:block"><span style="height:100%;width:${pct}%;background:#0E9384;display:block"></span></span><span class="sm mut">${its.length} itens · ${done} realizados · ${its.filter(i=>i.status==='Não Realizado').length} não realizados</span></div></div>`}).join('')}</div>`;
+}
+V.CEC.analises=()=>{
+ const ps=pedidosPara('CEC');const em=S.itens.filter(i=>i.status==='Em Análise');
+ const q=(U.filtro.busca||'').toLowerCase();
+ const busca=q?S.itens.filter(i=>i.data===S.dia&&((i.interno||'').toLowerCase().includes(q)||docNum(doc(i.doc)).toLowerCase().includes(q))).slice(0,8):[];
+ return `<section class="card pad col"><h2>Pedidos para o CECOPEN</h2>${ps.map(p=>{const it=item(p.item);const nm={analise:'ANÁLISE',trocaBase:'TROCA DE BASE',cancelamento:'CANCELAMENTO',vtrCancel:'CANCELAMENTO (VTR via Base)'}[p.tipo];return `<div class="notice" style="--c:#7A5AF8"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>${nm} · Base ${BN[it.base]} · ${p.em}</b><span class="sm">${esc(it.interno||it.qtd+' internos')} · ${it.hora} · ${esc(it.origem)} → ${esc(it.destino)} · ${stTag(it.status)}</span><span class="sm mut">“${esc(p.just)}” · ${esc(p.de)}</span></span><button class="btn sm y" data-a="tratar" data-x="${it.id}" data-p="${p.id}">Tratar</button></div>`}).join('')||'<span class="mut sm">Nenhum pedido aberto.</span>'}</section>
+ <section class="card pad col"><h2>Itens Em Análise</h2>${em.map(i=>`<div class="notice" style="--c:#7A5AF8"><span class="grow"><b>${esc(i.interno)}</b> · Base ${BN[i.base]} · ${i.hora} · ${esc(i.origem)} → ${esc(i.destino)} · antes: ${esc(i.prev||'')}</span><button class="btn sm y" data-a="tratar" data-x="${i.id}">Decidir</button></div>`).join('')||'<span class="mut sm">Nenhum item em análise.</span>'}</section>
+ <section class="card pad col"><h2>Buscar item (agir por conta própria)</h2><form class="row" data-f="busca" style="flex-wrap:nowrap"><input id="busca" class="inp grow" value="${esc(U.filtro.busca||'')}" placeholder="Nome do interno ou nº do documento" aria-label="Buscar"><button class="btn" type="submit">Buscar</button></form>${busca.map(i=>`<div class="notice" style="--c:#22D3EE"><span class="grow"><b>${esc(i.interno||i.qtd+' internos')}</b> · ${BN[i.base]} · ${esc(docNum(doc(i.doc)))} · ${i.hora} ${stTag(i.status)}</span><button class="btn sm" data-a="tratar" data-x="${i.id}">Abrir ações</button></div>`).join('')}</section>`;
+};
+V.CEC.criar=()=>S.pl.CEC.st!=='ativo'?'<div class="warn">Receba o plantão do CECOPEN para criar documentos.</div>':criarWizard();
+V.CEC.mapa=()=>`<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><div class="row"><h2 class="grow">Alertas ativos</h2><button class="btn sm p" data-a="alertaGeral">Alerta Geral</button></div>${alertList(a=>a.tipo==='G'&&a.porK==='CEC')}<span class="sm mut">Vermelho e Amarelo são encerrados pela VTR ou pela Base. Alerta Geral dura 24 h e quem gerou pode desativar.</span></div></div>`;
+V.CEC.chat=()=>chatView('CEC',[...BASES.map(b=>[b[0],'Base '+b[1],'icBASE']),...VTRS.map(v=>['VTR:'+v.id,'VTR '+v.id+' · '+v.base,'icVTR'])]);
+
+/* ---------- SUPERVISÃO ---------- */
+V.SUP.painel=()=>{
+ const its=itensDia();const c=contagem(its);
+ return `<div class="grid g4">${STLIST.filter(s=>c[s]).map(s=>`<div class="card stat" style="--c:${ST[s][0]}"><b>${c[s]}</b><span>${ST[s][2]} ${s}</span></div>`).join('')}<div class="card stat" style="--c:#D92D20"><b>${alertasAtivos().length}</b><span>Alertas ativos</span></div></div>
+ <div class="two"><section class="a col">${basesCards()}</section><aside class="b col"><div class="card" style="overflow:hidden">${mapa()}</div><div class="card pad col"><h2>Alertas ativos</h2>${alertList(()=>false)}<span class="sm mut">A Supervisão só lê. Não opera itens e não acessa o chat.</span></div></aside></div>`;
+};
+V.SUP.relatorios=()=>{
+ const av=S.avisos.filter(a=>a.para==='CHEFEBASE');
+ return `${av.map(a=>`<div class="warn">Aviso ao Chefe de Base · ${a.em}: ${esc(a.t)}</div>`).join('')}${S.relatorios.slice().reverse().map(r=>`<section class="card pad col"><div class="row"><h2 class="grow">Base ${BN[r.base]} · plantão de ${fdl(r.data)} · Turma ${r.turma}</h2><span class="chip">Passado às ${r.em}</span></div>${relResumo(r)}</section>`).join('')||'<div class="card pad"><b>Nenhum relatório ainda.</b><p class="mut" style="margin:4px 0 0">O relatório chega quando a Base passa o plantão.</p></div>'}`;
+};
+V.SUP.mapa=()=>`<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(()=>false)}</div></div>`;
+
+/* ===== Modais ===== */
+function vModal(){
+ const m=U.modal;let h='';const wide=m.wide?' wide':'';
+ const fim=(lbl,cls)=>`<div class="row"><button class="btn" data-a="fechar">Cancelar</button><span class="grow"></span><button class="btn ${cls||'y'}" data-a="ok">${lbl}</button></div>`;
+ const its=(m.ids||[]).map(item).filter(Boolean);
+ const lista=its.length?`<div class="col" style="gap:4px">${its.map(i=>`<div class="sm"><b>${esc(i.hora)}</b> · ${esc(i.interno||i.qtd+' internos')} · ${esc(i.origem)} → ${esc(i.destino)} ${stTag(i.status)}</div>`).join('')}</div>`:'';
+ const just=(ph,v)=>`<label class="f">Justificativa (obrigatória)<textarea id="mjust" placeholder="${esc(ph||'')}">${esc(v||'')}</textarea></label>`;
+ switch(m.k){
+ case 'designar':h=`<h2>Designar VTR</h2>${lista}<div class="col" style="gap:6px">${VTRS.filter(v=>v.base==='NIT').map(v=>{const n=vtrItens(v.id).filter(i=>!['Encerrado','Cancelado','Não Realizado'].includes(i.status)).length;return `<label class="pf" style="cursor:pointer;color:var(--ink);background:var(--panel2);border-color:var(--line2)"><input type="radio" name="mvtr" value="${v.id}" ${v.id===(m.v||'06-2590')?'checked':''}><img src="${IMG.icVTR}" alt=""><span class="col grow" style="gap:0"><b>VTR ${v.id} · ${v.tipo}</b><span class="sm mut">${v.cap} · ${n} item(ns) em aberto · ${S.vtr[v.id].op?'em operação':'fora de operação'}</span></span></label>`}).join('')}</div>${fim('Designar')}`;break;
+ case 'just':h=`<h2>${esc(m.titulo)}</h2>${lista}${m.motivos?`<label class="f">Motivo<select id="mmot">${opt(m.motivos)}</select></label>`:''}${just(m.ph,m.def)}${m.nota?`<span class="sm mut">${esc(m.nota)}</span>`:''}${fim(m.btn||'Confirmar',m.cls)}`;break;
+ case 'altSt':h=`<h2>Alterar status (registro para auditoria)</h2>${lista}<label class="f">Novo status<select id="mst">${opt(STLIST.filter(s=>!['Criado','Enviado','Retirado da Pauta','Cancelado','Em Análise'].includes(s)))}</select></label>${just('Ex.: registro tardio, equipe informou por rádio.')}<span class="sm mut">Todos os status podem ser alterados até o fechamento do plantão. Cancelamento só pelo Planejamento ou CECOPEN; Em Análise só pelo CECOPEN.</span>${fim('Registrar')}`;break;
+ case 'hist':{const i=item(m.id),d=doc(i.doc);h=`<h2>${esc(i.interno||i.qtd+' internos')} · ${esc(docNum(d))}</h2><div class="sm mut">${esc(locNome(i.origem))} → ${esc(locNome(i.destino))} · ${esc(i.motivo)} · ${esc(i.hora)} · Base ${BN[i.base]}${i.vtr?' · VTR '+i.vtr:''} · ${stTag(i.status)}</div>${i.verif?`<div class="notice"><span>Verificação: “${esc(i.verif.just)}”${i.verif.resp?' · resposta da Base: “'+esc(i.verif.resp)+'”':' · aguardando a Base'}</span></div>`:''}<h3>Histórico (quem, quando, de onde)</h3><div class="tbl"><table><thead><tr><th>Quando</th><th>Status / ação</th><th>Quem</th><th>De onde</th><th>Justificativa</th></tr></thead><tbody>${i.hist.map(x=>`<tr><td>${esc(x.em)}</td><td>${x.st?stTag(x.st):esc(x.acao)}</td><td>${esc(x.por)}</td><td>${esc(x.de)}</td><td>${esc(x.just||'')}</td></tr>`).join('')}</tbody></table></div><div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;m.wide=1;break}
+ case 'doc':{const d=doc(m.id);const pode=P()==='PLAN';h=`<h2>${esc(TIPOS[d.tipo])} ${esc(d.num||'s/nº')}</h2><div class="sm mut">Base ${BN[d.base]} · ${fdl(d.data)} · criado por ${esc(d.criadoPor)} às ${esc(d.criadoEm)}${d.just?' · “'+esc(d.just)+'”':''}${d.obs?' · '+esc(d.obs):''}</div><div class="col" style="gap:6px">${d.itens.map(item).map(i=>`<div class="notice" style="--c:${ST[i.status][0]}"><span class="grow sm"><b>${esc(i.hora)} · ${esc(i.interno||i.qtd+' internos')}</b> · ${esc(i.origem)} → ${esc(i.destino)} · ${esc(i.motivo)} ${stTag(i.status)}</span>${pode&&!['Cancelado','Encerrado','Retirado da Pauta'].includes(i.status)?`<button class="btn sm" data-a="corrigir" data-x="${i.id}">Corrigir</button><button class="btn sm r" data-a="cancelar" data-x="${i.id}">Cancelar</button>`:''}<button class="btn sm" data-a="verItem" data-x="${i.id}">Histórico</button></div>`).join('')}</div><div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;m.wide=1;break}
+ case 'corrigir':{const i=item(m.id);h=`<h2>Corrigir item</h2><div class="sm mut">${esc(i.interno)} · ${esc(docNum(doc(i.doc)))}</div><div class="grid g3"><label class="f">Horário<input id="chora" type="time" value="${esc(i.hora)}"></label><label class="f">Origem<select id="corig">${opt(LOCAIS.map(l=>[l,locNome(l)]),i.origem)}</select></label><label class="f">Destino<select id="cdest">${opt(LOCAIS.map(l=>[l,locNome(l)]),i.destino)}</select></label><label class="f">Motivo<select id="cmot">${opt(MOTIVOS,i.motivo)}</select></label><label class="f">Periculosidade<select id="cper">${opt(PERIC,i.peric)}</select></label></div>${just('O que foi corrigido e por quê','Destino corrigido a pedido da Base.')}<span class="sm mut">A correção não muda o status. A Base e a VTR são avisadas.</span>${fim('Salvar correção')}`;break}
+ case 'tratar':{const i=item(m.id);const p=m.p?S.pedidos.find(x=>x.id===m.p):null;h=`<h2>Tratar item · ${esc(i.interno||i.qtd+' internos')}</h2><div class="sm mut">Base ${BN[i.base]} · ${esc(docNum(doc(i.doc)))} · ${i.hora} · ${esc(i.origem)} → ${esc(i.destino)} · ${stTag(i.status)}</div>${p?`<div class="notice"><span>Pedido: ${esc(p.tipo)} · “${esc(p.just)}” · ${esc(p.de)}</span></div>`:''}
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">${i.status!=='Em Análise'?`<button class="btn p" data-a="cecAcao" data-x="analise">Pôr Em Análise</button>`:`<button class="btn" data-a="cecAcao" data-x="voltar">Voltar ao status anterior (${esc(i.prev||'')})</button>`}<button class="btn" data-a="cecAcao" data-x="troca">Trocar de Base</button><button class="btn" data-a="corrigir" data-x="${i.id}" ${p?`data-p="${p.id}"`:''}>Corrigir item</button><button class="btn r" data-a="cecAcao" data-x="cancelar">Cancelar item</button>${p?`<button class="btn" data-a="cecAcao" data-x="negar">Responder sem alterar</button>`:''}</div>
+  <label class="f">Nova Base (para troca)<select id="mbase">${opt(BASES.filter(b=>b[0]!==i.base).map(b=>[b[0],b[1]]),'GRR')}</select></label>${just('Decisão do CECOPEN',p?'':'Verificação de rotina pelo CECOPEN.')}<span class="sm mut">Em Análise: a Base é informada. Troca de Base: o Item vira Retirado da Pauta e nasce um Item novo na outra Base, sem formalização do Planejamento.</span><div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;break}
+ case 'alertaA':h=`<h2>Alerta Amarelo · grau reduzido</h2><label class="f">DESCRIÇÃO DA OCORRÊNCIA (obrigatório)<textarea id="adesc" placeholder="Ex.: pneu furado na Av. Exemplo, equipe segura."></textarea></label><div class="col" style="gap:6px"><span class="sm" style="font-weight:800">OCUPAÇÃO DA VTR (obrigatório)</span><div class="row" style="gap:6px">${OCUP.map(o=>`<label class="tab" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="aocup" value="${o}">${o}</label>`).join('')}</div></div>${fim('Emitir Alerta Amarelo')}`;break;
+ case 'baseAlerta':h=`<h2>Novo alerta por uma VTR da Base</h2><span class="mut sm">Use quando a VTR não consegue emitir. Vai para todas as VTRs, Bases, CECOPEN e Supervisão.</span><div class="grid g3"><label class="f">Tipo<select id="atipo"><option value="V">Vermelho</option><option value="A">Amarelo</option></select></label><label class="f">VTR<select id="avtr">${opt(VTRS.filter(v=>v.base==='NIT').map(v=>[v.id,'VTR '+v.id]))}</select></label><label class="f">Ocupação (Amarelo)<select id="aocup2">${opt(OCUP)}</select></label></div><label class="f">Descrição<textarea id="adesc">Equipe não responde há 15 min.</textarea></label>${fim('Emitir alerta','r')}`;break;
+ case 'geral':h=`<h2>Alerta Geral</h2><span class="mut sm">Comunicado a todas as equipes. Dura 24 horas; quem gerou pode desativar.</span><label class="f">Mensagem<textarea id="adesc">Interdição na Ponte Rio-Niterói. Usem rota alternativa.</textarea></label>${fim('Emitir Alerta Geral','p')}`;break;
+ case 'incluir':h=`<h2>Solicitar Inclusão à Base</h2><span class="mut sm">A VTR não cria documentos: pede à Base, que aceita ou recusa. O Item aceito já sai designado a esta VTR.</span><div class="grid g3"><label class="f">Tipo<select id="itipo">${opt([['EP','Extra-Pauta'],['RET','Retorno de Acautelado'],['AA','Atendimento Ambulatorial'],['EM','Emergência Médica']])}</select></label><label class="f">Interno (nome ou quantidade)<input id="iint" value="Interno Exemplo 71"></label><label class="f">Origem<select id="iorig">${opt(LOCAIS.map(l=>[l,locNome(l)]),'Fórum Niterói')}</select></label><label class="f">Destino<select id="idest">${opt(LOCAIS.map(l=>[l,locNome(l)]),'SEPPENTD')}</select></label></div>${just('','Interno liberado no fórum precisa retornar à Unidade.')}${fim('Enviar à Base')}`;break;
+ case 'ligar':h=`<h2>Ligando para ${esc(m.x)}</h2><div class="card pad col" style="align-items:center;text-align:center"><span style="font-size:44px;font-weight:900">${m.x==='SAMU 192'?'192':'(número a informar)'}</span><span class="mut">${m.x==='SAMU 192'?'SAMU':'Celular funcional do '+esc(m.x)} · o tablet faz a ligação</span></div><span class="sm mut">No protótipo a ligação não é feita. No sistema fica registrado o efeito sobre o Item.</span><div class="row"><span class="grow"></span><button class="btn r" data-a="fechar">Encerrar ligação</button></div>`;break;
+ case 'passar':{const its=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia&&i.status==='Realizado');h=`<h2>Passar plantão · Turma ${S.pl.NIT.turma}</h2><span class="mut">Confirme que tudo foi encerrado ou justificado.</span>${its.length?`<div class="warn">${its.length} Item(ns) Realizado(s) e não Encerrado(s). Sem justificativa viram alerta ao Chefe de Plantão que sai e ao Chefe de Base.</div>${its.map(i=>`<label class="f">${esc(i.hora)} · ${esc(i.interno)} → ${esc(i.destino)}<input id="pj_${i.id}" placeholder="Justificativa (opcional)"></label>`).join('')}`:'<div class="ok">Nenhum Item Realizado sem encerramento.</div>'}${fim('Passar plantão','n')}`;break}
+ case 'resp':h=`<h2>${esc(m.titulo)}</h2>${lista}<label class="f">Resposta<textarea id="mjust">${esc(m.def||'')}</textarea></label>${fim('Enviar')}`;break;
+ case 'retif':{const d=doc(m.id);h=`<h2>Retificação da ${esc(docNum(d))}</h2><span class="mut sm">Documento novo, disponibilizado a quem executa. Precisa ser recebido pela Base e não altera os Itens já distribuídos: a Base faz as substituições.</span><label class="f">Item a substituir<select id="rsub">${opt(d.itens.map(item).map(i=>[i.id,i.hora+' · '+i.interno]))}</select></label><label class="f">Novo interno (SIPEN simulado)<select id="rnovo">${opt(S.sipen.filter(s=>!s.usado).map(s=>[s.id,s.interno+' · '+s.origem+' → '+s.destino]))}</select></label><label class="f">Observação<textarea id="mjust">Substituição por determinação judicial.</textarea></label>${fim('Emitir Retificação','p')}`;break}
+ case 'avisos':{const k=avisosKey();const av=S.avisos.filter(a=>a.para===k);h=`<h2>Avisos</h2>${av.map(a=>`<div class="notice" style="--c:${a.lido?'#475467':'#F5B700'}"><span class="grow sm"><b>${a.em}</b> · ${esc(a.t)}</span></div>`).join('')||'<p class="mut">Nenhum aviso.</p>'}<div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;av.forEach(a=>a.lido=true);break}
+ }
+ return `<div class="ov" data-a="ovl"><div class="dlg${m.wide?' wide':''}" role="dialog" aria-modal="true">${h}</div></div>`;
+}
+
+/* ===== Roteiro ===== */
+const ROT=[
+ ['PLAN','plantao','Planejamento recebe o plantão.',()=>S.pl.PLAN.st==='ativo'],
+ ['BASE','plantao','Base Niterói recebe o plantão: os Itens das OS 157 e 158 e da CI 041 viram Pautado.',()=>S.pl.NIT.st!=='fechado'],
+ ['BASE','missoes','Base vê o RSD, seleciona 3 itens e designa a VTR 06-2590.',()=>S.itens.some(i=>i.vtr==='06-2590')],
+ ['VTR','plantao','VTR 06-2590 informa o KM inicial e recebe o plantão.',()=>S.vtr['06-2590'].pl==='ativo'],
+ ['VTR','missao','VTR recebe a missão: passa a enviar localização.',()=>S.itens.some(i=>i.vtr==='06-2590'&&i.hist.some(h=>h.st==='Designação Recebida'))],
+ ['VTR','missao','VTR marca Recolher e depois Apresentar/Entregar (Em Andamento → Realizado).',()=>S.itens.some(i=>i.vtr==='06-2590'&&i.hist.some(h=>h.st==='Realizado'))],
+ ['VTR','inicio','VTR toca em Solicitar Inclusão (ex.: Retorno de Acautelado).',()=>S.pedidos.some(p=>p.tipo==='inclusao')],
+ ['BASE','missoes','Base aceita a inclusão: o Item já sai designado à VTR que pediu.',()=>S.pedidos.some(p=>p.tipo==='inclusao'&&p.st!=='aberto')],
+ ['VTR','missao','VTR segura a tampa por 3 s e emite um Alerta Amarelo (descrição + ocupação).',()=>S.alertas.some(a=>a.vtr==='06-2590'&&a.tipo==='A')],
+ ['BASE','missoes','Base envia um item para análise do CECOPEN.',()=>S.pedidos.some(p=>p.tipo==='analise')],
+ ['CEC','analises','CECOPEN trata o pedido: Em Análise, troca de Base ou cancelamento.',()=>S.pedidos.some(p=>p.para==='CEC'&&p.st!=='aberto')],
+ ['BASE','missoes','Base (e VTR, se designada) confirma o cancelamento.',()=>S.itens.some(i=>i.cancel&&i.cancel.base)],
+ ['CEC','chat','CECOPEN troca mensagem com a Base ou a VTR.',()=>S.msgs.some(m=>m.de==='CEC'&&m.u)],
+ ['PLAN','criar','Planejamento cria a OS de amanhã a partir do SIPEN (não envia).',()=>S.docs.some(d=>d.tipo==='OS'&&d.novo)],
+ ['PLAN','documentos','Planejamento emite uma Retificação da CI 041 e distribui às 19h (Diária de amanhã).',()=>S.docs.some(d=>d.tipo==='RETIF')&&S.diarias.length>1],
+ ['BASE','documentos','Base recebe a Retificação.',()=>S.docs.some(d=>d.tipo==='RETIF'&&d.recebido)],
+ ['VTR','missao','VTR encerra os itens e toca em ENCERRAR ETAPA.',()=>!!S.vtr['06-2590'].etapaEm],
+ ['BASE','plantao','Base passa o plantão (relatório automático).',()=>S.relatorios.length>0],
+ ['SUP','relatorios','Supervisão vê itens por status, alertas e o relatório.',()=>S.relatorios.length>0&&U.supViu]];
+function vRoteiro(){
+ return `<aside class="drawer" aria-label="Roteiro da demonstração"><div class="row"><h2 class="grow" style="color:#22D3EE">Roteiro de um plantão</h2><button class="btn sm" style="background:transparent;color:#fff" data-a="roteiro">Fechar</button></div><span class="sm" style="color:#C7D1E0">Toque em “Ir” para abrir o perfil e a tela. Os passos se marcam sozinhos quando a ação acontece. Dados de internos e servidores são fictícios.</span>${ROT.map((r,i)=>{let d=false;try{d=r[3]()}catch(e){}return `<div class="stp${d?' done':''}"><span class="n">${d?'✓':i+1}</span><span class="col grow" style="gap:4px"><span class="sm"><b style="color:${PERFIS[r[0]].cor}">${r[0]==='VTR'?'VTR 06-2590':PERFIS[r[0]].nome}</b> · ${esc(r[2])}</span></span><button class="btn sm" style="background:#1B3558;color:#fff;border-color:#2D4D7C" data-a="ir" data-x="${i}">Ir</button></div>`}).join('')}<button class="btn" style="background:transparent;color:#C7D1E0;border-color:#2D4D7C" data-a="reset">Reiniciar demonstração</button></aside>`;
+}
+
+/* ===== Ações ===== */
+const A={};
+A.loginSel=x=>{U.loginSel=x};
+A.instalar=()=>{const e=window.__instalar;if(e){e.prompt();e.userChoice.finally(()=>{window.__instalar=null;render()})}};
+A.entrar=()=>{const p=U.loginSel||'BASE';if(p==='VTR'){const v=val('lvtr');if(v)U.vtr=v}U.perfil=p;U.sel=[];U.criar=null;if(p==='SUP')U.supViu=true};
+A.sair=()=>{if(P()==='VTR')lidReset();U.perfil=null;U.modal=null};
+A.reset=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=seed();U.perfil=null;U.modal=null;U.sel=[];U.criar=null;U.tela={};U.supViu=false;toast('Demonstração reiniciada.')};
+A.tela=x=>{U.tela[P()]=x;U.sel=[];U.fRSD=null;if(x==='criar')U.criar=null;lidReset();if(P()==='SUP'&&x==='relatorios')U.supViu=true;window.scrollTo(0,0)};
+A.tema=()=>{S.tema[P()]=S.tema[P()]==='claro'?'escuro':'claro'};
+A.roteiro=()=>{U.roteiro=!U.roteiro};
+A.ir=x=>{const r=ROT[+x];U.perfil=r[0];if(r[0]==='VTR')U.vtr='06-2590';U.tela[r[0]]=r[1];U.sel=[];U.criar=null;U.roteiro=false;if(r[0]==='SUP')U.supViu=true;lidReset()};
+A.filtro=(x,e)=>{U.filtro[e.dataset.k]=x;U.fRSD=null};
+A.rsdF=x=>{U.fRSD=x||null};
+A.sel=x=>{U.sel=U.sel.includes(x)?U.sel.filter(i=>i!==x):[...U.sel,x]};
+A.verItem=x=>{U.modal={k:'hist',id:x}};
+A.verDoc=x=>{U.modal={k:'doc',id:x}};
+A.fechar=()=>{U.modal=null};
+A.ovl=(x,e,ev)=>{if(ev.target.classList.contains('ov'))U.modal=null;else return false};
+A.avisos=()=>{U.modal={k:'avisos'}};
+A.recPl=x=>{S.pl[x]={st:'ativo',em:hhmm()};toast('Plantão recebido.')};
+A.passPl=x=>{S.pl[x]={st:'fechado'};toast('Plantão passado.')};
+A.recPlBase=()=>{S.pl.NIT.st='ativo';S.pl.NIT.em=hhmm();let n=0;S.docs.filter(d=>d.base==='NIT'&&d.estado==='Distribuído'&&d.data<=S.dia&&!d.recebido).forEach(d=>{n+=d.itens.length;receberDoc(d)});sysMsg('CEC|NIT','Base Niterói recebeu o plantão (Turma '+S.pl.NIT.turma+').');toast(n+' itens passaram a Pautado.')};
+A.passPlBase=()=>{U.modal={k:'passar'}};
+A.proxPl=()=>{S.dia=addDia(S.dia,1);const t=S.pl.NIT.turma;S.pl.NIT={st:'fechado',turma:t==='D'?'A':String.fromCharCode(t.charCodeAt(0)+1)};VTRS.filter(v=>v.base==='NIT').forEach(v=>S.vtr[v.id]={pl:'fechado',km:'',op:false});S.pl.PLAN={st:'fechado'};S.pl.CEC={st:'fechado'};toast('Novo plantão: '+fdl(S.dia)+'.')};
+A.recPlVtr=()=>{const km=val('km');if(!km){toast('Informe o KM inicial.');return}Object.assign(S.vtr[U.vtr],{pl:'ativo',km,em:hhmm()});U.tela.VTR='inicio';toast('Plantão da VTR recebido. KM '+km+'.')};
+/* Planejamento */
+A.criarTipo=x=>{U.tela[P()]='criar';U.criar={passo:P()==='PLAN'?2:2,tipo:x,sel:[],base:'NIT'}};
+A.criarVolta=()=>{const c=U.criar;c.passo=Math.max(1,c.passo-1)};
+A.criarPasso=x=>{U.criar.passo=+x};
+A.sipenSel=x=>{const c=U.criar;c.sel=c.sel.includes(x)?c.sel.filter(i=>i!==x):[...c.sel,x]};
+A.criarFim=()=>{const c=U.criar;const base=val('cbase'),data=val('cdata')||S.dia,dataF=val('cdataf');const os=['OS','CI'].includes(c.tipo);
+ const d=newDoc(c.tipo,base,data,os?'Criado':'Distribuído',{dataF:dataF||null});
+ c.sel.forEach(sid=>{const s=S.sipen.find(x=>x.id===sid);s.usado=true;const it=newItem(base,data,s,d.id,os?'Criado':'Enviado');it.hist.push({st:os?'Criado':'Enviado',por:ator(),em:hhmm(),de:'Importado do SIPEN (simulado)'});d.itens.push(it.id)});
+ if(!os){d.distEm=S.dia+' '+hhmm();aviso(base==='NIT'?'NIT':'CEC',TIPOS[c.tipo]+' '+(d.num||'s/nº')+' enviado pelo Planejamento para a Base '+BN[base]+'.')}
+ U.criar=null;U.tela.PLAN='documentos';toast(docNum(d)+(os?' criado. Sai na distribuição das 19h.':' enviado à Base '+BN[base]+'.'))};
+A.distribuir=()=>{const cs=S.docs.filter(d=>d.estado==='Criado');if(!cs.length)return;const amanha=addDia(S.dia,1);
+ cs.forEach(d=>{d.estado='Distribuído';d.distEm=S.dia+' 19:00';d.itens.map(item).forEach(i=>{i.status='Enviado';i.hist.push({st:'Enviado',por:ator(),em:hhmm(),de:'Distribuição das 19h'})});if(d.base==='NIT'&&d.data<=S.dia)aviso('NIT',docNum(d)+' chegou e precisa ser recebido.')});
+ let di=S.diarias.find(x=>x.data===amanha);if(!di){di={data:amanha,em:S.dia+' 19:00',docs:[]};S.diarias.push(di)}
+ S.docs.filter(d=>d.estado==='Distribuído'&&d.data===amanha&&d.tipo!=='RETIF').forEach(d=>{if(!di.docs.includes(d.id))di.docs.push(d.id)});
+ ['NIT','CEC'].forEach(k=>aviso(k,'Distribuição das 19h: '+cs.length+' documento(s) e Diária de '+fdl(amanha)+'.'));
+ toast(cs.length+' documento(s) distribuídos. Diária de '+fdl(amanha)+' publicada.')};
+A.retificar=x=>{U.modal={k:'retif',id:x}};
+A.alertaGeral=()=>{U.modal={k:'geral'}};
+A.corrigir=(x,e)=>{U.modal={k:'corrigir',id:x,p:e.dataset.p||null}};
+A.cancelar=x=>{U.modal={k:'just',titulo:'Cancelar item',ids:[x],btn:'Cancelar item',cls:'r',ph:'Motivo do cancelamento',nota:'Só o Planejamento e o CECOPEN cancelam. Base e VTR são comunicadas e confirmam.',acao:'cancelar'}};
+A.responder=x=>{U.modal={k:'resp',titulo:'Responder pedido',pid:x,def:'Dados conferidos com o SIPEN: estão corretos.',acao:'responder'}};
+/* Base */
+A.designar=()=>{U.modal={k:'designar',ids:[...U.sel]}};
+A.baseSt=x=>{const its=selItens();its.forEach(i=>{setSt(i,x);if(x==='Encerrado')i.encJust=null});U.sel=[];toast(its.length+' item(ns): '+x+'.')};
+A.regNRsel=()=>{U.modal={k:'just',titulo:'Registrar Não Realizado',ids:[...U.sel],motivos:NR_MOT,acao:'regNR',ph:'Ex.: interno desistiu, termo assinado vai ao papel.'}};
+A.regNR=x=>{const i=item(x);U.modal={k:'just',titulo:'Registrar Não Realizado apontado pela VTR',ids:[x],motivos:NR_MOT,acao:'regNR',def:i.nr?i.nr.just:''}};
+A.altSt=()=>{U.modal={k:'altSt',ids:[...U.sel]}};
+A.pedir=x=>{const t={correcao:['Solicitar correção ao Planejamento','PLAN'],analise:['Enviar para análise do CECOPEN','CEC'],trocaBase:['Solicitar troca de Base ao CECOPEN','CEC'],cancelamento:['Pedir cancelamento ao CECOPEN','CEC']}[x];U.modal={k:'just',titulo:t[0],ids:[...U.sel],acao:'pedido',tipo:x,para:t[1],ph:'Justificativa'}};
+A.confCancel=x=>{const i=item(x);i.cancel.base=true;nota(i,'Cancelamento confirmado pela Base');toast('Cancelamento confirmado.')};
+A.receberDoc=x=>{const d=doc(x);receberDoc(d);toast(docNum(d)+' recebido: itens Pautado.')};
+A.respVerif=x=>{U.modal={k:'resp',titulo:'Responder verificação',pid:x,def:'Conferido com a Unidade: interno consta na lista, pode seguir.',acao:'respVerif'}};
+A.aceitarInc=x=>{const p=S.pedidos.find(q=>q.id===x);const dd=p.dados;const d=newDoc(dd.tipo,'NIT',S.dia,'Distribuído',{recebido:true,just:p.just});const it=newItem('NIT',S.dia,{interno:dd.interno,origem:dd.origem,destino:dd.destino,motivo:dd.tipo==='EM'?'Emergência Médica':dd.tipo==='AA'?'Atendimento Ambulatorial':dd.tipo==='RET'?'Transferência':'Audiência',hora:hhmm(),peric:'MÉDIA'},d.id,'Pautado');d.itens.push(it.id);it.hist.push({st:'Pautado',por:ator(),em:hhmm(),de:'Inclusão pedida pela VTR '+p.vtr,just:p.just});it.vtr=p.vtr;setSt(it,'Designado','',{de:'Aceite da inclusão'});p.st='aceito';aviso('VTR:'+p.vtr,'Base aceitou: '+docNum(d)+' já designado a esta VTR.');toast(docNum(d)+' criado e designado à VTR '+p.vtr+'.')};
+A.recusarInc=x=>{U.modal={k:'resp',titulo:'Recusar inclusão',pid:x,def:'Sem VTR disponível; CECOPEN acionado.',acao:'recusarInc'}};
+A.encaminhar=(x,e)=>{const p=S.pedidos.find(q=>q.id===x);p.st='encaminhado';S.pedidos.push({id:'p'+Date.now(),tipo:p.tipo==='vtrCorrecao'?'correcao':'vtrCancel',item:p.item,para:e.dataset.k,de:'Base Niterói (pedido da VTR '+p.vtr+')',just:p.just,em:hhmm(),st:'aberto'});toast('Pedido encaminhado.')};
+A.baseAlerta=()=>{U.modal={k:'baseAlerta'}};
+A.encAlerta=x=>{const a=S.alertas.find(q=>q.id===x);if(a.tipo==='V')U.modal={k:'just',titulo:'Desativar Alerta Vermelho',acao:'encV',aid:x,def:'Equipe fez contato. Situação normalizada.'};else{fecharAlerta(a,'')}};
+function fecharAlerta(a,just){a.ativo=false;a.fimEm=hhmm();a.fimPor=ator();a.fimJust=just;if(a.tipo==='A'){aviso('CEC','Alerta Amarelo da VTR '+a.vtr+' encerrado por '+ator()+' (aviso automático).');sysMsg('CEC|'+a.base,'Alerta Amarelo da VTR '+a.vtr+' encerrado (aviso automático).')}if(a.vtr&&S.vtr[a.vtr]&&a.tipo==='V'&&!vtrItens(a.vtr).some(i=>['Designação Recebida','Em Andamento'].includes(i.status)))S.vtr[a.vtr].op=S.vtr[a.vtr].opAntes||false;toast('Alerta encerrado.')}
+/* VTR */
+A.receberMissao=()=>{vtrItens(U.vtr).filter(i=>i.status==='Designado').forEach(i=>setSt(i,'Designação Recebida'));S.vtr[U.vtr].op=true;S.vtr[U.vtr].etapaEm=null;aviso('NIT','VTR '+U.vtr+' recebeu a missão.');toast('Missão recebida. Localização ligada.')};
+A.vtrSt=x=>{const its=selItens();its.forEach(i=>setSt(i,x));U.sel=[];toast(its.length+' item(ns): '+x+'. Base e CECOPEN já veem.')};
+A.vtrNR=()=>{U.modal={k:'just',titulo:'Apontar Não Realizado',ids:[...U.sel],motivos:NR_MOT,acao:'vtrNR',ph:'O que aconteceu',nota:'A Base registra o Não Realizado. Desistência: o termo assinado vai à documentação em papel.'}};
+A.vtrPedir=x=>{const t={verificacao:'Solicitar verificação à Base',vtrCorrecao:'Pedir correção (via Base)',vtrCancel:'Pedir cancelamento (via Base)'}[x];U.modal={k:'just',titulo:t,ids:[...U.sel],acao:'vtrPedido',tipo:x,def:x==='verificacao'?'Unidade informa que o interno não está na lista.':''}};
+A.confCancelVtr=x=>{const i=item(x);i.cancel.vtr=true;nota(i,'Cancelamento confirmado pela VTR');toast('Cancelamento confirmado pela VTR '+U.vtr+'.')};
+A.encEtapa=()=>{S.vtr[U.vtr].op=false;S.vtr[U.vtr].etapaEm=hhmm();aviso('NIT','VTR '+U.vtr+' encerrou a etapa: Fora de Operação de Escolta.');toast('Etapa encerrada. VTR Fora de Operação de Escolta.')};
+A.incluir=()=>{U.modal={k:'incluir'}};
+A.ligar=x=>{U.modal={k:'ligar',x}};
+A.alertaV=()=>{lidReset();const st=S.vtr[U.vtr];st.opAntes=st.op;st.op=true;S.alertas.push({id:'a'+Date.now(),tipo:'V',vtr:U.vtr,base:'NIT',desc:'Emergência da equipe.',em:hhmm(),ativo:true,por:'VTR '+U.vtr});aviso('CEC','ALERTA VERMELHO da VTR '+U.vtr+' com localização.');aviso('NIT','ALERTA VERMELHO da VTR '+U.vtr+'.');toast('ALERTA VERMELHO enviado com a localização.')};
+A.alertaA=()=>{lidReset();U.modal={k:'alertaA'}};
+/* CECOPEN */
+A.tratar=(x,e)=>{U.modal={k:'tratar',id:x,p:e.dataset.p||null}};
+A.cecAcao=x=>{const m=U.modal,i=item(m.id),p=m.p?S.pedidos.find(q=>q.id===m.p):null;const j=val('mjust');
+ if(!j){toast('Escreva a justificativa.');return}
+ if(x==='analise'){setSt(i,'Em Análise',j);aviso(i.base==='NIT'?'NIT':'CEC','CECOPEN colocou '+(i.interno||'item')+' Em Análise: '+j);sysMsg('CEC|'+i.base,'Item '+(i.interno||'')+' ('+i.hora+') Em Análise pelo CECOPEN.')}
+ if(x==='voltar'){setSt(i,i.prev||'Pautado',j);aviso('NIT','Análise concluída: item volta a '+i.status+'.')}
+ if(x==='troca'){const nb=val('mbase');setSt(i,'Retirado da Pauta',j,{de:'Troca de Base para '+BN[nb]});const od=doc(i.doc);S.ndoc++;const d={id:'d'+S.ndoc,novo:true,tipo:od.tipo,num:od.num,base:nb,data:i.data,estado:'Distribuído',recebido:false,criadoPor:'CECOPEN',criadoEm:hhmm(),itens:[],just:'Troca de Base pelo CECOPEN: '+j,obs:'Item vindo da Base '+BN[i.base]};S.docs.push(d);const n=newItem(nb,i.data,i,d.id,'Enviado');n.hist.push({st:'Enviado',por:ator(),em:hhmm(),de:'Troca de Base (de '+BN[i.base]+')',just:j});d.itens.push(n.id);if(i.vtr)i.cancel=null;aviso(i.base==='NIT'?'NIT':'CEC','Item '+(i.interno||'')+' trocado para a Base '+BN[nb]+'.')}
+ if(x==='cancelar'){setSt(i,'Cancelado',j);i.cancel={por:'CECOPEN',just:j,base:false,vtr:i.vtr?false:null};if(i.vtr)aviso('VTR:'+i.vtr,'CECOPEN cancelou '+(i.interno||'item')+'. Confirme.');aviso('NIT','CECOPEN cancelou '+(i.interno||'item')+'. Confirme.')}
+ if(p){p.st='resolvido';p.resp=j}
+ U.modal=null;toast({analise:'Item Em Análise. Base informada.',voltar:'Item voltou ao status anterior.',troca:'Base trocada.',cancelar:'Item cancelado. Base e VTR confirmam.',negar:'Pedido respondido.'}[x])};
+A.conv=x=>{U.conv[{BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC'}[P()]]=x};
+
+/* Confirmação dos modais */
+A.ok=()=>{const m=U.modal;const j=val('mjust');const its=(m.ids||[]).map(item).filter(Boolean);
+ const need=()=>{if(!j){toast('A justificativa é obrigatória.');return true}return false};
+ switch(m.k){
+ case 'designar':{const r=document.querySelector('input[name=mvtr]:checked');if(!r)return;const v=r.value;its.forEach(i=>{const troca=i.vtr&&i.vtr!==v;i.vtr=v;setSt(i,'Designado','',troca?{de:'Troca de VTR'}:{})});aviso('VTR:'+v,its.length+' item(ns) designado(s) pela Base.');U.sel=[];toast(its.length+' item(ns) designado(s) à VTR '+v+'.');break}
+ case 'altSt':{if(need())return;const st=val('mst');if(st==='Encerrado'&&its.some(i=>i.status!=='Realizado'&&!i.hist.some(h=>h.st==='Realizado'))){toast('Encerrado só depois de Realizado.');return}its.forEach(i=>setSt(i,st,j,{de:origemAcao()+' · alteração para auditoria'}));U.sel=[];toast('Status alterado e registrado.');break}
+ case 'just':{
+  if(m.acao==='encV'){if(need())return;fecharAlerta(S.alertas.find(a=>a.id===m.aid),j);break}
+  if(need())return;
+  if(m.acao==='cancelar'){its.forEach(i=>{setSt(i,'Cancelado',j);i.cancel={por:PERFIS[P()].nome,just:j,base:i.base!=='NIT',vtr:i.vtr?false:null};if(i.base==='NIT')aviso('NIT',PERFIS[P()].nome+' cancelou '+i.interno+'.')});toast('Item cancelado.');break}
+  if(m.acao==='regNR'){const mot=val('mmot');its.forEach(i=>{setSt(i,'Não Realizado',mot+' · '+j);i.nr=i.nr||{motivo:mot,just:j}});U.sel=[];toast('Não Realizado registrado.');break}
+  if(m.acao==='vtrNR'){const mot=val('mmot');its.forEach(i=>{i.nr={motivo:mot,just:j,em:hhmm()};nota(i,'Não Realizado apontado pela VTR: '+mot,j)});aviso('NIT','VTR '+U.vtr+' apontou Não Realizado.');U.sel=[];toast('Não Realizado apontado. A Base registra.');break}
+  if(m.acao==='pedido'){its.forEach(i=>{S.pedidos.push({id:'p'+Date.now()+i.id,tipo:m.tipo,item:i.id,para:m.para,de:'Base Niterói · Chefe de Plantão',just:j,em:hhmm(),st:'aberto'});nota(i,'Pedido: '+m.titulo,j)});aviso(m.para,'Base Niterói: '+m.titulo.toLowerCase()+'.');U.sel=[];toast('Pedido enviado.');break}
+  if(m.acao==='vtrPedido'){its.forEach(i=>{S.pedidos.push({id:'p'+Date.now()+i.id,tipo:m.tipo,item:i.id,para:'NIT',de:'VTR '+U.vtr,vtr:U.vtr,just:j,em:hhmm(),st:'aberto'});if(m.tipo==='verificacao')i.verif={just:j,resp:null};nota(i,m.titulo,j)});aviso('NIT','VTR '+U.vtr+': '+m.titulo.toLowerCase()+'.');U.sel=[];toast('Enviado à Base Niterói.');break}
+  break}
+ case 'corrigir':{if(need())return;const i=item(m.id);const antes=i.hora+' '+i.origem+'→'+i.destino;i.hora=val('chora');i.origem=val('corig');i.destino=val('cdest');i.motivo=val('cmot');i.peric=val('cper');nota(i,'Corrigido pelo '+PERFIS[P()].nome+' (antes: '+antes+')',j);if(m.p){const p=S.pedidos.find(q=>q.id===m.p);p.st='resolvido';p.resp='Corrigido: '+j}aviso(i.base==='NIT'?'NIT':'CEC','Item '+i.interno+' corrigido pelo '+PERFIS[P()].nome+'.');if(i.vtr)aviso('VTR:'+i.vtr,'Item '+i.interno+' corrigido.');toast('Correção salva. Base avisada.');break}
+ case 'alertaA':{const d=val('adesc');const o=document.querySelector('input[name=aocup]:checked');if(!d||!o){toast('Descrição e ocupação são obrigatórias.');return}S.alertas.push({id:'a'+Date.now(),tipo:'A',vtr:U.vtr,base:'NIT',desc:d,ocup:o.value,em:hhmm(),ativo:true,por:'VTR '+U.vtr});aviso('CEC','Alerta Amarelo da VTR '+U.vtr+'.');aviso('NIT','Alerta Amarelo da VTR '+U.vtr+'.');toast('Alerta Amarelo enviado a todas as VTRs, Bases, CECOPEN e Supervisão.');break}
+ case 'baseAlerta':{const t=val('atipo'),v=val('avtr');if(t==='V'){S.vtr[v].opAntes=S.vtr[v].op;S.vtr[v].op=true}S.alertas.push({id:'a'+Date.now(),tipo:t,vtr:v,base:'NIT',desc:'Emitido pela Base Niterói: '+val('adesc'),ocup:t==='A'?val('aocup2'):'',em:hhmm(),ativo:true,por:'Base Niterói'});aviso('VTR:'+v,'A Base criou um alerta por esta VTR. A VTR pode encerrá-lo.');aviso('CEC','Base Niterói criou alerta pela VTR '+v+'.');toast('Alerta emitido.');break}
+ case 'geral':{const d=val('adesc');if(!d)return;S.alertas.push({id:'a'+Date.now(),tipo:'G',desc:d,em:hhmm(),ativo:true,por:PERFIS[P()].nome,porK:P()});toast('Alerta Geral enviado a todos por 24 h.');break}
+ case 'incluir':{if(need())return;const dd={tipo:val('itipo'),interno:val('iint'),origem:val('iorig'),destino:val('idest')};S.pedidos.push({id:'p'+Date.now(),tipo:'inclusao',para:'NIT',de:'VTR '+U.vtr,vtr:U.vtr,dados:dd,just:j,em:hhmm(),st:'aberto'});aviso('NIT','VTR '+U.vtr+' solicitou inclusão: '+TIPOS[dd.tipo]+'.');toast('Solicitação enviada à Base.');break}
+ case 'passar':{const its2=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia&&i.status==='Realizado');const pend=[],js=[];its2.forEach(i=>{const v=val('pj_'+i.id);const nm=i.hora+' '+i.interno;if(v){js.push(nm+': '+v);nota(i,'Realizado não Encerrado justificado no fim do plantão',v)}else pend.push(nm)});
+  const doDia=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia);const r={base:'NIT',data:S.dia,turma:S.pl.NIT.turma,em:hhmm(),cont:contagem(doDia),pend,just:js};S.relatorios.push(r);
+  if(pend.length){aviso('NIT','Alerta ao Chefe de Plantão que sai: '+pend.length+' item(ns) Realizado(s) e não Encerrado(s) sem justificativa.');aviso('CHEFEBASE','Base Niterói, plantão de '+fdl(S.dia)+': '+pend.length+' item(ns) Realizado(s) e não Encerrado(s) sem justificativa.')}
+  aviso('SUP','Relatório de fim de plantão da Base Niterói ('+fdl(S.dia)+').');S.pl.NIT.st='passado';toast('Plantão passado. Relatório enviado à Supervisão.');break}
+ case 'resp':{if(need())return;const p=S.pedidos.find(q=>q.id===m.pid);p.resp=j;
+  if(m.acao==='respVerif'){p.st='resolvido';const i=item(p.item);i.verif.resp=j;nota(i,'Verificação respondida pela Base',j);aviso('VTR:'+p.vtr,'Base respondeu a verificação: '+j)}
+  if(m.acao==='recusarInc'){p.st='recusado';aviso('VTR:'+p.vtr,'Base recusou a inclusão: '+j)}
+  if(m.acao==='responder'){p.st='resolvido'}
+  toast('Resposta enviada.');break}
+ case 'retif':{if(need())return;const d0=doc(m.id),sub=item(val('rsub')),s=S.sipen.find(x=>x.id===val('rnovo'));if(!s)return;s.usado=true;const d=newDoc('RETIF',d0.base,d0.data,'Distribuído',{retifica:d0.id,obs:'Substituir '+sub.interno+' por '+s.interno+'. '+j,distEm:S.dia+' '+hhmm()});const it=newItem(d0.base,d0.data,Object.assign({},s,{hora:sub.hora,destino:sub.destino}),d.id,'Enviado');it.hist.push({st:'Enviado',por:ator(),em:hhmm(),de:'Retificação '+d.num});d.itens.push(it.id);aviso(d0.base==='NIT'?'NIT':'CEC','Retificação '+d.num+' da '+docNum(d0)+' precisa ser recebida.');toast('Retificação '+d.num+' emitida. A Base precisa receber.');break}
+ }
+ U.modal=null;
+};
+
+/* ===== Eventos ===== */
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;if(!A[a])return;if(a!=='ovl')ev.preventDefault();const r=A[a](t.dataset.x,t,ev);if(r===false)return;render()});
+document.addEventListener('submit',ev=>{const f=ev.target.closest('form[data-f]');if(!f)return;ev.preventDefault();
+ if(f.dataset.f==='msg'){const t=val('msgtxt');if(!t)return;const eu={BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC'}[P()];S.msgs.push({c:[eu,f.dataset.x].sort().join('|'),de:eu,t,em:hhmm(),u:true})}
+ if(f.dataset.f==='busca'){U.filtro.busca=val('busca')}
+ render();const i=document.getElementById('msgtxt');if(i)i.focus()});
+/* Tampa: segurar 3 s */
+let lt1,lt2,lt3;
+function lidSet(st){U.lid=st;const el=document.getElementById('lid');if(!el)return;el.className='lid '+st;document.getElementById('lidimg').src=st==='toque'?IMG.lidT:st==='aberta'?IMG.lidA:IMG.lidF;document.getElementById('lidtxt').textContent=st==='aberta'?'LIBERADO · fecha sozinha em 5 min ou ao trocar de tela':st==='toque'?'Toque curto não libera. Segure por 3 segundos.':st==='segurando'?'Segurando… continue por 3 segundos':'ALERTA OPERACIONAL · segure 3 s para liberar'}
+function lidReset(){clearTimeout(lt1);clearTimeout(lt2);clearTimeout(lt3);U.lid='fechada'}
+function lidDown(){if(U.lid==='aberta'||U.lid==='segurando')return;clearTimeout(lt3);lidSet('segurando');lt1=setTimeout(()=>{lidSet('aberta');lt2=setTimeout(()=>{if(U.lid==='aberta')lidSet('fechada')},300000)},3000)}
+function lidUp(){if(U.lid!=='segurando')return;clearTimeout(lt1);lidSet('toque');lt3=setTimeout(()=>{if(U.lid==='toque')lidSet('fechada')},2200)}
+document.addEventListener('pointerdown',ev=>{if(ev.target.closest('[data-lid]')){ev.preventDefault();lidDown()}});
+document.addEventListener('pointerup',lidUp);document.addEventListener('pointercancel',lidUp);
+document.addEventListener('contextmenu',ev=>{if(ev.target.closest('.lid'))ev.preventDefault()});
+document.addEventListener('keydown',ev=>{if(ev.target.closest&&ev.target.closest('[data-lid]')&&(ev.key===' '||ev.key==='Enter')){ev.preventDefault();if(!ev.repeat)lidDown()}});
+document.addEventListener('keyup',ev=>{if(ev.target.closest&&ev.target.closest('[data-lid]')&&(ev.key===' '||ev.key==='Enter')){ev.preventDefault();lidUp()}});
+
+window.addEventListener('online',render);window.addEventListener('offline',render);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__instalar=e;render()});
+render();
+window.__sicope={S:()=>S,U,A,render};
+}
+</script>
+
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
