@@ -51,10 +51,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .chip{padding:7px 12px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;background:var(--soft);color:var(--mut)}
 .on{background:#053321;color:#6CE9A6}
 .claro .on{background:#D1FADF;color:#05603A}
-.strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 26px;font-size:14px;font-weight:700}
-.strip.V{background:#7A1E16;color:#FFE4E1;border-left:7px solid #F04438}
-.strip.A{background:#F5B700;color:#0B1F3A;border-left:7px solid #93370D}
-.strip.G{background:#3E1C96;color:#EBE9FE;border-left:7px solid #9B8AFB}
+.strip{display:block;width:100%;border:0;text-align:left;padding:1px 26px;font:700 12px/15px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.strip.V{background:#B42318;color:#FFF;border-left:6px solid #FDA29B}
+.strip.A{background:#F5B700;color:#0B1F3A;border-left:6px solid #93370D}
+.strip.G{background:#3E1C96;color:#EBE9FE;border-left:6px solid #9B8AFB}
 .tag{padding:3px 9px;border-radius:7px;font-size:12px;font-weight:900;letter-spacing:.4px;background:rgba(0,0,0,.25)}
 main{flex:1 1 auto;padding:20px 26px 32px;display:flex;flex-direction:column;gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(2,8,20,.18)}
@@ -81,18 +81,29 @@ h3{margin:0;font-size:16px;font-weight:800}
 .btn.n{background:#0B1F3A;border-color:#0B1F3A;color:#fff}
 .btn.big{height:64px;font-size:19px;border-radius:16px;letter-spacing:.5px}
 .btn.sm{height:38px;font-size:13px;padding:0 12px;border-radius:10px}
-.stat{padding:14px 16px;display:flex;flex-direction:column;gap:2px;border-top:5px solid var(--c,#0E9384)}
-.stat b{font-size:30px;font-weight:800;line-height:1.1}
-.stat span{font-size:13.5px;font-weight:700;color:var(--mut)}
+.stat{padding:10px 14px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.035)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important;backdrop-filter:none!important}
+.stat b{font-size:24px;font-weight:800;line-height:1.1}
+.stat span{font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px}
+.stat span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#0E9384);flex-shrink:0}
+.claro .stat{background:rgba(255,255,255,.6)!important}
+.acts{border:2px solid rgba(245,183,0,.55)!important}
+.sec{font-size:13px;font-weight:800;letter-spacing:1.2px;color:var(--mut);margin:4px 0 -4px}
 .st{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
 .tbl{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
 th{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
 tr.sel td{background:rgba(245,183,0,.14)}
-.it{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:16px;background:var(--panel2);border:3px solid transparent;color:var(--ink);text-align:left;width:100%}
+.it{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 8px;border-radius:10px;font-size:14px;background:var(--panel2);border:3px solid transparent;color:var(--ink);text-align:left;width:100%}
 .it[aria-pressed=true]{border-color:#F5B700;background:var(--soft)}
-.it img{width:78px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#0B1F3A}
+.it .l1,.it .l2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .l2{font-size:12.5px;color:var(--mut)}
+.it .hr{font-weight:800;font-size:15px;width:44px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.it .box{width:24px;height:24px;border-radius:7px}
+.ib{width:38px;height:38px;flex-shrink:0;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--mut);display:flex;align-items:center;justify-content:center;padding:0}
+.lst{display:flex;flex-direction:column;gap:4px}
+.chatwin{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top,0px)) 16px max(12px,env(safe-area-inset-bottom,0px))}
+.chatwin .msgs{flex:1 1 auto;max-height:none}
 .box{width:28px;height:28px;flex-shrink:0;border-radius:8px;border:2px solid #5A7298;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0B1F3A}
 .it[aria-pressed=true] .box{background:#F5B700;border-color:#F5B700}
 .it .st{white-space:normal;text-align:center;max-width:118px;flex-shrink:0}
@@ -325,7 +336,7 @@ function render(){
  else h=vShell();
  if(U.modal)h+=vModal();
  if(U.roteiro)h+=vRoteiro();
- h+=`<button class="fab" data-a="roteiro">${U.roteiro?'Fechar roteiro':'Roteiro da demonstração'}</button>`;
+ if(!(U.chatAberto&&window.matchMedia('(max-width:760px)').matches))h+=`<button class="fab" data-a="roteiro">${U.roteiro?'Fechar roteiro':'Roteiro da demonstração'}</button>`;
  if(U.toast)h+=`<div class="toast" role="status">${esc(U.toast)}</div>`;
  app.innerHTML=h;
  const w=app.querySelector('.wall');if(w&&!w.classList.contains('claro'))w.style.backgroundImage=`url(${IMG.bg})`;
@@ -370,18 +381,21 @@ function vShell(){
 }
 function avisosKey(){return {PLAN:'PLAN',BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC',SUP:'SUP'}[P()]}
 function vStrip(){
- return alertasAtivos().map(a=>{const nome={V:'ALERTA VERMELHO',A:'ALERTA AMARELO',G:'ALERTA GERAL'}[a.tipo];
-  const quem=a.tipo==='G'?'Emitido por '+a.por:'VTR '+a.vtr+' · Base '+BN[a.base];
-  return `<div class="strip ${a.tipo}" role="alert"><span class="tag">${nome}</span><span class="grow">${esc(quem)} · ${a.em}${a.desc?' · '+esc(a.desc):''}${a.ocup?' · '+a.ocup:''}</span>${a.tipo!=='G'&&P()!=='VTR'&&P()!=='SUP'?`<button class="btn sm" data-a="tela" data-x="${P()==='BASE'||P()==='CEC'||P()==='PLAN'?'mapa':'painel'}" style="background:rgba(0,0,0,.25);color:inherit;border-color:rgba(255,255,255,.3)">Ver no mapa</button>`:''}</div>`}).join('');
+ const al=alertasAtivos();if(!al.length)return '';
+ const t=al.some(a=>a.tipo==='V')?'V':al.some(a=>a.tipo==='A')?'A':'G';
+ const txt=al.map(a=>({V:'VERMELHO',A:'AMARELO',G:'GERAL'}[a.tipo])+' '+(a.tipo==='G'?a.desc:'VTR '+a.vtr+' ('+a.base+') '+a.em+(a.desc&&a.tipo==='A'?' · '+a.desc:''))).join('   •   ');
+ const dest={PLAN:'mapa',BASE:'mapa',CEC:'mapa',VTR:'alertas',SUP:'mapa'}[P()];
+ return `<button class="strip ${t}" role="alert" data-a="tela" data-x="${dest}" aria-label="${al.length} alerta(s) ativo(s). Abrir mapa de alertas.">${al.length} ALERTA${al.length>1?'S':''} · ${esc(txt)}</button>`;
 }
 function unread(k){return S.msgs.filter(m=>m.c.split('|').includes(k)&&m.de!==k&&m.de!=='SYS'&&!(m.lido||[]).includes(k)).length}
 
 /* ===== Componentes ===== */
+function quemItem(it){const d=doc(it.doc);if(it.qtd)return it.qtd+' interno'+(it.qtd>1?'s':'')+(d&&d.tipo==='RET'?' (retorno)':' (recolhimento)');return it.interno}
 function itemRow(it,opts){
  opts=opts||{};const on=U.sel.includes(it.id);const d=doc(it.doc);
- const flags=[];if(it.verif)flags.push(it.verif.resp?'Verificação respondida':'Verificação pedida');if(it.nr&&it.status!=='Não Realizado')flags.push('Não Realizado apontado');if(it.cancel&&(!it.cancel.base||it.cancel.vtr===false))flags.push('Cancelamento a confirmar');(it.flags||[]).forEach(f=>flags.push(f));
- const quem=it.qtd?it.qtd+' internos (recolhimento)':it.interno;
- return `<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="it" data-a="${opts.noSel?'verItem':'sel'}" data-x="${it.id}" aria-pressed="${on}">${opts.noSel?'':`<span class="box">${on?'✓':''}</span>`}<img src="${locImg(it.destino)}" alt=""><span class="col grow" style="gap:2px"><span class="row" style="gap:8px"><b style="font-size:18px">${esc(it.hora||'--:--')}</b><b>${esc(quem)}</b>${it.peric?`<span class="sm mut">${esc(it.peric)}</span>`:''}</span><span class="sm mut">${esc(locNome(it.origem))} → ${esc(locNome(it.destino))} · ${esc(it.motivo)} · ${esc(docNum(d))}${it.vtr?' · VTR '+it.vtr:''}${opts.base?' · '+BN[it.base]:''}</span>${flags.length?`<span class="row" style="gap:4px">${flags.map(f=>`<span class="flag">${esc(f)}</span>`).join('')}</span>`:''}</span>${stTag(it.status==='Designado'&&P()==='VTR'?'Designado':it.status)}</button>${opts.noSel?'':`<button class="btn sm" data-a="verItem" data-x="${it.id}" aria-label="Histórico do item">Histórico</button>`}</div>`;
+ const flags=[];if(it.verif)flags.push(it.verif.resp?'Verificação respondida':'Verificação pedida');if(it.nr&&it.status!=='Não Realizado')flags.push('NR apontado');if(it.cancel&&(!it.cancel.base||it.cancel.vtr===false))flags.push('Cancel. a confirmar');
+ const l2=[docNum(d),it.vtr?'VTR '+it.vtr:'',it.peric,opts.base?BN[it.base]:''].filter(Boolean).join(' · ');
+ return `<div class="row" style="gap:4px;flex-wrap:nowrap"><button class="it" data-a="${opts.noSel?'verItem':'sel'}" data-x="${it.id}" aria-pressed="${on}">${opts.noSel?'':`<span class="box">${on?'✓':''}</span>`}<span class="hr">${esc(it.hora||'--:--')}</span><span class="grow" style="min-width:0"><span class="l1"><b>${esc(quemItem(it))}</b> · ${esc(locNome(it.origem))} → ${esc(locNome(it.destino))} · ${esc(it.motivo)}</span><span class="l2">${esc(l2)}${flags.map(f=>` <span class="flag">${esc(f)}</span>`).join('')}</span></span>${stTag(it.status)}</button>${opts.noSel?'':`<button class="ib" data-a="verItem" data-x="${it.id}" aria-label="Histórico do item" title="Histórico">${svg('clock',18)}</button>`}</div>`;
 }
 function selItens(){return U.sel.map(item).filter(Boolean)}
 function mapa(filtro){
@@ -405,8 +419,13 @@ function chatView(eu,convs){
  const nomeDe=d=>d==='CEC'?'CECOPEN':(d.startsWith('VTR:')?'VTR '+d.slice(4):'Base '+(BN[d]||d));
  const ms=S.msgs.filter(m=>m.c===key).map(m=>m.de==='SYS'?`<div class="bub sys">${esc(m.t)} · ${m.em}</div>`:`<div class="bub${m.de===eu?' me':''}"><small>${esc(nomeDe(m.de))} · ${m.em}</small>${esc(m.t)}</div>`).join('')||'<p class="mut sm">Nenhuma mensagem ainda.</p>';
  const curNome=convs.find(c=>c[0]===cur)[1];
+ const form=`<form class="row" data-f="msg" data-x="${esc(cur)}" style="flex-wrap:nowrap"><input id="msgtxt" class="inp grow" placeholder="Escreva a mensagem" aria-label="Mensagem" autocomplete="off"><button class="btn y" type="submit">Enviar</button></form>`;
+ if(window.matchMedia('(max-width:760px)').matches){
+  if(!U.chatAberto)return `<div class="card pad col">${list}</div>`;
+  return `<div class="chatwin" role="dialog" aria-label="${esc(curNome)}"><div class="row" style="flex-wrap:nowrap"><button class="btn sm" data-a="chatVoltar">‹ Conversas</button><h2 class="grow" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(curNome)}</h2></div><div class="msgs">${ms}</div>${form}</div>`;
+ }
  return `<div class="two"><div class="card pad b col" style="flex:1 1 260px">${list}</div><div class="card pad a col" style="flex:2 1 420px"><h2>${esc(curNome)}</h2><div class="msgs">${ms}</div>
- <form class="row" data-f="msg" data-x="${esc(cur)}" style="flex-wrap:nowrap"><input id="msgtxt" class="inp grow" placeholder="Escreva a mensagem" aria-label="Mensagem" autocomplete="off"><button class="btn y" type="submit">Enviar</button></form>
+ ${form}
  <span class="sm mut">Voz segue por rádio e telefone. As mensagens ficam registradas (prazo de guarda pendente).</span></div></div>`;
 }
 
@@ -425,8 +444,9 @@ V.PLAN.plantao=()=>plantaoSimples('PLAN','icPLAN','O Planejamento monta as OSs e
 V.PLAN.inicio=()=>{
  const criados=S.docs.filter(d=>d.estado==='Criado');
  const tiles=['OS','CI','EP','RET','EM','AA'].map(t=>`<button class="tile" data-a="criarTipo" data-x="${t}"><img src="${IMG[TIMG[t]]}" alt=""><span><b>Criar ${TSIG[t]}</b><span class="sm mut">${TIPOS[t]}</span></span></button>`).join('');
- return `<section class="col"><div class="row"><h2 class="grow">Criar documento</h2><button class="btn p" data-a="alertaGeral">Alerta Geral</button></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${tiles}</div></section>
- <section class="grid g4"><div class="card stat" style="--c:#BDB4FE"><b>${criados.length}</b><span>Criados, aguardando a distribuição</span></div><div class="card stat" style="--c:#0E9384"><b>${S.docs.filter(d=>d.estado==='Distribuído').length}</b><span>Documentos distribuídos</span></div><button class="card stat" data-a="tela" data-x="pedidos" style="--c:#F5B700;text-align:left;color:var(--ink)"><b style="color:#FEC84B">${pedidosPara('PLAN').length}</b><span>Pedidos das Bases ›</span></button><div class="card stat" style="--c:#D92D20"><b>${alertasAtivos().length}</b><span>Alertas ativos</span></div></section>
+ return `<section class="card pad col acts"><div class="row"><h2 class="grow">Criar documento</h2><button class="btn p" data-a="alertaGeral">Emitir Alerta Geral</button></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tiles}</div></section>
+ <div class="sec">SITUAÇÃO DO DIA</div>
+ <section class="grid g4"><div class="stat" style="--c:#BDB4FE"><b>${criados.length}</b><span>Criados, aguardando 19h</span></div><div class="stat" style="--c:#0E9384"><b>${S.docs.filter(d=>d.estado==='Distribuído').length}</b><span>Distribuídos</span></div><div class="stat" style="--c:#F5B700"><b>${pedidosPara('PLAN').length}</b><span>Pedidos das Bases${pedidosPara('PLAN').length?' · <a href="#" data-a="tela" data-x="pedidos">ver</a>':''}</span></div><div class="stat" style="--c:#D92D20"><b>${alertasAtivos().length}</b><span>Alertas ativos</span></div></section>
  <section class="card pad col"><div class="row"><h2 class="grow">Distribuição das 19h</h2><button class="btn y" data-a="distribuir" ${criados.length?'':'disabled'}>DISTRIBUIR AGORA (${criados.length})</button></div><span class="mut">Distribui por um botão todos os documentos criados e publica a Diária do dia seguinte (${fdl(addDia(S.dia,1))}). Cada Base recebe os seus.</span>${criados.map(d=>`<div class="notice" style="--c:#BDB4FE"><b class="grow">${docNum(d)} · Base ${BN[d.base]} · ${d.itens.length} itens · para ${fd(d.data)}</b><span class="chip">Criado · distribui às 19h</span></div>`).join('')}</section>`;
 };
 V.PLAN.criar=()=>criarWizard();
@@ -440,28 +460,31 @@ function criarWizard(){
   if(P()!=='PLAN')h+=`<p class="mut sm" style="margin:0">${P()==='BASE'?'A Base cria para si: o Item já entra Pautado. Extra-Pauta, Emergência Médica e Atendimento Ambulatorial são numerados pela Base (ex.: 038/2026NIT); Retorno e Recolhimento não têm número.':'O CECOPEN cria Extra-Pauta, Emergência Médica e Atendimento Ambulatorial para qualquer Base (inclusive de madrugada). A Base precisa receber o documento.'}</p>`;
   return `<section class="card pad col">${h}</section>`;
  }
- if(P()==='PLAN'&&c.passo===2){
+ if(P()==='PLAN'&&c.passo===2&&c.tipo!=='RET'){
   const lista=S.sipen.filter(s=>!s.usado);
   h+=`<div class="row"><h2 class="grow">Movimentações do SIPEN · ${TIPOS[c.tipo]}</h2><span class="chip">${c.sel.length} selecionados</span></div><p class="mut sm" style="margin:0">Simulação: a forma de obter as movimentações do SIPEN ainda está pendente (dúvida 71). Toque para incluir no documento.</p>
   <div class="col" style="gap:6px">${lista.map(s=>{const on=c.sel.includes(s.id);return `<button class="it" data-a="sipenSel" data-x="${s.id}" aria-pressed="${on}"><span class="box">${on?'✓':''}</span><img src="${locImg(s.destino)}" alt=""><span class="col grow" style="gap:2px"><span class="row" style="gap:8px"><b style="font-size:17px">${s.hora}</b><b>${esc(s.interno)}</b><span class="sm mut">${s.peric}</span></span><span class="sm mut">${esc(locNome(s.origem))} → ${esc(locNome(s.destino))} · ${s.motivo}</span></span></button>`}).join('')||'<p class="mut">Todas as movimentações simuladas já foram usadas.</p>'}</div>
   <div class="row"><button class="btn" data-a="criarVolta">Voltar</button><span class="grow"></span><button class="btn y" data-a="criarPasso" data-x="3" ${c.sel.length?'':'disabled'}>Avançar</button></div>`;
   return `<section class="card pad col">${h}</section>`;
  }
- if(P()==='PLAN'&&c.passo===3){
+ if(P()==='PLAN'&&c.passo===3&&c.tipo!=='RET'){
   const amanha=addDia(S.dia,1),def=c.tipo==='OS'?amanha:S.dia;
   h+=`<h2>Base responsável e data</h2><div class="grid g3"><label class="f">Base executora<select id="cbase">${opt(BASES.map(b=>[b[0],b[1]+' ('+b[0]+')']),c.base)}</select></label><label class="f">Data de execução<input id="cdata" type="date" value="${def}"></label><label class="f">Data final (OS de mais de um dia)<input id="cdataf" type="date"></label></div>
   <div class="notice" style="--c:#BDB4FE"><span>${['OS','CI'].includes(c.tipo)?'O documento é criado e numerado na sequência estadual, mas NÃO é enviado: sai na distribuição das 19h.':'Extra-Pauta, Retorno, Emergência Médica e Atendimento Ambulatorial seguem na hora para a Base, que precisa receber.'}</span></div>
   <div class="row"><button class="btn" data-a="criarVolta">Voltar</button><span class="grow"></span><button class="btn y big" data-a="criarFim">Criar ${TSIG[c.tipo]}</button></div>`;
   return `<section class="card pad col">${h}</section>`;
  }
- /* Base / CECOPEN: formulário */
+ /* Base / CECOPEN / Planejamento: formulário */
  const t=c.tipo;
- const ehRec=t==='REC';
- h+=`<h2>${TIPOS[t]}</h2><div class="grid g3">
- ${P()==='CEC'?`<label class="f">Base executora<select id="fbase">${opt(BASES.map(b=>[b[0],b[1]]),'NIT')}</select></label>`:''}
- ${ehRec?`<label class="f">Nº de internos (obrigatório)<input id="fqtd" type="number" min="1" value="3"></label><label class="f">Local do recolhimento (obrigatório)<select id="flocal">${opt([...FORUNS,...Object.keys(HOSP).map(k=>[k,HOSP[k]]),['outro','Outro']])}</select></label><label class="f">Destino (opcional, só orienta)<select id="fdest"><option value="">Não informar</option>${opt(['Local de Origem','Unidade de Origem do Interno'])}</select></label><label class="f">Itens recolhidos (opcional)<input id="fint" placeholder="Ex.: Interno Exemplo 01, 02"></label>`:
- `<label class="f">${t==='RET'?'Interno acautelado':'Nome do interno ou quantidade'}<input id="fint" value="Interno Exemplo ${60+S.nid%30}"></label><label class="f">${t==='RET'?'Unidade Acauteladora (origem)':'Origem'}<select id="forig">${opt(LOCAIS.map(l=>[l,locNome(l)]),'SEPPENTD')}</select></label><label class="f">${t==='RET'?'Unidade de Origem do interno (destino)':'Destino'}<select id="fdest">${opt(LOCAIS.map(l=>[l,locNome(l)]),t==='EM'?'SEPPENHH':t==='AA'?'SEPPENHA':'Fórum Niterói')}</select></label><label class="f">Motivo<select id="fmot">${opt(MOTIVOS,t==='EM'?'Emergência Médica':t==='AA'?'Atendimento Ambulatorial':'Audiência')}</select></label><label class="f">Horário<input id="fhora" type="time" value="${t==='EM'?hhmm():'14:30'}"></label><label class="f">Periculosidade<select id="fper">${opt(PERIC,'MÉDIA')}</select></label>`}
- </div><label class="f">Justificativa (obrigatória)<textarea id="fjust">${t==='EM'?'Unidade informa interno com dor torácica.':t==='RET'?'Interno ficou acautelado após audiência no Fórum Capital.':ehRec?'Recolher internos deixados no destino.':'Solicitação da Unidade recebida por telefone.'}</textarea></label>
+ const ehRec=t==='REC',ehRet=t==='RET',saude=t==='EM'||t==='AA';
+ const baseSel=P()!=='BASE'?`<label class="f">Base executora<select id="fbase">${opt(BASES.map(b=>[b[0],b[1]]),'NIT')}</select></label>`:'';
+ let campos='';
+ if(ehRec)campos=`<label class="f">Nº de internos (obrigatório)<input id="fqtd" type="number" min="1" value="3"></label><label class="f">Local do recolhimento (obrigatório)<select id="flocal">${opt([...FORUNS,...Object.keys(HOSP).map(k=>[k,HOSP[k]]),['outro','Outro']])}</select></label><label class="f">Outro local (se escolheu Outro)<input id="foutro" placeholder="Ex.: Delegacia de São Gonçalo"></label><label class="f">Destino (opcional, só orienta)<select id="fdest"><option value="">Não informar</option>${opt(['Local de Origem','Unidade de Origem do Interno'])}</select></label><label class="f">Itens recolhidos (opcional)<input id="fint" placeholder="Ex.: Interno Exemplo 01, 02"></label>`;
+ else if(ehRet)campos=`<label class="f">Quantidade de internos (obrigatório)<input id="fqtd" type="number" min="1" value="2"></label><label class="f">Unidade Acauteladora (origem)<select id="forig">${opt(LOCAIS.map(l=>[l,locNome(l)]),'SEPPENEC')}</select></label><label class="f">Região de Destino<select id="freg">${opt([...BASES].sort((a,b)=>a[1].localeCompare(b[1],'pt')).map(b=>[b[0],b[1]]),'NIT')}</select></label>`;
+ else campos=`<label class="f">Nome do interno ou quantidade<input id="fint" value="Interno Exemplo ${60+S.nid%30}"></label><label class="f">Origem<select id="forig">${opt(LOCAIS.map(l=>[l,locNome(l)]),'SEPPENTD')}</select></label><label class="f">Destino<select id="fdest">${opt(LOCAIS.map(l=>[l,locNome(l)]),t==='EM'?'SEPPENHH':t==='AA'?'SEPPENHA':'Fórum Niterói')}</select></label><label class="f">Motivo<select id="fmot">${opt(MOTIVOS,t==='EM'?'Emergência Médica':t==='AA'?'Atendimento Ambulatorial':'Audiência')}</select></label>${t==='EP'?'':`<label class="f">Horário (opcional)<input id="fhora" type="time"></label>`}<label class="f">Periculosidade${saude?' (opcional)':''}<select id="fper">${saude?'<option value="">Não informar</option>':''}${opt(PERIC,saude?'':'MÉDIA')}</select></label>`;
+ const justObr=t==='EP';
+ h+=`<h2>${TIPOS[t]}</h2><div class="grid g3">${baseSel}${campos}</div>
+ ${ehRet?'':`<label class="f">Justificativa ${justObr?'(obrigatória)':'(opcional)'}<textarea id="fjust">${t==='EP'?'Solicitação da Unidade recebida por telefone.':''}</textarea></label>`}
  <div class="row"><button class="btn" data-a="criarVolta">Voltar</button><span class="grow"></span><button class="btn y big" data-a="criarForm">Criar ${TSIG[t]}</button></div>`;
  return `<section class="card pad col">${h}</section>`;
 }
@@ -497,10 +520,10 @@ V.BASE.plantao=()=>{
  if(st==='passado'){const r=S.relatorios[S.relatorios.length-1];return `<section class="card pad col"><span class="chip on" style="align-self:flex-start">TRABALHOS ENCERRADOS</span><h2 style="font-size:26px">Plantão de ${fdl(r.data)} passado às ${r.em}</h2><span class="mut">Relatório registrado e enviado à Supervisão${r.pend.length?'. '+r.pend.length+' Item(ns) Realizado(s) e não Encerrado(s) sem justificativa viraram alerta ao Chefe de Plantão que sai e ao Chefe de Base.':'.'}</span>${relResumo(r)}<button class="btn big c" data-a="proxPl" style="align-self:flex-start">RECEBER PRÓXIMO PLANTÃO (${fdl(addDia(S.dia,1))} · TURMA ${String.fromCharCode(S.pl.NIT.turma.charCodeAt(0)===68?65:S.pl.NIT.turma.charCodeAt(0)+1)})</button></section>`}
  const c=contagem(doDia);
  return `<section class="card pad row"><img src="${IMG.icBASE}" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover"><span class="col grow" style="gap:2px;flex:1 1 260px"><b style="font-size:19px">Plantão recebido às ${S.pl.NIT.em} · Turma ${S.pl.NIT.turma}</b><span class="mut">Plantão de 7h às 7h. Documento que chegar depois (inclusive Retificação) precisa ser recebido.</span></span><button class="btn b" data-a="tela" data-x="missoes">Abrir missões ›</button></section>
- <section class="card pad col"><div class="row"><h2 class="grow">Passar plantão (último ato)</h2><span class="sm" style="color:#F79009;font-weight:700">Relatório automático</span></div><div class="grid g4">${[['Realizado',c.Realizado],['Encerrado',c.Encerrado],['Não Realizado',c['Não Realizado']],['Cancelado',c.Cancelado],['Pendentes',doDia.filter(i=>ATIVOS.includes(i.status)||i.status==='Enviado').length]].map(x=>`<div class="card stat" style="--c:${(ST[x[0]]||['#F79009'])[0]}"><b>${x[1]||0}</b><span>${x[0]}</span></div>`).join('')}</div><span class="mut sm">Confirme que tudo está encerrado ou justificado. Realizado não Encerrado sem justificativa vira alerta ao Chefe de Plantão que sai e ao Chefe de Base, e o relatório acusa. Passar não é bloqueado.</span><button class="btn n big" data-a="passPlBase" style="align-self:flex-start">PASSAR PLANTÃO</button></section>`;
+ <section class="card pad col"><div class="row"><h2 class="grow">Passar plantão (último ato)</h2><span class="sm" style="color:#F79009;font-weight:700">Relatório automático</span></div><div class="grid g4">${[['Realizado',c.Realizado],['Encerrado',c.Encerrado],['Não Realizado',c['Não Realizado']],['Cancelado',c.Cancelado],['Pendentes',doDia.filter(i=>ATIVOS.includes(i.status)||i.status==='Enviado').length]].map(x=>`<div class="stat" style="--c:${(ST[x[0]]||['#F79009'])[0]}"><b>${x[1]||0}</b><span>${x[0]}</span></div>`).join('')}</div><span class="mut sm">Confirme que tudo está encerrado ou justificado. Realizado não Encerrado sem justificativa vira alerta ao Chefe de Plantão que sai e ao Chefe de Base, e o relatório acusa. Passar não é bloqueado.</span><button class="btn n big" data-a="passPlBase" style="align-self:flex-start">PASSAR PLANTÃO</button></section>`;
 };
 function contagem(its){const c={};its.forEach(i=>c[i.status]=(c[i.status]||0)+1);return c}
-function relResumo(r){return `<div class="grid g4">${Object.entries(r.cont).map(([k,v])=>`<div class="card stat" style="--c:${(ST[k]||['#475467'])[0]}"><b>${v}</b><span>${esc(k)}</span></div>`).join('')}</div>${r.pend.length?`<div class="warn">Realizado e não Encerrado sem justificativa: ${r.pend.map(esc).join('; ')}</div>`:''}${r.just.length?`<div class="notice" style="--c:#12B76A"><span>Justificados: ${r.just.map(esc).join('; ')}</span></div>`:''}`}
+function relResumo(r){return `<div class="grid g4">${Object.entries(r.cont).map(([k,v])=>`<div class="stat" style="--c:${(ST[k]||['#475467'])[0]}"><b>${v}</b><span>${esc(k)}</span></div>`).join('')}</div>${r.pend.length?`<div class="warn">Realizado e não Encerrado sem justificativa: ${r.pend.map(esc).join('; ')}</div>`:''}${r.just.length?`<div class="notice" style="--c:#12B76A"><span>Justificados: ${r.just.map(esc).join('; ')}</span></div>`:''}`}
 V.BASE.missoes=()=>{
  if(S.pl.NIT.st!=='ativo')return `<div class="warn">Receba o plantão para ver e distribuir as missões.</div><button class="btn c big" data-a="tela" data-x="plantao" style="align-self:flex-start">Ir ao Recebimento de Plantão</button>`;
  const all=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia&&!(i.status==='Enviado'&&!doc(i.doc).recebido));
@@ -520,7 +543,7 @@ V.BASE.missoes=()=>{
  ${pend.map(p=>pedidoBase(p)).join('')}
  <div class="two"><section class="a col"><div class="card pad col"><div class="row"><h2 class="grow">RSD · Resumo de Serviço Designado</h2><div class="tabs"><button class="tab" data-a="filtro" data-k="rsd" data-x="geral" aria-pressed="${modo==='geral'}">Geral</button><button class="tab" data-a="filtro" data-k="rsd" data-x="vtr" aria-pressed="${modo==='vtr'}">Por VTR</button></div></div>
  <div class="row" style="gap:6px">${Object.entries(grp).map(([k,n])=>`<button class="tab" data-a="rsdF" data-x="${esc(k)}" aria-pressed="${f===k}"><b>${n} ×</b>&nbsp;${esc(k)}</button>`).join('')||'<span class="mut sm">Nada em aberto.</span>'}${f?'<button class="btn sm" data-a="rsdF" data-x="">Limpar filtro</button>':''}</div></div>
- <div class="col" style="gap:6px">${lista.map(i=>itemRow(i)).join('')||'<p class="mut">Nenhum item.</p>'}</div></section>
+ <div class="lst">${lista.map(i=>itemRow(i)).join('')||'<p class="mut">Nenhum item.</p>'}</div></section>
  <aside class="b card pad col" style="position:sticky;top:12px"><h2>Ações (${sel.length} selecionado${sel.length===1?'':'s'})</h2>
  <button class="btn y" data-a="designar" ${can('Pautado','Designado','Designação Recebida')?'':'disabled'}>Designar VTR / trocar VTR</button>
  <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px"><button class="btn g sm" data-a="baseSt" data-x="Realizado" ${can('Em Andamento','Designação Recebida','Designado')?'':'disabled'}>Realizado</button><button class="btn n sm" data-a="baseSt" data-x="Encerrado" ${can('Realizado')?'':'disabled'}>Encerrar</button></div>
@@ -562,7 +585,7 @@ V.VTR.inicio=()=>{
  const g=vtrGuard();if(g)return g;
  const its=vtrItens(U.vtr);const novos=its.filter(i=>i.status==='Designado');const c=contagem(its);
  return `<div class="two"><section class="a col">${novos.length?`<div class="card pad row" style="border:2px solid #F5B700"><span class="col grow" style="gap:2px"><span class="eyebrow" style="color:#F5B700">NOVA MISSÃO DESIGNADA PELA BASE</span><b style="font-size:24px">${novos.length} ${novos.length===1?'item':'itens'} para receber</b></span><button class="btn y big" data-a="tela" data-x="missao">Ver missão</button></div>`:`<div class="card pad"><b style="font-size:20px">${its.length?'Missão em andamento':'Sem missão no momento'}</b><p class="mut" style="margin:4px 0 0">${its.length?'Acompanhe os itens na tela Missão.':'A VTR abre sem missão. Aguarde a designação da Base.'}</p></div>`}
- <div class="grid g4">${['Designação Recebida','Em Andamento','Realizado','Encerrado'].map(s=>`<div class="card stat" style="--c:${ST[s][0]}"><b>${c[s]||0}</b><span>${s}</span></div>`).join('')}</div>
+ <div class="grid g4">${['Designação Recebida','Em Andamento','Realizado','Encerrado'].map(s=>`<div class="stat" style="--c:${ST[s][0]}"><b>${c[s]||0}</b><span>${s}</span></div>`).join('')}</div>
  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"><button class="btn big" data-a="incluir">Solicitar Inclusão</button><button class="btn big" data-a="tela" data-x="mensagem">Mensagem</button></div></section>
  <aside class="b card pad col"><h3>Ligações do tablet</h3>${ligar()}<span class="sm mut">Números funcionais do CECOPEN e da Base ainda a informar (dúvida 113).</span></aside></div>`;
 };
@@ -580,7 +603,7 @@ V.VTR.missao=()=>{
  const sel=selItens();const ss=sel.map(i=>i.status);const can=(...l)=>sel.length&&ss.every(s=>l.includes(s));
  const rec=vis.filter(i=>i.hist.some(x=>x.st==='Em Andamento'||x.st==='Realizado'));
  const podeEtapa=st.op&&rec.length&&rec.every(i=>['Realizado','Encerrado','Não Realizado','Cancelado'].includes(i.status)||i.nr);
- return h+`<div class="two"><section class="a col" style="gap:6px"><span class="sm mut" style="font-weight:700">RSD · ${Object.entries(rsd).map(([k,n])=>n+' × '+esc(k)).join(' · ')||'tudo encerrado'} · toque nos itens para selecionar</span>${vis.map(i=>itemRow(i)).join('')}</section>
+ return h+`<div class="two"><section class="a lst"><span class="sm mut" style="font-weight:700">RSD · ${Object.entries(rsd).map(([k,n])=>n+' × '+esc(k)).join(' · ')||'tudo encerrado'} · toque nos itens para selecionar</span>${vis.map(i=>itemRow(i)).join('')}</section>
  <aside class="b card pad col"><h2>Atualizar status</h2><div class="grid" style="grid-template-columns:1fr 1fr;gap:6px">
  <button class="btn b" data-a="vtrSt" data-x="Em Andamento" ${can('Designação Recebida')?'':'disabled'}>Recolher</button>
  <button class="btn g" data-a="vtrSt" data-x="Realizado" ${can('Em Andamento','Designação Recebida')?'':'disabled'}>Apresentar / Entregar</button>
@@ -602,8 +625,9 @@ function vLid(){
 V.CEC.plantao=()=>plantaoSimples('CEC','icCEC','O CECOPEN recebe toda a documentação do plantão, acompanha as 8 Bases, trata exceções e cria Emergência Médica, Atendimento Ambulatorial e Extra-Pauta.',[[itensDia().length,'Itens do plantão (8 Bases)'],[pedidosPara('CEC').length,'Pedidos pendentes'],[alertasAtivos().length,'Alertas ativos'],[S.docs.filter(d=>d.data===S.dia&&d.estado==='Distribuído').length,'Documentos do dia']]);
 V.CEC.painel=()=>{
  const its=itensDia();const semConf=S.itens.filter(i=>i.cancel&&(!i.cancel.base||i.cancel.vtr===false)).length;
- return `<div class="row"><span class="grow"></span><button class="btn p" data-a="alertaGeral">Alerta Geral</button></div>
- <div class="grid g4">${[[its.length,'Itens do plantão (8 Bases)','#0E9384','analises'],[pedidosPara('CEC').length+its.filter(i=>i.status==='Em Análise').length,'Análises e pedidos','#6941C6','analises'],[alertasAtivos().length,'Alertas ativos','#D92D20','mapa'],[semConf,'Cancelamento sem confirmação','#F5B700','analises']].map(s=>`<button class="card stat" data-a="tela" data-x="${s[3]}" style="--c:${s[2]};text-align:left;color:var(--ink)"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('')}</div>
+ return `<section class="card pad row acts"><h2 class="grow">Ações</h2><button class="btn y" data-a="tela" data-x="analises">Tratar análises e pedidos</button><button class="btn" data-a="tela" data-x="criar">Criar EM / AA / Extra-Pauta</button><button class="btn p" data-a="alertaGeral">Emitir Alerta Geral</button></section>
+ <div class="sec">SITUAÇÃO DO PLANTÃO</div>
+ <div class="grid g4">${[[its.length,'Itens do plantão (8 Bases)','#0E9384'],[pedidosPara('CEC').length+its.filter(i=>i.status==='Em Análise').length,'Análises e pedidos','#6941C6'],[alertasAtivos().length,'Alertas ativos','#D92D20'],[semConf,'Cancelamento sem confirmação','#F5B700']].map(s=>`<div class="stat" style="--c:${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
  <div class="two"><section class="a col"><h2>Bases · ${fdl(S.dia)}</h2>${basesCards()}</section><aside class="b col"><div class="card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.tipo==='G'&&a.porK==='CEC')}</div><div class="card pad col"><h2>Avisos recentes</h2>${S.avisos.filter(a=>a.para==='CEC').slice(0,5).map(a=>`<div class="sm"><b>${a.em}</b> · ${esc(a.t)}</div>`).join('')||'<span class="mut sm">Nenhum aviso.</span>'}</div></aside></div>`;
 };
 function basesCards(click){
@@ -625,7 +649,7 @@ V.CEC.chat=()=>chatView('CEC',[...BASES.map(b=>[b[0],'Base '+b[1],'icBASE']),...
 /* ---------- SUPERVISÃO ---------- */
 V.SUP.painel=()=>{
  const its=itensDia();const c=contagem(its);
- return `<div class="grid g4">${STLIST.filter(s=>c[s]).map(s=>`<div class="card stat" style="--c:${ST[s][0]}"><b>${c[s]}</b><span>${ST[s][2]} ${s}</span></div>`).join('')}<div class="card stat" style="--c:#D92D20"><b>${alertasAtivos().length}</b><span>Alertas ativos</span></div></div>
+ return `<div class="sec">ITENS DO DIA POR STATUS · 8 BASES</div><div class="grid g4">${STLIST.filter(s=>c[s]).map(s=>`<div class="stat" style="--c:${ST[s][0]}"><b>${c[s]}</b><span>${ST[s][2]} ${s}</span></div>`).join('')}<div class="stat" style="--c:#D92D20"><b>${alertasAtivos().length}</b><span>Alertas ativos</span></div></div>
  <div class="two"><section class="a col">${basesCards()}</section><aside class="b col"><div class="card" style="overflow:hidden">${mapa()}</div><div class="card pad col"><h2>Alertas ativos</h2>${alertList(()=>false)}<span class="sm mut">A Supervisão só lê. Não opera itens e não acessa o chat.</span></div></aside></div>`;
 };
 V.SUP.relatorios=()=>{
@@ -654,7 +678,7 @@ function vModal(){
  case 'alertaA':h=`<h2>Alerta Amarelo · grau reduzido</h2><label class="f">DESCRIÇÃO DA OCORRÊNCIA (obrigatório)<textarea id="adesc" placeholder="Ex.: pneu furado na Av. Exemplo, equipe segura."></textarea></label><div class="col" style="gap:6px"><span class="sm" style="font-weight:800">OCUPAÇÃO DA VTR (obrigatório)</span><div class="row" style="gap:6px">${OCUP.map(o=>`<label class="tab" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="aocup" value="${o}">${o}</label>`).join('')}</div></div>${fim('Emitir Alerta Amarelo')}`;break;
  case 'baseAlerta':h=`<h2>Novo alerta por uma VTR da Base</h2><span class="mut sm">Use quando a VTR não consegue emitir. Vai para todas as VTRs, Bases, CECOPEN e Supervisão.</span><div class="grid g3"><label class="f">Tipo<select id="atipo"><option value="V">Vermelho</option><option value="A">Amarelo</option></select></label><label class="f">VTR<select id="avtr">${opt(VTRS.filter(v=>v.base==='NIT').map(v=>[v.id,'VTR '+v.id]))}</select></label><label class="f">Ocupação (Amarelo)<select id="aocup2">${opt(OCUP)}</select></label></div><label class="f">Descrição<textarea id="adesc">Equipe não responde há 15 min.</textarea></label>${fim('Emitir alerta','r')}`;break;
  case 'geral':h=`<h2>Alerta Geral</h2><span class="mut sm">Comunicado a todas as equipes. Dura 24 horas; quem gerou pode desativar.</span><label class="f">Mensagem<textarea id="adesc">Interdição na Ponte Rio-Niterói. Usem rota alternativa.</textarea></label>${fim('Emitir Alerta Geral','p')}`;break;
- case 'incluir':h=`<h2>Solicitar Inclusão à Base</h2><span class="mut sm">A VTR não cria documentos: pede à Base, que aceita ou recusa. O Item aceito já sai designado a esta VTR.</span><div class="grid g3"><label class="f">Tipo<select id="itipo">${opt([['EP','Extra-Pauta'],['RET','Retorno de Acautelado'],['AA','Atendimento Ambulatorial'],['EM','Emergência Médica']])}</select></label><label class="f">Interno (nome ou quantidade)<input id="iint" value="Interno Exemplo 71"></label><label class="f">Origem<select id="iorig">${opt(LOCAIS.map(l=>[l,locNome(l)]),'Fórum Niterói')}</select></label><label class="f">Destino<select id="idest">${opt(LOCAIS.map(l=>[l,locNome(l)]),'SEPPENTD')}</select></label></div>${just('','Interno liberado no fórum precisa retornar à Unidade.')}${fim('Enviar à Base')}`;break;
+ case 'incluir':h=`<h2>Solicitar Inclusão à Base</h2><span class="mut sm">A VTR não cria documentos: pede à Base, que aceita ou recusa. O Item aceito já sai designado a esta VTR.</span><div class="grid g3"><label class="f">Tipo<select id="itipo">${opt([['EP','Extra-Pauta'],['RET','Retorno de Acautelado'],['AA','Atendimento Ambulatorial'],['EM','Emergência Médica']])}</select></label><label class="f" id="wint">Interno (nome)<input id="iint" value="Interno Exemplo 71"></label><label class="f" id="wqtd" hidden>Quantidade de internos<input id="iqtd" type="number" min="1" value="1"></label><label class="f"><span id="lorig">Origem</span><select id="iorig">${opt(LOCAIS.map(l=>[l,locNome(l)]),'Fórum Niterói')}</select></label><label class="f" id="wdest">Destino<select id="idest">${opt(LOCAIS.map(l=>[l,locNome(l)]),'SEPPENTD')}</select></label><label class="f" id="wreg" hidden>Região de Destino<select id="ireg">${opt([...BASES].sort((a,b)=>a[1].localeCompare(b[1],'pt')).map(b=>[b[0],b[1]]),'NIT')}</select></label></div>${just('','Interno liberado no fórum precisa retornar à Unidade.')}${fim('Enviar à Base')}`;break;
  case 'ligar':h=`<h2>Ligando para ${esc(m.x)}</h2><div class="card pad col" style="align-items:center;text-align:center"><span style="font-size:44px;font-weight:900">${m.x==='SAMU 192'?'192':'(número a informar)'}</span><span class="mut">${m.x==='SAMU 192'?'SAMU':'Celular funcional do '+esc(m.x)} · o tablet faz a ligação</span></div><span class="sm mut">No protótipo a ligação não é feita. No sistema fica registrado o efeito sobre o Item.</span><div class="row"><span class="grow"></span><button class="btn r" data-a="fechar">Encerrar ligação</button></div>`;break;
  case 'passar':{const its=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia&&i.status==='Realizado');h=`<h2>Passar plantão · Turma ${S.pl.NIT.turma}</h2><span class="mut">Confirme que tudo foi encerrado ou justificado.</span>${its.length?`<div class="warn">${its.length} Item(ns) Realizado(s) e não Encerrado(s). Sem justificativa viram alerta ao Chefe de Plantão que sai e ao Chefe de Base.</div>${its.map(i=>`<label class="f">${esc(i.hora)} · ${esc(i.interno)} → ${esc(i.destino)}<input id="pj_${i.id}" placeholder="Justificativa (opcional)"></label>`).join('')}`:'<div class="ok">Nenhum Item Realizado sem encerramento.</div>'}${fim('Passar plantão','n')}`;break}
  case 'resp':h=`<h2>${esc(m.titulo)}</h2>${lista}<label class="f">Resposta<textarea id="mjust">${esc(m.def||'')}</textarea></label>${fim('Enviar')}`;break;
@@ -696,7 +720,7 @@ A.instalar=()=>{const e=window.__instalar;if(e){e.prompt();e.userChoice.finally(
 A.entrar=()=>{const p=U.loginSel||'BASE';if(p==='VTR'){const v=val('lvtr');if(v)U.vtr=v}U.perfil=p;U.sel=[];U.criar=null;if(p==='SUP')U.supViu=true};
 A.sair=()=>{if(P()==='VTR')lidReset();U.perfil=null;U.modal=null};
 A.reset=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=seed();U.perfil=null;U.modal=null;U.sel=[];U.criar=null;U.tela={};U.supViu=false;toast('Demonstração reiniciada.')};
-A.tela=x=>{U.tela[P()]=x;U.sel=[];U.fRSD=null;if(x==='criar')U.criar=null;lidReset();if(P()==='SUP'&&x==='relatorios')U.supViu=true;window.scrollTo(0,0)};
+A.tela=x=>{U.chatAberto=false;U.tela[P()]=x;U.sel=[];U.fRSD=null;if(x==='criar')U.criar=null;lidReset();if(P()==='SUP'&&x==='relatorios')U.supViu=true;window.scrollTo(0,0)};
 A.tema=()=>{S.tema[P()]=S.tema[P()]==='claro'?'escuro':'claro'};
 A.roteiro=()=>{U.roteiro=!U.roteiro};
 A.ir=x=>{const r=ROT[+x];U.perfil=r[0];if(r[0]==='VTR')U.vtr='06-2590';U.tela[r[0]]=r[1];U.sel=[];U.criar=null;U.roteiro=false;if(r[0]==='SUP')U.supViu=true;lidReset()};
@@ -716,12 +740,22 @@ A.proxPl=()=>{S.dia=addDia(S.dia,1);const t=S.pl.NIT.turma;S.pl.NIT={st:'fechado
 A.recPlVtr=()=>{const km=val('km');if(!km){toast('Informe o KM inicial.');return}Object.assign(S.vtr[U.vtr],{pl:'ativo',km,em:hhmm()});U.tela.VTR='inicio';toast('Plantão da VTR recebido. KM '+km+'.')};
 /* Planejamento */
 A.criarTipo=x=>{U.tela[P()]='criar';U.criar={passo:P()==='PLAN'?2:2,tipo:x,sel:[],base:'NIT'}};
+A.criarForm=()=>{const t=U.criar.tipo;const propria=P()==='BASE';const base=propria?'NIT':val('fbase');const j=val('fjust');
+ if(t==='EP'&&!j){toast('A justificativa é obrigatória na Extra-Pauta.');return}
+ let r;
+ if(t==='REC'){const q=+val('fqtd');const loc=val('flocal');if(!q){toast('Informe o número de internos.');return}r={qtd:q,origem:loc==='outro'?(val('foutro')||'Outro local'):loc,destino:val('fdest')||'Destino não informado',motivo:'Recolhimento de Pauta',interno:val('fint')}}
+ else if(t==='RET'){const q=+val('fqtd');if(!q){toast('Informe a quantidade.');return}r={qtd:q,origem:val('forig'),destino:'Região '+BN[val('freg')],motivo:'Retorno de Acautelado'}}
+ else{const nm=val('fint');if(!nm){toast('Informe o interno.');return}r={interno:nm,origem:val('forig'),destino:val('fdest'),motivo:val('fmot'),hora:t==='EP'?'':val('fhora'),peric:val('fper')}}
+ const d=newDoc(t,base,S.dia,'Distribuído',{recebido:propria,recebidoEm:propria?hhmm():null,just:j,distEm:S.dia+' '+hhmm()});
+ const it=newItem(base,S.dia,r,d.id,propria?'Pautado':'Enviado');it.hist.push({st:it.status,por:ator(),em:hhmm(),de:'Criação de '+docNum(d),just:j});d.itens.push(it.id);
+ if(!propria)aviso(base==='NIT'?'NIT':'CEC',TIPOS[t]+' '+(d.num||'s/nº')+' criado por '+PERFIS[P()].nome+' para a Base '+BN[base]+'. Precisa ser recebido.');
+ U.criar=null;U.tela[P()]=propria?'missoes':P()==='PLAN'?'documentos':'analises';toast(docNum(d)+' criado'+(propria?': item já Pautado.':'. A Base precisa receber.'))};
 A.criarVolta=()=>{const c=U.criar;c.passo=Math.max(1,c.passo-1)};
 A.criarPasso=x=>{U.criar.passo=+x};
 A.sipenSel=x=>{const c=U.criar;c.sel=c.sel.includes(x)?c.sel.filter(i=>i!==x):[...c.sel,x]};
 A.criarFim=()=>{const c=U.criar;const base=val('cbase'),data=val('cdata')||S.dia,dataF=val('cdataf');const os=['OS','CI'].includes(c.tipo);
  const d=newDoc(c.tipo,base,data,os?'Criado':'Distribuído',{dataF:dataF||null});
- c.sel.forEach(sid=>{const s=S.sipen.find(x=>x.id===sid);s.usado=true;const it=newItem(base,data,s,d.id,os?'Criado':'Enviado');it.hist.push({st:os?'Criado':'Enviado',por:ator(),em:hhmm(),de:'Importado do SIPEN (simulado)'});d.itens.push(it.id)});
+ c.sel.forEach(sid=>{const s=S.sipen.find(x=>x.id===sid);s.usado=true;const it=newItem(base,data,c.tipo==='EP'?Object.assign({},s,{hora:''}):s,d.id,os?'Criado':'Enviado');it.hist.push({st:os?'Criado':'Enviado',por:ator(),em:hhmm(),de:'Importado do SIPEN (simulado)'});d.itens.push(it.id)});
  if(!os){d.distEm=S.dia+' '+hhmm();aviso(base==='NIT'?'NIT':'CEC',TIPOS[c.tipo]+' '+(d.num||'s/nº')+' enviado pelo Planejamento para a Base '+BN[base]+'.')}
  U.criar=null;U.tela.PLAN='documentos';toast(docNum(d)+(os?' criado. Sai na distribuição das 19h.':' enviado à Base '+BN[base]+'.'))};
 A.distribuir=()=>{const cs=S.docs.filter(d=>d.estado==='Criado');if(!cs.length)return;const amanha=addDia(S.dia,1);
@@ -745,7 +779,7 @@ A.pedir=x=>{const t={correcao:['Solicitar correção ao Planejamento','PLAN'],an
 A.confCancel=x=>{const i=item(x);i.cancel.base=true;nota(i,'Cancelamento confirmado pela Base');toast('Cancelamento confirmado.')};
 A.receberDoc=x=>{const d=doc(x);receberDoc(d);toast(docNum(d)+' recebido: itens Pautado.')};
 A.respVerif=x=>{U.modal={k:'resp',titulo:'Responder verificação',pid:x,def:'Conferido com a Unidade: interno consta na lista, pode seguir.',acao:'respVerif'}};
-A.aceitarInc=x=>{const p=S.pedidos.find(q=>q.id===x);const dd=p.dados;const d=newDoc(dd.tipo,'NIT',S.dia,'Distribuído',{recebido:true,just:p.just});const it=newItem('NIT',S.dia,{interno:dd.interno,origem:dd.origem,destino:dd.destino,motivo:dd.tipo==='EM'?'Emergência Médica':dd.tipo==='AA'?'Atendimento Ambulatorial':dd.tipo==='RET'?'Transferência':'Audiência',hora:hhmm(),peric:'MÉDIA'},d.id,'Pautado');d.itens.push(it.id);it.hist.push({st:'Pautado',por:ator(),em:hhmm(),de:'Inclusão pedida pela VTR '+p.vtr,just:p.just});it.vtr=p.vtr;setSt(it,'Designado','',{de:'Aceite da inclusão'});p.st='aceito';aviso('VTR:'+p.vtr,'Base aceitou: '+docNum(d)+' já designado a esta VTR.');toast(docNum(d)+' criado e designado à VTR '+p.vtr+'.')};
+A.aceitarInc=x=>{const p=S.pedidos.find(q=>q.id===x);const dd=p.dados;const d=newDoc(dd.tipo,'NIT',S.dia,'Distribuído',{recebido:true,just:p.just});const it=newItem('NIT',S.dia,{interno:dd.tipo==='RET'?'':dd.interno,qtd:dd.qtd||null,origem:dd.origem,destino:dd.destino,motivo:dd.tipo==='EM'?'Emergência Médica':dd.tipo==='AA'?'Atendimento Ambulatorial':dd.tipo==='RET'?'Retorno de Acautelado':'Audiência',hora:dd.tipo==='EP'||dd.tipo==='RET'?'':hhmm(),peric:dd.tipo==='RET'?'':'MÉDIA'},d.id,'Pautado');d.itens.push(it.id);it.hist.push({st:'Pautado',por:ator(),em:hhmm(),de:'Inclusão pedida pela VTR '+p.vtr,just:p.just});it.vtr=p.vtr;setSt(it,'Designado','',{de:'Aceite da inclusão'});p.st='aceito';aviso('VTR:'+p.vtr,'Base aceitou: '+docNum(d)+' já designado a esta VTR.');toast(docNum(d)+' criado e designado à VTR '+p.vtr+'.')};
 A.recusarInc=x=>{U.modal={k:'resp',titulo:'Recusar inclusão',pid:x,def:'Sem VTR disponível; CECOPEN acionado.',acao:'recusarInc'}};
 A.encaminhar=(x,e)=>{const p=S.pedidos.find(q=>q.id===x);p.st='encaminhado';S.pedidos.push({id:'p'+Date.now(),tipo:p.tipo==='vtrCorrecao'?'correcao':'vtrCancel',item:p.item,para:e.dataset.k,de:'Base Niterói (pedido da VTR '+p.vtr+')',just:p.just,em:hhmm(),st:'aberto'});toast('Pedido encaminhado.')};
 A.baseAlerta=()=>{U.modal={k:'baseAlerta'}};
@@ -772,7 +806,8 @@ A.cecAcao=x=>{const m=U.modal,i=item(m.id),p=m.p?S.pedidos.find(q=>q.id===m.p):n
  if(x==='cancelar'){setSt(i,'Cancelado',j);i.cancel={por:'CECOPEN',just:j,base:false,vtr:i.vtr?false:null};if(i.vtr)aviso('VTR:'+i.vtr,'CECOPEN cancelou '+(i.interno||'item')+'. Confirme.');aviso('NIT','CECOPEN cancelou '+(i.interno||'item')+'. Confirme.')}
  if(p){p.st='resolvido';p.resp=j}
  U.modal=null;toast({analise:'Item Em Análise. Base informada.',voltar:'Item voltou ao status anterior.',troca:'Base trocada.',cancelar:'Item cancelado. Base e VTR confirmam.',negar:'Pedido respondido.'}[x])};
-A.conv=x=>{U.conv[{BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC'}[P()]]=x};
+A.conv=x=>{U.conv[{BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC'}[P()]]=x;U.chatAberto=true};
+A.chatVoltar=()=>{U.chatAberto=false};
 
 /* Confirmação dos modais */
 A.ok=()=>{const m=U.modal;const j=val('mjust');const its=(m.ids||[]).map(item).filter(Boolean);
@@ -793,7 +828,7 @@ A.ok=()=>{const m=U.modal;const j=val('mjust');const its=(m.ids||[]).map(item).f
  case 'alertaA':{const d=val('adesc');const o=document.querySelector('input[name=aocup]:checked');if(!d||!o){toast('Descrição e ocupação são obrigatórias.');return}S.alertas.push({id:'a'+Date.now(),tipo:'A',vtr:U.vtr,base:'NIT',desc:d,ocup:o.value,em:hhmm(),ativo:true,por:'VTR '+U.vtr});aviso('CEC','Alerta Amarelo da VTR '+U.vtr+'.');aviso('NIT','Alerta Amarelo da VTR '+U.vtr+'.');toast('Alerta Amarelo enviado a todas as VTRs, Bases, CECOPEN e Supervisão.');break}
  case 'baseAlerta':{const t=val('atipo'),v=val('avtr');if(t==='V'){S.vtr[v].opAntes=S.vtr[v].op;S.vtr[v].op=true}S.alertas.push({id:'a'+Date.now(),tipo:t,vtr:v,base:'NIT',desc:'Emitido pela Base Niterói: '+val('adesc'),ocup:t==='A'?val('aocup2'):'',em:hhmm(),ativo:true,por:'Base Niterói'});aviso('VTR:'+v,'A Base criou um alerta por esta VTR. A VTR pode encerrá-lo.');aviso('CEC','Base Niterói criou alerta pela VTR '+v+'.');toast('Alerta emitido.');break}
  case 'geral':{const d=val('adesc');if(!d)return;S.alertas.push({id:'a'+Date.now(),tipo:'G',desc:d,em:hhmm(),ativo:true,por:PERFIS[P()].nome,porK:P()});toast('Alerta Geral enviado a todos por 24 h.');break}
- case 'incluir':{if(need())return;const dd={tipo:val('itipo'),interno:val('iint'),origem:val('iorig'),destino:val('idest')};S.pedidos.push({id:'p'+Date.now(),tipo:'inclusao',para:'NIT',de:'VTR '+U.vtr,vtr:U.vtr,dados:dd,just:j,em:hhmm(),st:'aberto'});aviso('NIT','VTR '+U.vtr+' solicitou inclusão: '+TIPOS[dd.tipo]+'.');toast('Solicitação enviada à Base.');break}
+ case 'incluir':{if(need())return;const tp=val('itipo');const dd=tp==='RET'?{tipo:tp,qtd:+val('iqtd')||1,interno:(+val('iqtd')||1)+' interno(s)',origem:val('iorig'),destino:'Região '+BN[val('ireg')]}:{tipo:tp,interno:val('iint'),origem:val('iorig'),destino:val('idest')};S.pedidos.push({id:'p'+Date.now(),tipo:'inclusao',para:'NIT',de:'VTR '+U.vtr,vtr:U.vtr,dados:dd,just:j,em:hhmm(),st:'aberto'});aviso('NIT','VTR '+U.vtr+' solicitou inclusão: '+TIPOS[dd.tipo]+'.');toast('Solicitação enviada à Base.');break}
  case 'passar':{const its2=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia&&i.status==='Realizado');const pend=[],js=[];its2.forEach(i=>{const v=val('pj_'+i.id);const nm=i.hora+' '+i.interno;if(v){js.push(nm+': '+v);nota(i,'Realizado não Encerrado justificado no fim do plantão',v)}else pend.push(nm)});
   const doDia=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia);const r={base:'NIT',data:S.dia,turma:S.pl.NIT.turma,em:hhmm(),cont:contagem(doDia),pend,just:js};S.relatorios.push(r);
   if(pend.length){aviso('NIT','Alerta ao Chefe de Plantão que sai: '+pend.length+' item(ns) Realizado(s) e não Encerrado(s) sem justificativa.');aviso('CHEFEBASE','Base Niterói, plantão de '+fdl(S.dia)+': '+pend.length+' item(ns) Realizado(s) e não Encerrado(s) sem justificativa.')}
@@ -814,6 +849,8 @@ document.addEventListener('submit',ev=>{const f=ev.target.closest('form[data-f]'
  if(f.dataset.f==='msg'){const t=val('msgtxt');if(!t)return;const eu={BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC'}[P()];S.msgs.push({c:[eu,f.dataset.x].sort().join('|'),de:eu,t,em:hhmm(),u:true})}
  if(f.dataset.f==='busca'){U.filtro.busca=val('busca')}
  render();const i=document.getElementById('msgtxt');if(i)i.focus()});
+document.addEventListener('change',ev=>{if(ev.target.id==='itipo'){const r=ev.target.value==='RET';const g=id=>document.getElementById(id);g('wint').hidden=r;g('wqtd').hidden=!r;g('wdest').hidden=r;g('wreg').hidden=!r;g('lorig').textContent=r?'Unidade Acauteladora (origem)':'Origem'}});
+let mqPhone=window.matchMedia('(max-width:760px)');try{mqPhone.addEventListener('change',()=>render())}catch(e){}
 /* Tampa: segurar 3 s */
 let lt1,lt2,lt3;
 function lidSet(st){U.lid=st;const el=document.getElementById('lid');if(!el)return;el.className='lid '+st;document.getElementById('lidimg').src=st==='toque'?IMG.lidT:st==='aberta'?IMG.lidA:IMG.lidF;document.getElementById('lidtxt').textContent=st==='aberta'?'LIBERADO · fecha sozinha em 5 min ou ao trocar de tela':st==='toque'?'Toque curto não libera. Segure por 3 segundos.':st==='segurando'?'Segurando… continue por 3 segundos':'ALERTA OPERACIONAL · segure 3 s para liberar'}
