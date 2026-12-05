@@ -174,6 +174,26 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:
 .lidtxt{position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-size:12.5px;font-weight:800;color:#C7D1E0;pointer-events:none}
 .lid.aberta .glass,.lid.aberta .prog{display:none}
 .lid:not(.aberta) .hit{display:none}
+
+/* barra fixa do Alerta Operacional (VTR) */
+:root{--vbh:204px}
+.vbar{position:fixed;left:112px;right:0;bottom:0;height:var(--vbh);z-index:35;pointer-events:none}
+.vbar>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vbar .lidwrap{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);padding:0;pointer-events:auto}
+.vbar .lid{width:400px;max-width:calc(100vw - 16px)}
+.vbar .lidtxt{display:none}
+.vlcd{position:absolute;top:126px;height:62px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 14px;border-radius:10px;background:linear-gradient(#03070C,#0A1622);box-shadow:inset 0 0 0 1.2px #000,0 0 0 2px #1B2027,0 2px 0 1px #7E8893;color:#8FD8EC;text-shadow:0 0 6px rgba(34,211,238,.45);pointer-events:auto;overflow:hidden}
+.vlcd.l{left:24px;right:calc(50% + 199px)}
+.vlcd.r{left:calc(50% + 199px);right:24px;align-items:flex-end;text-align:right}
+.vlcd .a{font:800 15px/1 Inter,system-ui,sans-serif;color:#E6F8FF;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.vlcd .b{font:600 12.5px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.vlcd .d{width:7px;height:7px;border-radius:50%;display:inline-block;background:#5B6674}
+.vlcd .d.g{background:#22C55E;box-shadow:0 0 6px #22C55E}.vlcd .d.c{background:#22D3EE;box-shadow:0 0 6px #22D3EE}.vlcd .d.o{background:#F97316;box-shadow:0 0 6px #F97316}
+.vlcd .t{font-family:ui-monospace,Menlo,monospace;margin-left:8px;font-variant-numeric:tabular-nums}
+.hasbar main{padding-bottom:calc(var(--vbh) + 24px)}
+body:has(.vbar) .fab{bottom:calc(var(--vbh) + 10px)}
+body:has(.vbar) .chatwin{bottom:var(--vbh)}
+@media (max-width:760px){.vbar{left:0}.vlcd{display:none}}
 /* roteiro */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;height:52px;padding:0 18px;border-radius:999px;border:0;background:#22D3EE;color:#04122A;font-weight:900;box-shadow:0 6px 24px rgba(34,211,238,.45)}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;z-index:45;background:#071833;border-left:2px solid #22D3EE;color:#F2F6FB;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
@@ -384,7 +404,7 @@ function vShell(){
  ${p==='VTR'?`<span class="chip" style="${S.vtr[U.vtr].op?'background:#0B4A6F;color:#7CD4FD':''}">${S.vtr[U.vtr].op?'● Em operação · enviando localização':'Fora de Operação de Escolta'}</span>`:''}
  ${av?`<button class="btn sm" data-a="avisos" aria-label="Avisos">${svg('bell',18)} Avisos${nAv?` <span class="badge" style="position:static">${nAv}</span>`:''}</button>`:''}
  <span class="sm mut" style="font-weight:600">${esc(p==='VTR'?PERFIS.VTR.quem+' (operador)':pf.quem)}</span></header>
- ${vStrip()}<main>${body}</main>${lid}</div></div></div>`;
+ ${vStrip()}<main>${body}</main>${lid}</div></div></div>`.replace('<div class="body">',lid?'<div class="body hasbar">':'<div class="body">');
 }
 function avisosKey(){return {PLAN:'PLAN',BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC',SUP:'SUP'}[P()]}
 function vStrip(){
@@ -628,7 +648,34 @@ V.VTR.missao=()=>{
 };
 V.VTR.mensagem=()=>{const g=vtrGuard();if(g)return g;return chatView('VTR:'+U.vtr,[['NIT','Base Niterói','icBASE'],['CEC','CECOPEN','icCEC']])};
 V.VTR.alertas=()=>{const g=vtrGuard();if(g)return g;return `<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.vtr===U.vtr)}<span class="sm mut">A VTR encerra o próprio alerta, inclusive o criado pela Base. Vermelho exige justificativa; Amarelo avisa o CECOPEN.</span></div></div>`};
-function vLid(){
+const OPER={nome:'Policial Exemplo 12',mat:'0000-12'};
+setInterval(()=>{const e=document.getElementById('vbClock');if(e)e.textContent=hhmm()},1000);
+function vBar(){
+ const v=S.vtr[U.vtr],op=!!v.op,on=navigator.onLine!==false;
+ const svg=`<svg viewBox="0 0 1000 204" preserveAspectRatio="none" aria-hidden="true"><defs>
+ <linearGradient id="vbCh" gradientUnits="userSpaceOnUse" x1="0" y1="86" x2="0" y2="100"><stop offset="0" stop-color="#B4BCC5"/><stop offset=".18" stop-color="#9AA3AD"/><stop offset=".5" stop-color="#6A737E"/><stop offset=".7" stop-color="#7E8893"/><stop offset="1" stop-color="#3A4149"/></linearGradient>
+ <linearGradient id="vbMt" gradientUnits="userSpaceOnUse" x1="0" y1="93" x2="0" y2="204"><stop offset="0" stop-color="#4A525C"/><stop offset=".35" stop-color="#3A4149"/><stop offset=".75" stop-color="#2C3239"/><stop offset="1" stop-color="#1F242A"/></linearGradient>
+ <linearGradient id="vbSh" gradientUnits="userSpaceOnUse" x1="0" y1="95" x2="0" y2="117"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+ <filter id="vbBr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0025 0.75" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.32"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <filter id="vbBr2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.003 0.9" numOctaves="2" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 -.3"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <filter id="vbBl" x="-5%" y="-300%" width="110%" height="700%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+ <path d="M-4,88 H1004" stroke="#22D3EE" stroke-width="9" opacity=".35" filter="url(#vbBl)"/>
+ <rect x="-4" y="95" width="1008" height="120" fill="url(#vbMt)"/>
+ <rect x="-4" y="95" width="1008" height="120" fill="#fff" filter="url(#vbBr)" opacity=".5"/>
+ <rect x="-4" y="95" width="1008" height="120" fill="#000" filter="url(#vbBr2)" opacity=".6"/>
+ <rect x="-4" y="95" width="1008" height="30" fill="url(#vbSh)"/>
+ <path d="M-4,104 H1004" stroke="#2B3138" stroke-width="5"/>
+ <path d="M-4,111 H1004" stroke="#22D3EE" stroke-width="1.2" opacity=".55"/>
+ <path d="M-4,93 H1004" stroke="#0A0F15" stroke-width="16"/>
+ <path d="M-4,93 H1004" stroke="url(#vbCh)" stroke-width="13"/>
+ <path d="M-4,88.5 H1004" stroke="#DCE3EA" stroke-width=".8" opacity=".45"/></svg>`;
+ return `<div class="vbar" role="region" aria-label="Painel da VTR com o Alerta Operacional">${svg}
+ <div class="vlcd l"><span class="a">${esc(OPER.nome)}</span><span class="b">Matrícula ${esc(OPER.mat)}</span><span class="b">Base Niterói</span></div>
+ <div class="vlcd r"><span class="a"><span class="d ${op?'c':''}"></span>GPS <span class="d ${on?'g':'o'}"></span>${on?'online':'offline'}<span class="t" id="vbClock">${hhmm()}</span></span><span class="b">VTR ${esc(U.vtr)}</span><span class="b">${op?'Em operação':'Fora de operação'}</span></div>
+ ${vLidInner()}</div>`;
+}
+function vLid(){return vBar()}
+function vLidInner(){
  const L=U.lid;const src=L==='toque'?IMG.lidT:L==='aberta'?IMG.lidA:IMG.lidF;
  return `<div class="lidwrap"><div id="lid" class="lid ${L}" role="group" aria-label="Alerta Operacional"><img id="lidimg" src="${src}" alt="Tampa do Alerta Operacional" draggable="false"><button class="glass" data-lid="1" aria-label="Tampa do Alerta Operacional. Mantenha pressionado por 3 segundos para liberar Vermelho e Amarelo."></button><span class="prog"></span><button class="hit" style="left:13.4%" data-a="alertaV" aria-label="Alerta Vermelho. Envia na hora."></button><button class="hit" style="left:50.8%" data-a="alertaA" aria-label="Alerta Amarelo. Abre os campos."></button><span class="lidtxt" id="lidtxt">${L==='aberta'?'LIBERADO · fecha sozinha em 5 min ou ao trocar de tela':L==='toque'?'Toque curto não libera. Segure por 3 segundos.':'ALERTA OPERACIONAL · segure 3 s para liberar'}</span></div></div>`;
 }
