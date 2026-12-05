@@ -167,9 +167,9 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:
 .lid.toque{animation:shake .35s linear 1}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .glass{position:absolute;left:4%;right:4%;top:8%;bottom:4%;border:0;border-radius:24px;background:transparent;padding:0;touch-action:none;-webkit-touch-callout:none}
-.prog{position:absolute;left:32.6%;top:84.6%;height:1.6%;width:0;max-width:34%;border-radius:3px;background:#22D3EE;box-shadow:0 0 8px #22D3EE;pointer-events:none}
+.prog{position:absolute;left:33%;top:88.9%;height:1.5%;width:0;max-width:32.2%;border-radius:3px;background:#22D3EE;box-shadow:0 0 8px #22D3EE;pointer-events:none}
 .lid.segurando .prog{animation:fill 3s linear forwards}
-@keyframes fill{to{width:34%}}
+@keyframes fill{to{width:32.2%}}
 .hit{position:absolute;top:41%;height:30%;width:35%;border:0;border-radius:14px;background:transparent;padding:0}
 .hit:hover{box-shadow:0 0 0 3px rgba(255,255,255,.55)}
 .lidtxt{position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-size:12.5px;font-weight:800;color:#C7D1E0;pointer-events:none}
@@ -214,7 +214,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:
 <script>
 {
 /* ===== Imagens (arte da prancheta rev. 7) ===== */
-const IMG={bg:'img/4f28ec142c1b7d4c2b2f62422acf816d.svg',hero:'img/7bfb804ccf00a3b2e6f3d5e90520ff15.jpg',icPLAN:'img/e139ab133b72981eb7894cc0c3e620f8.jpg',icCEC:'img/073dab24c28d2a4c52bc5ce7db80f741.jpg',icVTR:'img/050bed26d6f49d0e2ce557e2ca7e9172.jpg',icBASE:'img/d9dde5c2f0e1cb78621ed21a3cd732a1.jpg',icSUP:'img/6d8ac9f9c88a0e6ddb7018c05e8f57b8.jpg',mapa:'img/4c3393e176243065b98589df68272c8a.svg',lidF:'img/3b46623d446429425818769c0f5f561a.png',lidT:'img/1084ec79282643297fdf1b5063defba8.png',lidA:'img/2a728dbf17814cd8335b6811942d37eb.png',tOS:'img/423228eb30e4e1939371a035a0f312fb.svg',tCI:'img/ef0884c99bae1032bc17ebbd5819b1f2.svg',tEP:'img/f247b5ac615273c8b3e3fdd11381c78c.svg',tEM:'img/6e7999cd6ecbd33b7a54fc49086a1952.svg',tAA:'img/23e6847a01445fedfd073e6d6dc0da60.svg',iHosp:'img/ae396f8c4e69db2f5c92e98c3dac7d75.svg',iForum:'img/dca505c6e2d775d9314217a9d0e0e016.svg',iUnid:'img/d166273f487b262db8f23ec3f0de8e93.svg'};
+const IMG={bg:'img/4f28ec142c1b7d4c2b2f62422acf816d.svg',hero:'img/7bfb804ccf00a3b2e6f3d5e90520ff15.jpg',icPLAN:'img/e139ab133b72981eb7894cc0c3e620f8.jpg',icCEC:'img/073dab24c28d2a4c52bc5ce7db80f741.jpg',icVTR:'img/050bed26d6f49d0e2ce557e2ca7e9172.jpg',icBASE:'img/d9dde5c2f0e1cb78621ed21a3cd732a1.jpg',icSUP:'img/6d8ac9f9c88a0e6ddb7018c05e8f57b8.jpg',mapa:'img/4c3393e176243065b98589df68272c8a.svg',lidF:'img/6e4f109c901f85402bb59161d26ea829.png',lidT:'img/138a4f5730873154e475ab3924ecbf06.png',lidA:'img/2a728dbf17814cd8335b6811942d37eb.png',tOS:'img/423228eb30e4e1939371a035a0f312fb.svg',tCI:'img/ef0884c99bae1032bc17ebbd5819b1f2.svg',tEP:'img/f247b5ac615273c8b3e3fdd11381c78c.svg',tEM:'img/6e7999cd6ecbd33b7a54fc49086a1952.svg',tAA:'img/23e6847a01445fedfd073e6d6dc0da60.svg',iHosp:'img/ae396f8c4e69db2f5c92e98c3dac7d75.svg',iForum:'img/dca505c6e2d775d9314217a9d0e0e016.svg',iUnid:'img/d166273f487b262db8f23ec3f0de8e93.svg'};
 
 /* ===== Cadastros do piloto (listas_referencia_piloto.md) ===== */
 const BASES=[['GER','Gericinó'],['GRR','Grande Rio'],['NIT','Niterói'],['JAP','Japeri'],['MAG','Magé'],['CAM','Campos'],['ITA','Itaperuna'],['VLR','Volta Redonda']];
