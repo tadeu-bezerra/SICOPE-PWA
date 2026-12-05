@@ -193,7 +193,16 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:
 .hasbar main{padding-bottom:calc(var(--vbh) + 24px)}
 body:has(.vbar) .fab{bottom:calc(var(--vbh) + 10px)}
 body:has(.vbar) .chatwin{bottom:var(--vbh)}
-@media (max-width:760px){.vbar{left:0}.vlcd{display:none}}
+.vlcd{box-sizing:border-box;width:204px}.vlcd.l{left:auto;right:calc(50% + 190px)}.vlcd.r{right:auto;left:calc(50% + 190px)}
+.vgrav{position:absolute;top:100px;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.vgrav.r{right:0;width:calc(50% - 394px)}.vgrav.l{left:0;width:calc(50% - 394px)}
+.vgrav b{font:900 23px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;margin-right:-.2em;color:rgba(8,11,15,.6);text-shadow:0 1px 0 rgba(255,255,255,.2),0 -1px 0 rgba(0,0,0,.55)}
+.vgrav svg{width:64px;height:72px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.2)) drop-shadow(0 -1px 0 rgba(0,0,0,.55))}
+.vgrav.l{flex-direction:column;gap:7px}.vgrav.l b{font-size:15px;letter-spacing:.1em;margin-right:-.1em}.vgrav.l b.u{font-size:23px;letter-spacing:.2em;margin-right:-.2em}
+.vlcd{top:109px}.vgrav{top:109px;bottom:auto;height:62px}
+@media (max-width:1139px){.vgrav{display:none}}
+@media (max-width:919px){.vlcd{display:none}}
+@media (max-width:760px){.vbar{left:0}}
 /* roteiro */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;height:52px;padding:0 18px;border-radius:999px;border:0;background:#22D3EE;color:#04122A;font-weight:900;box-shadow:0 6px 24px rgba(34,211,238,.45)}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;z-index:45;background:#071833;border-left:2px solid #22D3EE;color:#F2F6FB;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
@@ -672,6 +681,7 @@ function vBar(){
  return `<div class="vbar" role="region" aria-label="Painel da VTR com o Alerta Operacional">${svg}
  <div class="vlcd l"><span class="a">${esc(OPER.nome)}</span><span class="b">Matrícula ${esc(OPER.mat)}</span><span class="b">Base Niterói</span></div>
  <div class="vlcd r"><span class="a"><span class="d ${op?'c':''}"></span>GPS <span class="d ${on?'g':'o'}"></span>${on?'online':'offline'}<span class="t" id="vbClock">${hhmm()}</span></span><span class="b">VTR ${esc(U.vtr)}</span><span class="b">${op?'Em operação':'Fora de operação'}</span></div>
+ <div class="vgrav l" aria-hidden="true"><b class="u">UFF</b><b>SEPPEN-RJ</b></div><div class="vgrav r" aria-hidden="true"><b>SICOPE</b></div>
  ${vLidInner()}</div>`;
 }
 function vLid(){return vBar()}
