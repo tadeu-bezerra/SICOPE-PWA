@@ -164,8 +164,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:
 .lid{position:relative;width:620px;max-width:100%;aspect-ratio:880/310;user-select:none;-webkit-user-select:none}
 .lid img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
 .lid.segurando img{filter:drop-shadow(0 0 10px rgba(34,211,238,.75)) brightness(1.08)}
-.lid.toque{animation:shake .35s linear 1}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lid.toque img{filter:brightness(1.12) drop-shadow(0 0 10px rgba(34,211,238,.6))}
 .glass{position:absolute;left:4%;right:4%;top:8%;bottom:4%;border:0;border-radius:24px;background:transparent;padding:0;touch-action:none;-webkit-touch-callout:none}
 .prog{position:absolute;left:33%;top:88.9%;height:1.5%;width:0;max-width:32.2%;border-radius:3px;background:#22D3EE;box-shadow:0 0 8px #22D3EE;pointer-events:none}
 .lid.segurando .prog{animation:fill 3s linear forwards}
@@ -204,7 +203,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:
 .hd,main,.strip{padding-left:16px;padding-right:16px}
 .brand b{font-size:40px}
 }
-@media (prefers-reduced-motion:reduce){.pin.pulse i,.lid.toque,.lid.segurando .prog{animation:none}}
+@media (prefers-reduced-motion:reduce){.pin.pulse i,.lid.segurando .prog{animation:none}}
 </style>
 
 </head>
