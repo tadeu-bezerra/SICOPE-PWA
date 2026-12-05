@@ -603,7 +603,7 @@ function pedidoBase(p){
  let acoes='';
  if(p.tipo==='verificacao')acoes=`<button class="btn sm y" data-a="respVerif" data-x="${p.id}">Responder</button>`;
  if(p.tipo==='inclusao')acoes=`<button class="btn sm y" data-a="aceitarInc" data-x="${p.id}">Aceitar</button><button class="btn sm" data-a="recusarInc" data-x="${p.id}">Recusar</button>`;
- if(p.tipo==='vtrCorrecao')acoes=`<button class="btn sm y" data-a="encaminhar" data-x="${p.id}" data-k="PLAN">Encaminhar ao Planejamento</button>`;
+ if(p.tipo==='vtrCorrecao')acoes=`<span class="row" style="gap:6px"><button class="btn sm" data-a="pedAltSt" data-x="${p.id}">Alterar status</button><button class="btn sm" data-a="pedAnalise" data-x="${p.id}">Enviar para análise do CECOPEN</button><button class="btn sm y" data-a="encaminhar" data-x="${p.id}" data-k="PLAN">Encaminhar ao Planejamento</button></span>`;
  if(p.tipo==='vtrCancel')acoes=`<button class="btn sm y" data-a="encaminhar" data-x="${p.id}" data-k="CEC">Encaminhar ao CECOPEN</button>`;
  const desc=p.tipo==='inclusao'?`${TIPOS[p.dados.tipo]} · ${esc(p.dados.interno)} · ${esc(p.dados.origem)} → ${esc(p.dados.destino)}`:esc((it&&(it.interno||it.qtd+' internos'))+' ('+(it&&it.hora)+')');
  return `<div class="notice" style="--c:#F5B700"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>${nm} · ${esc(p.de)} · ${p.em}</b><span class="sm">${desc}</span><span class="sm mut">“${esc(p.just)}”</span></span>${acoes}</div>`;
@@ -851,6 +851,9 @@ A.baseSt=x=>{const its=selItens();if(x==='Realizado'&&pedeRecReal(its,'BASE'))re
 A.regNRsel=()=>{U.modal={k:'just',titulo:'Registrar Não Realizado',ids:[...U.sel],motivos:NR_MOT,acao:'regNR',ph:'Ex.: interno desistiu, termo assinado vai ao papel.'}};
 A.regNR=x=>{const i=item(x);U.modal={k:'just',titulo:'Registrar Não Realizado apontado pela VTR',ids:[x],motivos:NR_MOT,acao:'regNR',def:i.nr?i.nr.just:''}};
 A.altSt=()=>{U.modal={k:'altSt',ids:[...U.sel]}};
+A.pedAltSt=x=>{const p=S.pedidos.find(q=>q.id===x);U.modal={k:'altSt',ids:[p.item],pid:x}};
+A.pedAnalise=x=>{const p=S.pedidos.find(q=>q.id===x);U.modal={k:'just',titulo:'Enviar para análise do CECOPEN',ids:[p.item],acao:'pedido',tipo:'analise',para:'CEC',ph:'Justificativa',def:'Pedido de correção da VTR '+p.vtr+': '+p.just,pid:x}};
+function fechaPedido(m){if(!m.pid)return;const q=S.pedidos.find(q=>q.id===m.pid);if(q)q.st='resolvido'}
 A.pedir=x=>{const t={correcao:['Solicitar correção ao Planejamento','PLAN'],analise:['Enviar para análise do CECOPEN','CEC'],trocaBase:['Solicitar troca de Base ao CECOPEN','CEC'],cancelamento:['Pedir cancelamento ao CECOPEN','CEC']}[x];U.modal={k:'just',titulo:t[0],ids:[...U.sel],acao:'pedido',tipo:x,para:t[1],ph:'Justificativa'}};
 A.confCancel=x=>{const i=item(x);i.cancel.base=true;nota(i,'Cancelamento confirmado pela Base');toast('Cancelamento confirmado.')};
 A.receberDoc=x=>{const d=doc(x);receberDoc(d);toast(docNum(d)+' recebido: itens Pautado.')};
@@ -893,14 +896,14 @@ A.ok=()=>{const m=U.modal;const j=val('mjust');const its=(m.ids||[]).map(item).f
  case 'designar':{const r=document.querySelector('input[name=mvtr]:checked');if(!r)return;const v=r.value;const tr=its.filter(i=>i.vtr&&i.vtr!==v);if(tr.length){U.modal={k:'trocaVtr',ids:m.ids,v,tr:tr.map(i=>i.id)};render();return}designarItens(its,v);break}
  case 'trocaVtr':{designarItens(its,m.v);break}
  case 'recReal':{its.forEach(i=>{if(m.nr.includes(i.id)){setSt(i,'Em Andamento','Recolhimento confirmado junto com a entrega')}setSt(i,'Realizado')});U.sel=[];toast(its.length+' item(ns): Realizado.'+(m.quem==='VTR'?' Base e CECOPEN já veem.':''));break}
- case 'altSt':{if(need())return;const st=val('mst');if(st==='Encerrado'&&its.some(i=>i.status!=='Realizado'&&!i.hist.some(h=>h.st==='Realizado'))){toast('Encerrado só depois de Realizado.');return}its.forEach(i=>setSt(i,st,j,{de:origemAcao()+' · alteração para auditoria'}));U.sel=[];toast('Status alterado e registrado.');break}
+ case 'altSt':{if(need())return;const st=val('mst');if(st==='Encerrado'&&its.some(i=>i.status!=='Realizado'&&!i.hist.some(h=>h.st==='Realizado'))){toast('Encerrado só depois de Realizado.');return}its.forEach(i=>setSt(i,st,j,{de:origemAcao()+' · alteração para auditoria'}));fechaPedido(m);U.sel=[];toast('Status alterado e registrado.');break}
  case 'just':{
   if(m.acao==='encV'){if(need())return;fecharAlerta(S.alertas.find(a=>a.id===m.aid),j);break}
   if(need())return;
   if(m.acao==='cancelar'){its.forEach(i=>{setSt(i,'Cancelado',j);i.cancel={por:PERFIS[P()].nome,just:j,base:i.base!=='NIT',vtr:i.vtr?false:null};if(i.base==='NIT')aviso('NIT',PERFIS[P()].nome+' cancelou '+i.interno+'.')});toast('Item cancelado.');break}
   if(m.acao==='regNR'){const mot=val('mmot');its.forEach(i=>{setSt(i,'Não Realizado',mot+' · '+j);i.nr=i.nr||{motivo:mot,just:j}});U.sel=[];toast('Não Realizado registrado.');break}
   if(m.acao==='vtrNR'){const mot=val('mmot');its.forEach(i=>{i.nr={motivo:mot,just:j,em:hhmm()};nota(i,'Não Realizado apontado pela VTR: '+mot,j)});aviso('NIT','VTR '+U.vtr+' apontou Não Realizado.');U.sel=[];toast('Não Realizado apontado. A Base registra.');break}
-  if(m.acao==='pedido'){its.forEach(i=>{S.pedidos.push({id:'p'+Date.now()+i.id,tipo:m.tipo,item:i.id,para:m.para,de:'Base Niterói · Chefe de Plantão',just:j,em:hhmm(),st:'aberto'});nota(i,'Pedido: '+m.titulo,j)});aviso(m.para,'Base Niterói: '+m.titulo.toLowerCase()+'.');U.sel=[];toast('Pedido enviado.');break}
+  if(m.acao==='pedido'){its.forEach(i=>{S.pedidos.push({id:'p'+Date.now()+i.id,tipo:m.tipo,item:i.id,para:m.para,de:'Base Niterói · Chefe de Plantão',just:j,em:hhmm(),st:'aberto'});nota(i,'Pedido: '+m.titulo,j)});aviso(m.para,'Base Niterói: '+m.titulo.toLowerCase()+'.');fechaPedido(m);U.sel=[];toast('Pedido enviado.');break}
   if(m.acao==='vtrPedido'){its.forEach(i=>{S.pedidos.push({id:'p'+Date.now()+i.id,tipo:m.tipo,item:i.id,para:'NIT',de:'VTR '+U.vtr,vtr:U.vtr,just:j,em:hhmm(),st:'aberto'});if(m.tipo==='verificacao')i.verif={just:j,resp:null};nota(i,m.titulo,j)});aviso('NIT','VTR '+U.vtr+': '+m.titulo.toLowerCase()+'.');U.sel=[];toast('Enviado à Base Niterói.');break}
   break}
  case 'corrigir':{if(need())return;const i=item(m.id);const antes=i.hora+' '+i.origem+'→'+i.destino;i.hora=val('chora');i.origem=val('corig');i.destino=val('cdest');i.motivo=val('cmot');i.peric=val('cper');nota(i,'Corrigido pelo '+PERFIS[P()].nome+' (antes: '+antes+')',j);if(m.p){const p=S.pedidos.find(q=>q.id===m.p);p.st='resolvido';p.resp='Corrigido: '+j}aviso(i.base==='NIT'?'NIT':'CEC','Item '+i.interno+' corrigido pelo '+PERFIS[P()].nome+'.');if(i.vtr)aviso('VTR:'+i.vtr,'Item '+i.interno+' corrigido.');toast('Correção salva. Base avisada.');break}
