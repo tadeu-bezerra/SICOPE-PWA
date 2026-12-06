@@ -3,6 +3,7 @@
  "short_name": "SICOPE",
  "description": "Protótipo navegável do Sistema de Controle Operacional de Escolta (dados fictícios).",
  "lang": "pt-BR",
+ "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

@@ -7,7 +7,7 @@
 <meta name="description" content="Protótipo navegável do SICOPE 1.0 (dados fictícios).">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#04122A">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest-c4.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-c3.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-c3.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -954,7 +954,7 @@ window.__sicope={S:()=>S,U,A,render};
 </script>
 
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})})}
 </script>
 </body>
 </html>
