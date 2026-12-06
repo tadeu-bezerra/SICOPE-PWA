@@ -136,7 +136,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:
 .tab{height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line2);background:var(--panel);color:var(--mut);font-weight:800;font-size:13.5px}
 .tab[aria-pressed=true]{background:#F5B700;border-color:#F5B700;color:#0B1F3A}
 .tile{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--panel);border:2px solid var(--line);color:var(--ink);text-align:left;padding:0}
-.tile[aria-pressed=true]{border-color:#F5B700;box-shadow:0 0 0 2px #F5B700}
+.tile[aria-pressed=true]{border-color:#22D3EE;box-shadow:0 0 0 2px #22D3EE}
 .tile img{width:100%;height:110px;object-fit:cover;object-position:center 40%;display:block;background:#0B1F3A}
 .agb{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:6px;border:1.5px solid #FF2A2A;background:linear-gradient(180deg,#2A0507,#140204);color:#fff;font-weight:800;font-size:10px;line-height:1.2;box-shadow:0 0 8px rgba(255,42,42,.55),inset 0 0 5px rgba(255,42,42,.2);cursor:pointer;white-space:nowrap}
 .agb svg{width:16px;height:16px;flex:none}
@@ -261,6 +261,121 @@ body:has(.vbar) .chatwin{bottom:var(--vbh)}
 .calls.row1{flex-direction:row;justify-content:center;gap:10px;margin:0 0 12px}.calls.row1 .call{width:auto;flex:0 1 240px;min-width:0;height:48px;font-size:15px;gap:10px;padding:0 14px}.calls.row1 .call .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calls.row1 .call .ci,.calls.row1 .call .ci svg{width:24px;height:24px}
 @media(max-width:620px){.calls.row1{gap:6px}.calls.row1 .call{flex:1 1 0;height:44px;padding:0 8px;gap:6px;font-size:12px;justify-content:center}.calls.row1 .call .lb{flex:0 1 auto}.calls.row1 .call .ph{display:none}.calls.row1 .lw{display:none}.calls.row1 .call .ci,.calls.row1 .call .ci svg{width:18px;height:18px}}
 .calls.sm .call{height:44px;font-size:14px;gap:10px;padding:0 12px;border-radius:10px}.calls.sm .call .ci,.calls.sm .call .ci svg{width:22px;height:22px}.calls.sm .call .ph svg{width:18px;height:18px}
+/* ===== maturidade visual (06/12) ===== */
+/* 1. amarelo e vermelho só para alerta; ação e seleção em ciano */
+:root{--act:#22D3EE;--actk:#04122A}
+.nav[aria-current=page]{background:var(--act);color:var(--actk)}
+.btn.y,.btn.c{background:var(--act);border:1px solid var(--act);color:var(--actk);box-shadow:none}
+.btn.ya{background:#F5B700;border-color:#F5B700;color:#0B1F3A}
+.it[aria-pressed=true]{border-color:var(--act)}
+.it[aria-pressed=true] .box{background:var(--act);border-color:var(--act);color:var(--actk)}
+.sw[aria-pressed=true]{border-color:var(--act)}
+.tab[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--actk)}
+.acts{border-color:rgba(34,211,238,.5)!important}
+tr.sel td{background:rgba(34,211,238,.14)}
+.flag{background:var(--act);color:var(--actk)}
+.badge{background:var(--act);color:var(--actk)}
+.notice{border-left-color:var(--c,#53B1FD)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px;box-shadow:0 0 0 6px rgba(34,211,238,.6)}
+.claro .btn.y,.claro .btn.c,.claro .nav[aria-current=page]{background:#0891B2;border-color:#0891B2;color:#fff}
+/* 4. estados de botão iguais em todos os módulos */
+.btn{transition:filter .12s,transform .12s}
+.btn:not(:disabled):hover{filter:brightness(1.08)}
+.btn:not(:disabled):active{filter:brightness(.9);transform:translateY(1px)}
+.btn:disabled,.btn[disabled]{background:rgba(148,163,184,.08)!important;border:1px dashed rgba(148,163,184,.38)!important;color:#7D8BA1!important;box-shadow:none!important;opacity:1!important;filter:none!important;transform:none!important}
+.claro .btn:disabled,.claro .btn[disabled]{background:#F2F4F7!important;border-color:#D0D5DD!important;color:#98A2B3!important}
+/* 3. escala de letra: 28 título · 20 seção · 16 texto · 14 apoio */
+body{font-size:16px}
+button,input,select,textarea{font-size:16px}
+.hd h1{font-size:28px}
+h2,.hero h2{font-size:20px}
+h3{font-size:16px}
+.t28{font-size:28px;font-weight:800}.t20{font-size:20px;font-weight:800}.t16{font-size:16px;font-weight:800}
+.sm,.eyebrow,.chip,.tag,.st,th,label.f,.nav,.sec,.flag,.warn,.dhead,.stat span,.tab,.stp .n{font-size:14px}
+.eyebrow{letter-spacing:1.2px}
+td{font-size:16px}
+.it{font-size:16px}
+.it .l2{font-size:14px}
+.it .hr{font-size:16px;width:66px}
+.it .hr .dtc{font-size:14px}
+.stat b{font-size:28px}
+.badge{font-size:14px;min-width:22px;height:22px;border-radius:11px;top:2px;right:10px}
+.btn{font-size:16px}
+.btn.sm{height:44px;font-size:14px}
+.btn.big{font-size:20px}
+.ib{width:44px;height:44px}
+.f input,.f select,.f textarea,.inp{font-size:16px;height:48px}
+.agb{font-size:14px;padding:8px 14px;min-height:44px}
+.strip{font:800 14px/22px Inter,system-ui,sans-serif;padding:3px 26px}
+.calls.sm .call{font-size:14px}
+.drawer .sm{font-size:14px}
+/* 2. telas de plantão: informação no lugar da ilustração */
+.hero .pic.info{flex:1 1 300px;align-items:stretch;justify-content:flex-start;padding:28px 0 28px 28px}
+.hero .txt{justify-content:center}
+.irec{display:flex;flex-direction:column;gap:12px;width:100%;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(34,211,238,.22)}
+.irows{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+.ir{display:flex;gap:12px;align-items:baseline;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+.ir b{font-size:16px;min-width:64px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
+.ir span{font-size:14px;color:#C7D1E0}
+.itot{display:flex;flex-wrap:wrap;gap:8px}
+.itot span{display:flex;align-items:baseline;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:14px;color:#C7D1E0}
+.itot b{font-size:20px;color:#fff}
+.itot .al{background:rgba(217,45,32,.25)}
+.irec p{margin:0;color:#C7D1E0}
+/* cartões das Bases sem foto */
+.bcard{padding:12px 14px;display:flex;flex-direction:column;gap:8px;border-left:6px solid var(--line2)}
+.bcard.ala{border-left-color:#F5B700}.bcard.alv{border-left-color:#D92D20}
+.bcard .bar{display:block;height:8px;border-radius:4px;background:rgba(148,163,184,.2);overflow:hidden}
+.bcard .bar span{display:block;height:100%;background:#53B1FD}
+.bnum{display:flex;flex-wrap:wrap;gap:2px 14px}
+.bnum span{display:flex;align-items:baseline;gap:6px;font-size:14px;color:var(--mut)}
+.bnum b{font-size:16px;color:var(--ink)}
+.bnum .atr b,.bnum .atr{color:#FDB022}
+.bnum .ala b{color:#F5B700}.bnum .alv b,.bnum .alv{color:#F97066}
+/* 8. avisos de confirmação no rodapé, saiba mais */
+.toast{top:auto!important;bottom:max(84px,calc(env(safe-area-inset-bottom,0px) + 84px));font-size:16px}
+body:has(.vbar) .toast{bottom:calc(var(--vbh) + 76px)}
+.saiba{font-size:14px;color:var(--mut)}
+.saiba summary{cursor:pointer;font-weight:800;color:#53B1FD;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.saiba summary::-webkit-details-marker{display:none}
+.saiba summary::before{content:'ⓘ';font-size:16px}
+.saiba[open] span{display:block;margin-top:4px;line-height:1.45}
+.claro .saiba summary{color:#0E6BA8}
+/* 10. celular */
+.nav.mo{display:none}
+.mscrim,.msheet{display:none}
+@media (max-width:760px){
+ .shell:not(.isvtr) .rail{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:38;height:auto;flex-direction:row;justify-content:space-around;gap:2px;padding:6px 4px max(6px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);border-bottom:0;overflow:visible;background:var(--rail);backdrop-filter:blur(10px)}
+ .shell:not(.isvtr) .rail .logo,.shell:not(.isvtr) .rail .sp,.shell:not(.isvtr) .rail .mh{display:none}
+ .shell:not(.isvtr) .rail .nav{flex:1 1 0;min-width:0;padding:6px 2px;font-size:14px;gap:2px}
+ .shell:not(.isvtr) .rail .nav svg{width:24px;height:24px}
+ .shell:not(.isvtr) .nav.mo{display:flex}
+ .shell:not(.isvtr) main{padding-bottom:110px}
+ .shell:not(.isvtr) ~ .fab,.fab{bottom:max(84px,calc(env(safe-area-inset-bottom,0px) + 84px))}
+ body:has(.isvtr) .fab{bottom:max(16px,env(safe-area-inset-bottom,0px))}
+ .mscrim{display:block;position:fixed;inset:0;z-index:39;background:rgba(2,8,20,.6)}
+ .msheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:16px 12px max(16px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:2px solid var(--act);border-radius:20px 20px 0 0}
+ .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .mgrid .nav{min-width:0;border:1px solid var(--line);padding:12px 4px}
+ .hd{flex-wrap:nowrap;gap:8px;padding:10px 16px}
+ .hd .hd-x,.hd .hd-avt{display:none}
+ .hd h1{font-size:20px}
+ .hd .eyebrow{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .hd .chip{padding:6px 10px}
+ .hd .btn.sm{padding:0 10px}
+ .it{display:grid;grid-template-columns:28px 74px minmax(0,1fr);align-items:start;column-gap:8px;row-gap:6px;padding:8px}
+ .it:not(:has(.box)){grid-template-columns:74px minmax(0,1fr)}
+ .it .hr{width:auto}
+ .it .l1,.it .l2{white-space:normal;overflow:visible}
+ .it .st{grid-column:-2;justify-self:start;max-width:none}
+ .hd .col{min-width:0;flex:1 1 auto}
+ .hd .chip,.hd .btn{flex-shrink:0}
+ .shell:not(.isvtr) .rail .nav{letter-spacing:-.3px;font-weight:700}
+ .hero .pic.info{padding:16px 16px 0}
+ .hero .txt{padding:16px}
+ .calls.row1 .call{font-size:14px}
+}
+
 </style>
 
 </head>
@@ -306,21 +421,21 @@ const ATIVOS=['Pautado','Designado','Designação Recebida','Em Andamento','Em A
 /* cards informativos clicáveis: levam ao destino (k = filtro) */
 const statGo=(c,n,t,dest,k)=>`<button class="stat go" style="--c:${c}" data-a="abrir" data-x="${dest}"${k?` data-k="${k}"`:''} title="Abrir ${esc(dest)}"><b>${n}</b><span>${t}</span></button>`;
 const fStOk=i=>!U.fSt||(U.fSt==='Pendentes'?(ATIVOS.includes(i.status)||i.status==='Enviado'):i.status===U.fSt);
-const fStBar=()=>U.fSt?`<div class="fst"><span class="chip on">Filtro: ${esc(U.fSt)}</span><button class="btn sm" data-a="limpaFSt" style="padding:4px 10px;font-size:12px">MOSTRAR TUDO</button></div>`:'';
+const fStBar=()=>U.fSt?`<div class="fst"><span class="chip on">Filtro: ${esc(U.fSt)}</span><button class="btn sm" data-a="limpaFSt" style="padding:4px 10px;font-size:14px">MOSTRAR TUDO</button></div>`:'';
 
 /* ===== Perfis ===== */
 const PERFIS={
  PLAN:{nome:'Planejamento',quem:'Chefe do Planejamento · planej.exemplo01',cor:'#BDB4FE',eb:'PLANEJAMENTO',ini:'plantao'},
  BASE:{nome:'Base Niterói',quem:'Chefe de Plantão · Turma C · 0000-27',cor:'#53B1FD',eb:'BASE OPERACIONAL · NITERÓI',ini:'plantao'},
- VTR:{nome:'VTR (tablet)',quem:'Policial Exemplo 12',cor:'#F5B700',eb:'',ini:'plantao'},
+ VTR:{nome:'VTR (tablet)',quem:'Policial Exemplo 12',cor:'#E0EAFF',eb:'',ini:'plantao'},
  CEC:{nome:'CECOPEN',quem:'Chefe de Plantão · CECOPEN · cecopen.exemplo45',cor:'#5FE9D0',eb:'CECOPEN · CENTRO DE COMUNICAÇÃO',ini:'plantao'},
  SUP:{nome:'Supervisão',quem:'Superintendente de Operações · sup.exemplo03',cor:'#6CE9A6',eb:'SUPERVISÃO · SOMENTE LEITURA',ini:'painel'}};
 const NAVS={
- PLAN:[['plantao','Plantão','clock'],['inicio','Início','home'],['criar','Criar','plus'],['documentos','Documentos','doc'],['diaria','Diária','cal'],['pedidos','Pedidos','inbox'],['mapa','Mapa','map']],
+ PLAN:[['plantao','Plantão','clock'],['inicio','Início','home'],['criar','Criar','plus'],['documentos','Documentos','doc'],['diaria','Diária','cal'],['pedidos','Pedidos','inbox'],['mapa','Mapa e alertas','map']],
  BASE:[['plantao','Plantão','clock'],['missoes','Missões','list'],['documentos','Documentos','doc'],['criar','Criar','plus'],['mapa','Mapa e alertas','map'],['chat','Contatos','chat'],['diaria','Diária','cal']],
- VTR:[['plantao','Plantão','clock'],['inicio','Início','home'],['missao','Missão','list'],['mensagem','Contatos','mail'],['alertas','Alertas','tri']],
- CEC:[['plantao','Plantão','clock'],['painel','Painel','grid'],['analises','Análises','search'],['criar','Criar','plus'],['mapa','Mapa','map'],['chat','Contatos','mail']],
- SUP:[['painel','Painel','grid'],['relatorios','Relatórios','doc'],['mapa','Mapa','map']]};
+ VTR:[['plantao','Plantão','clock'],['inicio','Início','home'],['missao','Missão','list'],['mensagem','Contatos','chat'],['alertas','Mapa e alertas','map']],
+ CEC:[['plantao','Plantão','clock'],['painel','Painel','grid'],['analises','Análises','search'],['criar','Criar','plus'],['mapa','Mapa e alertas','map'],['chat','Contatos','chat']],
+ SUP:[['painel','Painel','grid'],['relatorios','Relatórios','doc'],['mapa','Mapa e alertas','map']]};
 const ICO={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',plus:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/>',doc:'<path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h8M9 17h6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',tri:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',grid:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',out:'<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',phone:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>'};
 const svg=(k,s)=>`<svg width="${s||26}" height="${s||26}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 
@@ -406,32 +521,38 @@ function render(){
  else h=vShell();
  if(U.modal)h+=vModal();
  if(U.roteiro)h+=vRoteiro();
- if(!(U.chatAberto&&window.matchMedia('(max-width:760px)').matches))h+=`<button class="fab" data-a="roteiro">${U.roteiro?'Fechar roteiro':'Roteiro da demonstração'}</button>`;
+ if(!U.mais&&!(U.chatAberto&&window.matchMedia('(max-width:760px)').matches))h+=`<button class="fab" data-a="roteiro">${U.roteiro?'Fechar roteiro':'Roteiro da demonstração'}</button>`;
  if(U.toast)h+=`<div class="toast" role="status">${esc(U.toast)}</div>`;
  app.innerHTML=h;
  const w=app.querySelector('.wall');if(w&&!w.classList.contains('claro')&&!/cor-/.test(w.className))w.style.backgroundImage=`url(${IMG.bg})`;
  const ms=app.querySelector('.msgs');if(ms)ms.scrollTop=ms.scrollHeight;
 }
-let toastT;function toast(t){U.toast=t;clearTimeout(toastT);toastT=setTimeout(()=>{U.toast='';render()},3800)}
+let toastT;function toast(t){U.toast=t;clearTimeout(toastT);toastT=setTimeout(()=>{U.toast='';render()},4000)}
+function pl(n,a,b){return (+n===1?a:b)}
+function agoraHM(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function atrasado(i){return i.data===S.dia&&!!i.hora&&/^\d\d:\d\d$/.test(i.hora)&&['Enviado','Pautado','Designado','Designação Recebida'].includes(i.status)&&i.hora<agoraHM()}
+function infoRec(tit,rows,tot,vazio){return `<div class="irec"><span class="eyebrow" style="color:#22D3EE">${tit.toUpperCase()}</span>${rows.length?`<div class="irows">${rows.map(r=>`<div class="ir"><b>${esc(String(r[0]))}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`:`<p class="mut">${vazio||'Nada pendente.'}</p>`}${tot?`<div class="itot">${tot.map(t=>`<span class="${t[2]||''}"><b>${t[0]}</b>${esc(t[1])}</span>`).join('')}</div>`:''}</div>`}
+function saiba(t){return `<details class="saiba"><summary>Saiba mais</summary><span>${t}</span></details>`}
 
 function vLogin(){
  const opts=[['PLAN','Planejamento','Chefe do Planejamento','icPLAN'],['BASE','Base Niterói','Chefe de Plantão · Turma C','icBASE'],['VTR','VTR (tablet fixo)','Policial · Base Niterói','icVTR'],['CEC','CECOPEN','Chefe de Plantão do CECOPEN','icCEC'],['SUP','Supervisão','Superintendente · Subsecretário · Chefe de Base','icSUP']];
  const sel=U.loginSel||'BASE';
  return `<div class="login"><div class="l" aria-hidden="true"><img src="${IMG.hero}" alt=""></div><div class="r"><div class="lcard">
  <img src="img/logo-sicope-c3.png" alt="" style="width:120px;height:120px;align-self:center;border-radius:26px;box-shadow:0 0 28px rgba(34,211,238,.45)"><div class="brand"><b>SICOPE</b><i></i><span>SISTEMA DE<br>CONTROLE<br>OPERACIONAL<br>DE ESCOLTA</span></div>
- <div style="font-size:12px;font-weight:800;letter-spacing:1.2px;color:#22D3EE">PROTÓTIPO NAVEGÁVEL · SEM LOGIN REAL · DADOS FICTÍCIOS</div>
- <div class="col" style="gap:8px">${opts.map(o=>`<button class="pf" data-a="loginSel" data-x="${o[0]}" aria-pressed="${sel===o[0]}"><img src="${IMG[o[3]]}" alt=""><span class="col" style="gap:0"><b style="font-size:16px">${o[1]}</b><span style="font-size:13px;color:#C7D1E0">${o[2]}</span></span></button>`).join('')}</div>
+ <div style="font-size:14px;font-weight:800;letter-spacing:1.2px;color:#22D3EE">PROTÓTIPO NAVEGÁVEL · SEM LOGIN REAL · DADOS FICTÍCIOS</div>
+ <div class="col" style="gap:8px">${opts.map(o=>`<button class="pf" data-a="loginSel" data-x="${o[0]}" aria-pressed="${sel===o[0]}"><img src="${IMG[o[3]]}" alt=""><span class="col" style="gap:0"><b style="font-size:16px">${o[1]}</b><span style="font-size:14px;color:#C7D1E0">${o[2]}</span></span></button>`).join('')}</div>
  ${sel==='VTR'?`<label class="f" style="color:#C7D1E0">Viatura deste tablet<select id="lvtr" class="inp">${opt(VTRS.filter(v=>v.base==='NIT').map(v=>[v.id,'VTR '+v.id+' · '+v.tipo+' · '+v.cap]),U.vtr)}</select></label>`:''}
  <button class="btn big c" data-a="entrar">ENTRAR</button>${window.__instalar?'<button class="btn" style="background:transparent;color:#22D3EE;border-color:#22D3EE" data-a="instalar">Instalar o app neste aparelho</button>':''}
- <div class="row" style="justify-content:space-between"><span style="font-size:13px;color:#C7D1E0">Plantão de ${fdl(S.dia)} · piloto Base Niterói</span><button class="btn sm" style="background:transparent;color:#C7D1E0;border-color:rgba(199,209,224,.4)" data-a="reset">Reiniciar demonstração</button></div>
+ <div class="row" style="justify-content:space-between"><span style="font-size:14px;color:#C7D1E0">Plantão de ${fdl(S.dia)} · piloto Base Niterói</span><button class="btn sm" style="background:transparent;color:#C7D1E0;border-color:rgba(199,209,224,.4)" data-a="reset">Reiniciar demonstração</button></div>
  </div></div></div>`;
 }
 
 function vShell(){
  const p=P(),pf=PERFIS[p],tela=U.tela[p]||pf.ini,claro=S.tema[p]==='claro';
  const badges={PLAN:{pedidos:pedidosPara('PLAN').length,documentos:S.docs.filter(d=>d.estado==='Criado').length},BASE:{missoes:pedidosPara('NIT').length+S.itens.filter(i=>i.base==='NIT'&&((i.cancel&&!i.cancel.base)||(i.nr&&i.status!=='Não Realizado'))).length,documentos:docsAReceber().length,chat:unread('NIT')},VTR:{missao:vtrItens(U.vtr).filter(i=>i.status==='Designado'||(i.cancel&&i.cancel.vtr===false)).length,mensagem:unread('VTR:'+U.vtr)},CEC:{analises:pedidosPara('CEC').length,chat:unread('CEC')},SUP:{relatorios:S.relatorios.length?0:0}}[p]||{};
- const nav=NAVS[p].map(n=>`<button class="nav" data-a="tela" data-x="${n[0]}" ${tela===n[0]?'aria-current="page"':''}>${svg(n[2])}${n[1]}${badges[n[0]]?`<span class="badge">${badges[n[0]]}</span>`:''}</button>`).join('');
- const title={plantao:p==='VTR'?'Recebimento de Plantão':'Plantão',inicio:'Início',criar:'Criar documento',documentos:'Documentos',diaria:'Diária',pedidos:'Pedidos das Bases',mapa:p==='BASE'?'Mapa e alertas':'Mapa',missoes:'Missões da Base',chat:'Contatos',missao:'Missão',mensagem:'Contatos',alertas:'Alertas',painel:p==='SUP'?'Painel das 8 Bases':'Painel do plantão',analises:'Análises e pedidos',relatorios:'Relatórios de fim de plantão'}[tela]||'';
+ const mob=NAVS[p].filter(n=>n[0]!=='plantao').slice(0,4).map(n=>n[0]);const maisSel=!mob.includes(tela);
+ const nav=NAVS[p].map(n=>`<button class="nav${mob.includes(n[0])?'':' mh'}" data-a="tela" data-x="${n[0]}" ${tela===n[0]?'aria-current="page"':''}>${svg(n[2])}${n[1]}${badges[n[0]]?`<span class="badge">${badges[n[0]]}</span>`:''}</button>`).join('');
+ const title={plantao:p==='VTR'?'Recebimento de Plantão':'Plantão',inicio:'Início',criar:'Criar documento',documentos:'Documentos',diaria:'Diária',pedidos:'Pedidos das Bases',mapa:'Mapa e alertas',missoes:'Missões da Base',chat:'Contatos',missao:'Missão',mensagem:'Contatos',alertas:'Mapa e alertas',painel:p==='SUP'?'Painel das 8 Bases':'Painel do plantão',analises:'Análises e pedidos',relatorios:'Relatórios de fim de plantão'}[tela]||'';
  const eb=p==='VTR'?'VTR '+U.vtr+' · BASE NITERÓI':pf.eb;
  const plChip=p==='VTR'?S.vtr[U.vtr].pl:(p==='BASE'?S.pl.NIT.st:(S.pl[p]?S.pl[p].st:''));
  const plTxt={fechado:'Plantão não recebido',ativo:'Plantão ativo',passado:'Plantão passado'}[plChip];
@@ -440,23 +561,24 @@ function vShell(){
  try{body=(V[p][tela]||(()=>'<p>Tela em construção.</p>'))()}catch(e){body=`<div class="warn">Erro ao montar a tela: ${esc(e.message)}</div>`;console.error(e)}
  const lid=p==='VTR'&&tela!=='plantao'?vLid():'';
  const cor=(S.cor||{})[p]||'neon';
- return `<div class="wall${claro?' claro':(cor!=='neon'?' cor-'+cor:'')}"><div class="shell">
- <nav class="rail" aria-label="${pf.nome}"><button class="logo" data-a="sair" aria-label="Voltar à entrada do SICOPE"><img src="${IMG['ic'+p]}" alt=""></button>${nav}<span style="flex-grow:1"></span>
- <button class="nav" data-a="corMenu">${svg('drop')}Temas</button><button class="nav" data-a="sair">${svg('out')}Sair</button></nav>
+ return `<div class="wall${claro?' claro':(cor!=='neon'?' cor-'+cor:'')}"><div class="shell${p==='VTR'?' isvtr':''}">
+ <nav class="rail" aria-label="${pf.nome}"><button class="logo" data-a="sair" aria-label="Voltar à entrada do SICOPE"><img src="${IMG['ic'+p]}" alt=""></button>${nav}<button class="nav mo" data-a="mais" ${maisSel?'aria-current="page"':''}>${svg('grid')}Mais</button><span class="sp" style="flex-grow:1"></span>
+ <button class="nav mh" data-a="corMenu">${svg('drop')}Temas</button><button class="nav mh" data-a="sair">${svg('out')}Sair</button></nav>
  <div class="body"><header class="hd"><div class="col grow" style="gap:1px"><span class="eyebrow" style="color:${pf.cor}">${eb}</span><h1>${title}</h1></div>
- <span class="chip">${fdl(S.dia)}</span>${plTxt?`<span class="chip">${plTxt}</span>`:''}${navigator.onLine?'<span class="chip on">● online</span>':'<span class="chip" style="background:#7A2E0E;color:#FEDF89">○ offline · dados ficam no aparelho</span>'}
- ${p==='VTR'?`<span class="chip" style="${S.vtr[U.vtr].op?'background:#0B4A6F;color:#7CD4FD':''}">${S.vtr[U.vtr].op?'● Em operação · enviando localização':'Fora de Operação de Escolta'}</span>`:''}
- ${av?`<button class="btn sm" data-a="avisos" aria-label="Avisos">${svg('bell',18)} Avisos${nAv?` <span class="badge" style="position:static">${nAv}</span>`:''}</button>`:''}
- <span class="sm mut" style="font-weight:600">${esc(p==='VTR'?PERFIS.VTR.quem+' (operador)':pf.quem)}</span></header>
- ${vStrip()}<main>${body}</main>${lid}</div></div></div>`.replace('<div class="body">',lid?'<div class="body hasbar">':'<div class="body">');
+ <span class="chip hd-x">${fdl(S.dia)}</span>${plTxt?`<span class="chip hd-pl">${plTxt}</span>`:''}${navigator.onLine?'<span class="chip on hd-x">● online</span>':'<span class="chip" style="background:#7A2E0E;color:#FEDF89">○ offline · dados ficam no aparelho</span>'}
+ ${p==='VTR'?`<span class="chip hd-x" style="${S.vtr[U.vtr].op?'background:#0B4A6F;color:#7CD4FD':''}">${S.vtr[U.vtr].op?'● Em operação · enviando localização':'Fora de Operação de Escolta'}</span>`:''}
+ ${av?`<button class="btn sm" data-a="avisos" aria-label="Avisos">${svg('bell',18)}<span class="hd-avt"> Avisos</span>${nAv?` <span class="badge" style="position:static">${nAv}</span>`:''}</button>`:''}
+ <span class="sm mut hd-x" style="font-weight:600">${esc(p==='VTR'?PERFIS.VTR.quem+' (operador)':pf.quem)}</span></header>
+ ${vStrip()}<main>${body}</main>${lid}</div></div>${U.mais?maisSheet(p,mob):''}</div>`.replace('<div class="body">',lid?'<div class="body hasbar">':'<div class="body">');
 }
+function maisSheet(p,mob){const t=U.tela[p]||PERFIS[p].ini;return `<div class="mscrim" data-a="mais"></div><div class="msheet" role="dialog" aria-label="Mais opções"><div class="mgrid">${NAVS[p].filter(n=>!mob.includes(n[0])).map(n=>`<button class="nav" data-a="tela" data-x="${n[0]}" ${t===n[0]?'aria-current="page"':''}>${svg(n[2])}${n[1]}</button>`).join('')}<button class="nav" data-a="corMenu">${svg('drop')}Temas</button><button class="nav" data-a="sair">${svg('out')}Sair</button></div></div>`}
 function avisosKey(){return {PLAN:'PLAN',BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC',SUP:'SUP'}[P()]}
 function vStrip(){
  const al=alertasAtivos();if(!al.length)return '';
  const t=al.some(a=>a.tipo==='V')?'V':al.some(a=>a.tipo==='A')?'A':'G';
  const txt=al.map(a=>({V:'VERMELHO',A:'AMARELO',G:'GERAL'}[a.tipo])+' '+(a.tipo==='G'?a.desc:'VTR '+a.vtr+' ('+a.base+') '+a.em+(a.desc&&a.tipo==='A'?' · '+a.desc:''))).join('   •   ');
  const dest={PLAN:'mapa',BASE:'mapa',CEC:'mapa',VTR:'alertas',SUP:'mapa'}[P()];
- return `<button class="strip ${t}" role="alert" data-a="tela" data-x="${dest}" aria-label="${al.length} alerta(s) ativo(s). Abrir mapa de alertas.">${al.length} ALERTA${al.length>1?'S':''} · ${esc(txt)}</button>`;
+ return `<button class="strip ${t}" role="alert" data-a="tela" data-x="${dest}" aria-label="${al.length} ${pl(al.length,'alerta ativo','alertas ativos')}. Abrir mapa de alertas.">${al.length} ALERTA${al.length>1?'S':''} · ${esc(txt)}</button>`;
 }
 function unread(k){return S.msgs.filter(m=>m.c.split('|').includes(k)&&m.de!==k&&m.de!=='SYS'&&!(m.lido||[]).includes(k)).length}
 
@@ -474,7 +596,7 @@ function mapa(filtro){
  const al=alertasAtivos();
  const pins=VTRS.filter(v=>{const st=S.vtr[v.id];const a=al.find(x=>x.vtr===v.id);if(filtro==='NIT'&&v.base!=='NIT')return false;if(filtro==='alerta'&&!a)return false;return st.op||(a&&a.tipo==='V')||(a&&a.tipo==='A'&&st.op)||(a&&a.tipo==='A')}).map(v=>{const a=al.find(x=>x.vtr===v.id);const bg=a?(a.tipo==='V'?'#D92D20':'#F5B700'):'#1570EF';const fg=a&&a.tipo==='A'?'#0B1F3A':'#fff';
   return `<span class="pin${a?' pulse':''}" style="left:${v.x}%;top:${v.y}%"><b style="background:${bg};color:${fg};${a?'border:2px solid #fff':''}">VTR ${v.id} · ${v.base}</b><i style="background:${bg}"></i></span>`}).join('');
- return `<div class="map"><img src="${IMG.mapa}" alt="Mapa do estado do Rio com as VTRs em operação">${pins}<span style="position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:9px;background:rgba(11,31,58,.85);color:#fff;font-size:12px;font-weight:700">Localização só em missão (Receber → Encerrar Etapa) e sempre no Alerta Vermelho</span></div>`;
+ return `<div class="map"><img src="${IMG.mapa}" alt="Mapa do estado do Rio com as VTRs em operação">${pins}<span style="position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:9px;background:rgba(11,31,58,.85);color:#fff;font-size:14px;font-weight:700">Localização: em missão e no Alerta Vermelho</span></div>`;
 }
 function alertList(podeEncerrar){
  const al=alertasAtivos();if(!al.length)return '<p class="mut sm" style="margin:0">Nenhum alerta ativo.</p>';
@@ -512,8 +634,8 @@ const V={PLAN:{},BASE:{},VTR:{},CEC:{},SUP:{}};
 /* Plantão genérico (Planejamento e CECOPEN) */
 function plantaoSimples(k,icon,texto,resumo){
  const st=S.pl[k].st;
- if(st!=='ativo')return `<section class="hero"><div class="pic"><img src="${IMG[icon]}" alt=""></div><div class="txt"><span class="eyebrow" style="color:#22D3EE">PRIMEIRO ATO DO PLANTÃO</span><h2 style="font-size:30px">Recebimento de Plantão</h2><p>${texto}</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${resumo.map(r=>`<div class="mini"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div><button class="btn big c" data-a="recPl" data-x="${k}">RECEBER PLANTÃO</button></div></section>`;
- return `<div class="card pad row"><img src="${IMG[icon]}" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover"><span class="col grow" style="gap:2px;flex:1 1 260px"><b style="font-size:19px">Plantão recebido às ${S.pl[k].em}</b><span class="mut">Plantão de 7h às 7h. Use o menu ao lado para trabalhar.</span></span><button class="btn n" data-a="passPl" data-x="${k}">PASSAR PLANTÃO</button></div>`;
+ if(st!=='ativo')return `<section class="hero"><div class="pic info">${infoRec('O que você recebe',resumo.map(r=>[r[0],r[1]]))}</div><div class="txt"><span class="eyebrow" style="color:#22D3EE">PRIMEIRO ATO DO PLANTÃO</span><h2>Recebimento de Plantão</h2><p>${texto}</p><button class="btn big c" data-a="recPl" data-x="${k}">RECEBER PLANTÃO</button></div></section>`;
+ return `<div class="card pad row"><span class="col grow" style="gap:2px;flex:1 1 260px"><b class="t20">Plantão recebido às ${S.pl[k].em}</b><span class="mut">Plantão de 7h às 7h. Use o menu ao lado para trabalhar.</span></span><button class="btn n" data-a="passPl" data-x="${k}">PASSAR PLANTÃO</button></div>`;
 }
 
 /* ---------- PLANEJAMENTO ---------- */
@@ -523,7 +645,7 @@ V.PLAN.inicio=()=>{
  const tiles=['OS','CI','EP','RET','EM','AA'].map(t=>`<button class="tile" data-a="criarTipo" data-x="${t}"><img src="${IMG[TIMG[t]]}" alt=""><span><b>Criar ${TSIG[t]}</b><span class="sm mut">${TIPOS[t]}</span></span></button>`).join('');
  return `<section class="card pad col acts"><div class="row"><h2 class="grow">Criar documento</h2><button class="agb" data-a="alertaGeral">${SIRENE}Emitir Alerta Geral</button></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tiles}</div></section>
  <div class="sec">SITUAÇÃO DO DIA</div>
- <section class="grid g4">${statGo('#BDB4FE',criados.length,'OSs criadas, aguardando liberação','documentos','pd:criados')}${statGo('#0E9384',S.docs.filter(d=>d.estado==='Distribuído').length,'Distribuídos','documentos','pd:dist')}${statGo('#F5B700',pedidosPara('PLAN').length,'Pedidos das Bases','pedidos')}${statGo('#D92D20',alertasAtivos().length,'Alertas ativos','mapa')}</section>
+ <section class="grid g4">${statGo('#BDB4FE',criados.length,'OSs criadas, aguardando liberação','documentos','pd:criados')}${statGo('#0E9384',S.docs.filter(d=>d.estado==='Distribuído').length,'Distribuídos','documentos','pd:dist')}${statGo('#53B1FD',pedidosPara('PLAN').length,'Pedidos das Bases','pedidos')}${statGo('#D92D20',alertasAtivos().length,'Alertas ativos','mapa')}</section>
  <section class="card pad col"><div class="row"><h2 class="grow">Liberar OSs do dia seguinte</h2><button class="btn y" data-a="distribuir" ${criados.length?'':'disabled'}>LIBERAR AGORA (${criados.length})</button></div><span class="mut">Sem horário fixo: libere assim que terminar a organização do dia seguinte. Envia as OSs criadas e publica a Diária de ${fdl(addDia(S.dia,1))}. Cada Base recebe as suas. As C.I. vão na hora em que são criadas e não entram na Diária.</span>${criados.map(d=>`<div class="notice" style="--c:#BDB4FE"><b class="grow">${docNum(d)} · Base ${BN[d.base]} · ${d.itens.length} itens · para ${fd(d.data)}</b><span class="chip">Criado · aguardando liberação</span></div>`).join('')}</section>`;
 };
 V.PLAN.criar=()=>criarWizard();
@@ -586,7 +708,7 @@ function diariaView(){
 }
 V.PLAN.pedidos=()=>{
  const ps=S.pedidos.filter(p=>p.para==='PLAN').slice().reverse();
- return `<section class="card pad col"><h2>Pedidos de correção das Bases</h2><span class="mut sm">A Base e a VTR não alteram dados recebidos: pedem correção. O Planejamento e o CECOPEN corrigem o Item.</span>${ps.map(p=>{const it=item(p.item);return `<div class="notice" style="--c:${p.st==='aberto'?'#F5B700':'#12B76A'}"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>Correção · ${esc(it.interno||it.qtd+' internos')} · ${esc(docNum(doc(it.doc)))} · Base ${BN[it.base]}</b><span class="sm mut">“${esc(p.just)}” · ${esc(p.de)} · ${p.em}</span>${p.resp?`<span class="sm">Resposta: ${esc(p.resp)}</span>`:''}</span>${p.st==='aberto'?`<button class="btn sm y" data-a="corrigir" data-x="${it.id}" data-p="${p.id}">Corrigir item</button><button class="btn sm" data-a="responder" data-x="${p.id}">Responder sem alterar</button>`:'<span class="chip on">Resolvido</span>'}</div>`}).join('')||'<p class="mut">Nenhum pedido.</p>'}</section>`;
+ return `<section class="card pad col"><h2>Pedidos de correção das Bases</h2><span class="mut sm">A Base e a VTR não alteram dados recebidos: pedem correção. O Planejamento e o CECOPEN corrigem o Item.</span>${ps.map(p=>{const it=item(p.item);return `<div class="notice" style="--c:${p.st==='aberto'?'#53B1FD':'#12B76A'}"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>Correção · ${esc(it.interno||it.qtd+' internos')} · ${esc(docNum(doc(it.doc)))} · Base ${BN[it.base]}</b><span class="sm mut">“${esc(p.just)}” · ${esc(p.de)} · ${p.em}</span>${p.resp?`<span class="sm">Resposta: ${esc(p.resp)}</span>`:''}</span>${p.st==='aberto'?`<button class="btn sm y" data-a="corrigir" data-x="${it.id}" data-p="${p.id}">Corrigir item</button><button class="btn sm" data-a="responder" data-x="${p.id}">Responder sem alterar</button>`:'<span class="chip on">Resolvido</span>'}</div>`}).join('')||'<p class="mut">Nenhum pedido.</p>'}</section>`;
 };
 V.PLAN.mapa=()=>`<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><div class="row"><h2 class="grow">Alertas ativos</h2><button class="agb" data-a="alertaGeral">${SIRENE}Alerta Geral</button></div>${alertList(a=>a.tipo==='G'&&a.porK==='PLAN')}</div></div>`;
 
@@ -595,13 +717,13 @@ V.BASE.plantao=()=>{
  const st=S.pl.NIT.st;
  const doDia=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia);
  const docsDia=S.docs.filter(d=>d.base==='NIT'&&d.data===S.dia&&d.estado==='Distribuído');
- if(st==='fechado')return `<section class="hero"><div class="pic"><img src="${IMG.icBASE}" alt=""></div><div class="txt"><span class="eyebrow" style="color:#22D3EE">PRIMEIRO ATO DO PLANTÃO · TURMA ${S.pl.NIT.turma}</span><h2 style="font-size:30px">Recebimento de Plantão</h2><p>Disponíveis para o plantão de ${fdl(S.dia)}: ${docsDia.map(docNum).join(', ')||'nenhum documento'}. Ao receber, os Itens passam a Pautado.</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="mini"><b>${doDia.length}</b><span>Itens do plantão</span></div><div class="mini"><b>4</b><span>VTRs da Base</span></div><div class="mini"><b>${docsDia.length}</b><span>Documentos</span></div><div class="mini"><b>${alertasAtivos().length}</b><span>Alertas ativos no Estado</span></div></div><button class="btn big c" data-a="recPlBase">RECEBER PLANTÃO</button></div></section>`;
- if(st==='passado'){const r=S.relatorios[S.relatorios.length-1];return `<section class="card pad col"><span class="chip on" style="align-self:flex-start">TRABALHOS ENCERRADOS</span><h2 style="font-size:26px">Plantão de ${fdl(r.data)} passado às ${r.em}</h2><span class="mut">Relatório registrado e enviado à Supervisão${r.pend.length?'. '+r.pend.length+' Item(ns) Realizado(s) e não Encerrado(s) sem justificativa viraram alerta ao Chefe de Plantão que sai e ao Chefe de Base.':'.'}</span>${relResumo(r)}<button class="btn big c" data-a="proxPl" style="align-self:flex-start">RECEBER PRÓXIMO PLANTÃO (${fdl(addDia(S.dia,1))} · TURMA ${String.fromCharCode(S.pl.NIT.turma.charCodeAt(0)===68?65:S.pl.NIT.turma.charCodeAt(0)+1)})</button></section>`}
+ if(st==='fechado')return `<section class="hero"><div class="pic info">${infoRec('Documentos do plantão',docsDia.map(d=>{const n=S.itens.filter(i=>i.doc===d.id&&i.data===S.dia).length;return [docNum(d),n+' '+pl(n,'item','itens')]}),[[doDia.length,'Itens do plantão'],[4,'VTRs da Base'],[alertasAtivos().length,pl(alertasAtivos().length,'alerta ativo','alertas ativos')+' no Estado',alertasAtivos().length?'al':'']])}</div><div class="txt"><span class="eyebrow" style="color:#22D3EE">PRIMEIRO ATO DO PLANTÃO · TURMA ${S.pl.NIT.turma}</span><h2>Recebimento de Plantão</h2><p>Plantão de ${fdl(S.dia)}. Ao receber, os Itens passam a Pautado.</p><button class="btn big c" data-a="recPlBase">RECEBER PLANTÃO</button></div></section>`;
+ if(st==='passado'){const r=S.relatorios[S.relatorios.length-1];return `<section class="card pad col"><span class="chip on" style="align-self:flex-start">TRABALHOS ENCERRADOS</span><h2 style="font-size:28px">Plantão de ${fdl(r.data)} passado às ${r.em}</h2><span class="mut">Relatório registrado e enviado à Supervisão${r.pend.length?'. '+r.pend.length+(r.pend.length===1?' item Realizado e não Encerrado sem justificativa virou alerta':' itens Realizados e não Encerrados sem justificativa viraram alerta')+' ao Chefe de Plantão que sai e ao Chefe de Base.':'.'}</span>${relResumo(r)}<button class="btn big c" data-a="proxPl" style="align-self:flex-start">RECEBER PRÓXIMO PLANTÃO (${fdl(addDia(S.dia,1))} · TURMA ${String.fromCharCode(S.pl.NIT.turma.charCodeAt(0)===68?65:S.pl.NIT.turma.charCodeAt(0)+1)})</button></section>`}
  const c=contagem(doDia);
- return `<section class="card pad row"><img src="${IMG.icBASE}" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover"><span class="col grow" style="gap:2px;flex:1 1 260px"><b style="font-size:19px">Plantão recebido às ${S.pl.NIT.em} · Turma ${S.pl.NIT.turma}</b><span class="mut">Plantão de 7h às 7h. Documento que chegar depois (inclusive Retificação) precisa ser recebido.</span></span><button class="btn b" data-a="tela" data-x="missoes">Abrir missões ›</button></section>
+ return `<section class="card pad row"><span class="col grow" style="gap:2px;flex:1 1 260px"><b class="t20">Plantão recebido às ${S.pl.NIT.em} · Turma ${S.pl.NIT.turma}</b><span class="mut">Plantão de 7h às 7h. Documento que chegar depois (inclusive Retificação) precisa ser recebido.</span></span><button class="btn b" data-a="tela" data-x="missoes">Abrir missões ›</button></section>
  <div class="sec">SITUAÇÃO DO DIA</div>
  <div class="grid g4">${[['Realizado',c.Realizado],['Encerrado',c.Encerrado],['Não Realizado',c['Não Realizado']],['Cancelado',c.Cancelado],['Pendentes',doDia.filter(i=>ATIVOS.includes(i.status)||i.status==='Enviado').length]].map(x=>statGo((ST[x[0]]||['#F79009'])[0],x[1]||0,x[0],'missoes',x[0])).join('')}</div>
- <section class="card pad col"><div class="row"><h2 class="grow">Passar plantão (último ato)</h2><span class="sm" style="color:#F79009;font-weight:700">Relatório automático</span></div><span class="mut sm">Confirme que tudo está encerrado ou justificado. Realizado não Encerrado sem justificativa vira alerta ao Chefe de Plantão que sai e ao Chefe de Base, e o relatório acusa. Passar não é bloqueado.</span><button class="btn n big" data-a="passPlBase" style="align-self:flex-start">PASSAR PLANTÃO</button></section>`;
+ <section class="card pad col"><div class="row"><h2 class="grow">Passar plantão (último ato)</h2><span class="sm" style="color:#F79009;font-weight:700">Relatório automático</span></div><span class="mut sm">Confirme que tudo está encerrado ou justificado.</span>${saiba('Realizado não Encerrado sem justificativa vira alerta ao Chefe de Plantão que sai e ao Chefe de Base, e o relatório acusa. Passar não é bloqueado.')}<button class="btn n big" data-a="passPlBase" style="align-self:flex-start">PASSAR PLANTÃO</button></section>`;
 };
 function contagem(its){const c={};its.forEach(i=>c[i.status]=(c[i.status]||0)+1);return c}
 function relResumo(r){return `<div class="grid g4">${Object.entries(r.cont).map(([k,v])=>`<div class="stat" style="--c:${(ST[k]||['#475467'])[0]}"><b>${v}</b><span>${esc(k)}</span></div>`).join('')}</div>${r.pend.length?`<div class="warn">Realizado e não Encerrado sem justificativa: ${r.pend.map(esc).join('; ')}</div>`:''}${r.just.length?`<div class="notice" style="--c:#12B76A"><span>Justificados: ${r.just.map(esc).join('; ')}</span></div>`:''}`}
@@ -618,7 +740,7 @@ V.BASE.missoes=()=>{
  const conf=all.filter(i=>i.cancel&&!i.cancel.base);
  const nrs=all.filter(i=>i.nr&&i.status!=='Não Realizado'&&i.status!=='Cancelado');
  const rec=docsAReceber();
- return `${rec.length?`<div class="notice" style="--c:#22D3EE"><b class="grow">${rec.length} documento(s) a receber: ${rec.map(docNum).join(', ')}</b><button class="btn sm c" data-a="tela" data-x="documentos">Receber</button></div>`:''}
+ return `${rec.length?`<div class="notice" style="--c:#22D3EE"><b class="grow">${rec.length} ${pl(rec.length,'documento','documentos')} a receber: ${rec.map(docNum).join(', ')}</b><button class="btn sm c" data-a="tela" data-x="documentos">Receber</button></div>`:''}
  ${conf.map(i=>`<div class="notice" style="--c:#D92D20"><span class="grow"><b>CANCELAMENTO</b> · ${esc(i.interno||i.qtd+' internos')} (${i.hora}) cancelado por ${esc(i.cancel.por)}: “${esc(i.cancel.just)}”</span><button class="btn sm r" data-a="confCancel" data-x="${i.id}">Ciente, confirmar</button></div>`).join('')}
  ${nrs.map(i=>`<div class="notice" style="--c:#B54708"><span class="grow"><b>NÃO REALIZADO APONTADO</b> pela VTR ${i.vtr} · ${esc(i.interno)}: ${esc(i.nr.motivo)} · “${esc(i.nr.just)}”</span><button class="btn sm" data-a="regNR" data-x="${i.id}">Registrar Não Realizado</button></div>`).join('')}
  ${pend.map(p=>pedidoBase(p)).join('')}
@@ -635,7 +757,7 @@ V.BASE.missoes=()=>{
  <button class="btn sm" data-a="pedir" data-x="analise" ${sel.length?'':'disabled'}>Enviar para análise do CECOPEN</button>
  <button class="btn sm" data-a="pedir" data-x="trocaBase" ${sel.length?'':'disabled'}>Solicitar troca de Base (CECOPEN)</button>
  <button class="btn sm" data-a="pedir" data-x="cancelamento" ${sel.length?'':'disabled'}>Pedir cancelamento (CECOPEN)</button>
- <span class="sm mut">Só a Base designa VTR. Status podem pular etapas e ser alterados até o fechamento do plantão; tudo fica no histórico.</span></aside></div>`;
+ ${saiba('Só a Base designa VTR. Status podem pular etapas e ser alterados até o fechamento do plantão; tudo fica no histórico.')}</aside></div>`;
 };
 function pedidoBase(p){
  const it=item(p.item);const nm={verificacao:'VERIFICAÇÃO',inclusao:'SOLICITAÇÃO DE INCLUSÃO',vtrCorrecao:'PEDIDO DE CORREÇÃO DA VTR',vtrCancel:'PEDIDO DE CANCELAMENTO DA VTR'}[p.tipo]||p.tipo;
@@ -645,27 +767,27 @@ function pedidoBase(p){
  if(p.tipo==='vtrCorrecao')acoes=`<span class="row" style="gap:6px"><button class="btn sm" data-a="pedAltSt" data-x="${p.id}">Alterar status</button><button class="btn sm" data-a="pedAnalise" data-x="${p.id}">Enviar para análise do CECOPEN</button><button class="btn sm y" data-a="encaminhar" data-x="${p.id}" data-k="PLAN">Encaminhar ao Planejamento</button></span>`;
  if(p.tipo==='vtrCancel')acoes=`<button class="btn sm y" data-a="encaminhar" data-x="${p.id}" data-k="CEC">Encaminhar ao CECOPEN</button>`;
  const desc=p.tipo==='inclusao'?`${TIPOS[p.dados.tipo]} · ${esc(p.dados.interno)} · ${esc(p.dados.origem)} → ${esc(p.dados.destino)}`:esc((it&&(it.interno||it.qtd+' internos'))+' ('+(it&&it.hora)+')');
- return `<div class="notice" style="--c:#F5B700"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>${nm} · ${esc(p.de)} · ${p.em}</b><span class="sm">${desc}</span><span class="sm mut">“${esc(p.just)}”</span></span>${acoes}</div>`;
+ return `<div class="notice" style="--c:#53B1FD"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>${nm} · ${esc(p.de)} · ${p.em}</b><span class="sm">${desc}</span><span class="sm mut">“${esc(p.just)}”</span></span>${acoes}</div>`;
 }
 V.BASE.documentos=()=>{
  const ds=S.docs.filter(d=>d.base==='NIT'&&d.estado==='Distribuído').slice().reverse();
  return `<section class="card"><div class="pad"><h2>Documentos da Base Niterói</h2><span class="mut sm">OS, C.I., Extra-Pauta, Retificação e demais documentos. Receba assim que chegarem, inclusive os de datas seguintes (fim de semana): os itens aparecem em Missões separados pela data de cumprimento.</span></div><div class="tbl"><table><thead><tr><th>Documento</th><th>Data</th><th>Itens</th><th>Situação</th><th></th></tr></thead><tbody>${ds.map(d=>{const fut=d.data>S.dia;return `<tr><td><b>${docNum(d)}</b>${d.retifica?`<div class="sm mut">retifica ${esc(docNum(doc(d.retifica)))}: ${esc(d.obs||'')}</div>`:''}</td><td><b class="dtd">${fdw(d.data)}</b></td><td>${d.itens.length}</td><td>${d.recebido?`<span class="chip on">Recebido ${d.recebidoEm||''}</span>`:'<span class="chip" style="background:#7A2E0E;color:#FEDF89">A receber</span>'}</td><td class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm" data-a="verDoc" data-x="${d.id}">Ver</button>${!d.recebido&&S.pl.NIT.st==='ativo'?`<button class="btn sm c" data-a="receberDoc" data-x="${d.id}">Receber</button>`:''}</td></tr>`}).join('')}</tbody></table></div></section>`;
 };
 V.BASE.criar=()=>S.pl.NIT.st!=='ativo'?'<div class="warn">Receba o plantão para criar documentos.</div>':criarWizard();
-V.BASE.mapa=()=>{const f=U.filtro.mapa||'todas';return `<div class="row"><div class="tabs grow">${[['todas','Todas as Bases'],['NIT','Só Niterói'],['alerta','Em alerta']].map(t=>`<button class="tab" data-a="filtro" data-k="mapa" data-x="${t[0]}" aria-pressed="${f===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn r" data-a="baseAlerta">Criar alerta por uma VTR</button></div><div class="two"><div class="a">${mapa(f==='todas'?null:f)}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.base==='NIT'&&a.tipo!=='G')}<span class="sm mut">A Base encerra alertas das suas VTRs. Vermelho: com justificativa. Amarelo: sem justificativa, com aviso ao CECOPEN. VTR fora de operação não aparece no mapa.</span></div></div>`};
+V.BASE.mapa=()=>{const f=U.filtro.mapa||'todas';return `<div class="row"><div class="tabs grow">${[['todas','Todas as Bases'],['NIT','Só Niterói'],['alerta','Em alerta']].map(t=>`<button class="tab" data-a="filtro" data-k="mapa" data-x="${t[0]}" aria-pressed="${f===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn r" data-a="baseAlerta">Criar alerta por uma VTR</button></div><div class="two"><div class="a">${mapa(f==='todas'?null:f)}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.base==='NIT'&&a.tipo!=='G')}${saiba('A Base encerra alertas das suas VTRs. Vermelho: com justificativa. Amarelo: sem justificativa, com aviso ao CECOPEN. VTR fora de operação não aparece no mapa.')}</div></div>`};
 V.BASE.chat=()=>callsHTML('row','BASE')+chatView('NIT',[['CEC','CECOPEN','icCEC'],...VTRS.filter(v=>v.base==='NIT').map(v=>['VTR:'+v.id,'VTR '+v.id,'icVTR']),...BASES.filter(b=>b[0]!=='NIT').map(b=>[b[0],'Base '+b[1],'icBASE'])]);
 
 /* ---------- VTR ---------- */
 V.VTR.plantao=()=>{
  const st=S.vtr[U.vtr];
- if(st.pl!=='ativo')return `<section class="hero"><div class="pic"><img src="${IMG.icVTR}" alt=""></div><div class="txt"><span class="eyebrow" style="color:#22D3EE">PRIMEIRO ATO DO PLANTÃO · VTR ${U.vtr}</span><h2 style="font-size:30px">Recebimento de Plantão</h2><p>Conferência da viatura só com o KM inicial. A missão e os dados são da VTR: quem entrar depois vê as mesmas informações.</p><label class="f" style="color:#C7D1E0">KM inicial<input id="km" class="inp" inputmode="numeric" value="84215" style="height:60px;font-size:24px;font-weight:800"></label><button class="btn big c" data-a="recPlVtr">RECEBER PLANTÃO</button></div></section>`;
- return `<section class="card pad row"><img src="${IMG.icVTR}" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover"><span class="col grow" style="gap:2px;flex:1 1 260px"><b style="font-size:19px">Plantão recebido às ${st.em} · KM inicial ${esc(st.km)}</b><span class="mut">Sessão termina só ao tocar em Sair.</span></span><button class="btn y" data-a="tela" data-x="inicio">Ir ao Início</button></section>`;
+ if(st.pl!=='ativo'){const vi=S.itens.filter(i=>i.vtr===U.vtr&&!['Encerrado','Cancelado','Retirado da Pauta'].includes(i.status));return `<section class="hero"><div class="pic info">${infoRec('Itens designados a esta VTR',vi.map(i=>[i.hora,(i.interno||pl(i.qtd||1,'interno','internos'))+' · '+(i.acaut||i.origem)+' → '+i.destino]),null,'Nenhum item designado ainda. A Base designa depois que a VTR recebe o plantão.')}</div><div class="txt"><span class="eyebrow" style="color:#22D3EE">PRIMEIRO ATO DO PLANTÃO · VTR ${U.vtr}</span><h2>Recebimento de Plantão</h2><p>Conferência da viatura só com o KM inicial. A missão e os dados são da VTR: quem entrar depois vê as mesmas informações.</p><label class="f" style="color:#C7D1E0">KM inicial<input id="km" class="inp" inputmode="numeric" value="84215" style="height:60px;font-size:28px;font-weight:800"></label><button class="btn big c" data-a="recPlVtr">RECEBER PLANTÃO</button></div></section>`}
+ return `<section class="card pad row"><span class="col grow" style="gap:2px;flex:1 1 260px"><b class="t20">Plantão recebido às ${st.em} · KM inicial ${esc(st.km)}</b><span class="mut">Sessão termina só ao tocar em Sair.</span></span><button class="btn y" data-a="tela" data-x="inicio">Ir ao Início</button></section>`;
 };
 function vtrGuard(){if(S.vtr[U.vtr].pl!=='ativo')return `<div class="warn">Receba o plantão da VTR primeiro (KM inicial).</div><button class="btn c big" data-a="tela" data-x="plantao" style="align-self:flex-start">Ir ao Recebimento de Plantão</button>`;return ''}
 V.VTR.inicio=()=>{
  const g=vtrGuard();if(g)return g;
  const its=vtrItens(U.vtr);const novos=its.filter(i=>i.status==='Designado');const c=contagem(its);
- return `<div><section class="col">${novos.length?`<div class="card pad row" style="border:2px solid #F5B700"><span class="col grow" style="gap:2px"><span class="eyebrow" style="color:#F5B700">NOVA MISSÃO DESIGNADA PELA BASE</span><b style="font-size:24px">${novos.length} ${novos.length===1?'item':'itens'} para receber</b></span><button class="btn y big" data-a="tela" data-x="missao">Ver missão</button></div>`:`<div class="card pad"><b style="font-size:20px">${its.length?'Missão em andamento':'Sem missão no momento'}</b><p class="mut" style="margin:4px 0 0">${its.length?'Acompanhe os itens na tela Missão.':'A VTR abre sem missão. Aguarde a designação da Base.'}</p></div>`}
+ return `<div><section class="col">${novos.length?`<div class="card pad row" style="border:2px solid #22D3EE"><span class="col grow" style="gap:2px"><span class="eyebrow" style="color:#22D3EE">NOVA MISSÃO DESIGNADA PELA BASE</span><b class="t28">${novos.length} ${novos.length===1?'item':'itens'} para receber</b></span><button class="btn y big" data-a="tela" data-x="missao">Ver missão</button></div>`:`<div class="card pad"><b style="font-size:20px">${its.length?'Missão em andamento':'Sem missão no momento'}</b><p class="mut" style="margin:4px 0 0">${its.length?'Acompanhe os itens na tela Missão.':'A VTR abre sem missão. Aguarde a designação da Base.'}</p></div>`}
  <div class="grid g4">${['Designação Recebida','Em Andamento','Realizado','Encerrado'].map(s=>statGo(ST[s][0],c[s]||0,s,'missao',s)).join('')}</div>
  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"><button class="btn big" data-a="incluir">Solicitar Inclusão</button><button class="btn big" data-a="tela" data-x="mensagem">Contatos</button></div></section></div>`;
 };
@@ -689,20 +811,20 @@ V.VTR.missao=()=>{
  const novos=its.filter(i=>i.status==='Designado');
  const conf=its.filter(i=>i.cancel&&i.cancel.vtr===false);
  let h=conf.map(i=>`<div class="notice" style="--c:#D92D20"><span class="grow"><b>CANCELAMENTO</b> · ${esc(i.cancel.por)} cancelou ${i.hora} · ${esc(i.interno||'')}: “${esc(i.cancel.just)}”. Confirme que a equipe está ciente.</span><button class="btn sm r" data-a="confCancelVtr" data-x="${i.id}">Ciente, confirmar</button></div>`).join('');
- if(novos.length)h+=`<div class="card pad row" style="border:2px solid #F5B700"><span class="col grow" style="gap:4px;flex:1 1 320px"><span class="eyebrow" style="color:#F5B700">NOVA MISSÃO · ${novos.length} ${novos.length===1?'ITEM':'ITENS'}</span><span class="mut">Ao receber, os itens passam a Designação Recebida e o SICOPE começa a enviar a localização até Encerrar Etapa. Pode adiar o Receber, mas não termina o plantão sem receber e executar.</span></span><button class="btn y big" data-a="receberMissao">Receber missão</button></div>`;
+ if(novos.length)h+=`<div class="card pad row" style="border:2px solid #22D3EE"><span class="col grow" style="gap:4px;flex:1 1 320px"><span class="eyebrow" style="color:#22D3EE">NOVA MISSÃO · ${novos.length} ${novos.length===1?'ITEM':'ITENS'}</span><span class="mut">Os itens aparecem ao receber a missão.</span>${saiba('Ao receber, os itens passam a Designação Recebida e o SICOPE começa a enviar a localização até Encerrar Etapa. Pode adiar o Receber, mas não termina o plantão sem receber e executar.')}</span><button class="btn y big" data-a="receberMissao">Receber missão</button></div>`;
  const vis=its.filter(i=>i.status!=='Designado');
  if(!vis.length&&!novos.length)return h+`<div class="card pad"><b style="font-size:20px">Sem missão</b><p class="mut" style="margin:4px 0 0">${st.etapaEm?'Etapa encerrada às '+st.etapaEm+'. VTR Fora de Operação de Escolta: pode fazer outros serviços; o SICOPE não envia a localização.':'Aguardando designação da Base.'}</p></div>`;
  const rsd={};vis.filter(i=>!['Encerrado','Cancelado'].includes(i.status)).forEach(i=>{const k=locNome(i.destino);rsd[k]=(rsd[k]||0)+1});
  const sel=selItens();const ss=sel.map(i=>i.status);const can=(...l)=>sel.length&&ss.every(s=>l.includes(s));
  const rec=vis.filter(i=>i.hist.some(x=>x.st==='Em Andamento'||x.st==='Realizado'));
  const podeEtapa=st.op&&rec.length&&rec.every(i=>['Realizado','Encerrado','Não Realizado','Cancelado'].includes(i.status)||i.nr);
- return h+`<div class="two"><section class="a lst"><span class="sm mut" style="font-weight:700">RSD · ${Object.entries(rsd).map(([k,n])=>n+' × '+esc(k)).join(' · ')||'tudo encerrado'} · toque nos itens para selecionar</span>${fStBar()}${vis.filter(fStOk).map(i=>itemRow(i)).join('')||(U.fSt?'<p class="mut">Nenhum item com este status.</p>':'')}</section>
+ return h+`<div class="two"><section class="a lst"><span class="sm mut" style="font-weight:700">RSD · ${Object.entries(rsd).map(([k,n])=>n+' × '+esc(k)).join(' · ')||(its.some(i=>i.status==='Designado')?'itens aparecem ao receber a missão':'nenhum item em aberto')}${vis.length?' · toque nos itens para selecionar':''}</span>${fStBar()}${vis.filter(fStOk).map(i=>itemRow(i)).join('')||(U.fSt?'<p class="mut">Nenhum item com este status.</p>':'')}</section>
  <aside class="b card pad col"><h2>Atualizar status</h2><div class="grid" style="grid-template-columns:1fr 1fr;gap:6px">
  <button class="btn b" data-a="vtrSt" data-x="Em Andamento" ${can('Designação Recebida')?'':'disabled'}>Recolher</button>
  <button class="btn g" data-a="vtrSt" data-x="Realizado" ${can('Em Andamento','Designação Recebida')?'':'disabled'}>Apresentar / Entregar</button>
  <button class="btn n" data-a="vtrSt" data-x="Encerrado" ${can('Realizado')?'':'disabled'}>Encerrar item</button>
  <button class="btn" style="background:#B54708;border-color:#B54708;color:#fff" data-a="vtrNR" ${can('Designação Recebida','Em Andamento')?'':'disabled'}>Apontar Não Realizado</button></div>
- <button class="btn sm" style="border-color:#F5B700;color:#F5B700" data-a="vtrPedir" data-x="verificacao" ${sel.length?'':'disabled'}>Solicitar verificação à Base</button>
+ <button class="btn sm" style="border-color:#22D3EE;color:#22D3EE" data-a="vtrPedir" data-x="verificacao" ${sel.length?'':'disabled'}>Solicitar verificação à Base</button>
  <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" data-a="vtrPedir" data-x="vtrCorrecao" ${sel.length?'':'disabled'}>Pedir correção</button><button class="btn sm" data-a="vtrPedir" data-x="vtrCancel" ${sel.length?'':'disabled'}>Pedir cancelamento</button></div>
  <button class="btn y big" data-a="encEtapa" ${podeEtapa?'':'disabled'}>ENCERRAR ETAPA</button>${podeEtapa?'':'<span class="sm mut">Libera quando todos os itens recolhidos por esta VTR estiverem Realizados.</span>'}</aside></div>`;
 };
@@ -747,12 +869,13 @@ V.CEC.painel=()=>{
  const its=itensDia();const semConf=S.itens.filter(i=>i.cancel&&(!i.cancel.base||i.cancel.vtr===false)).length;
  return `<section class="card pad row acts"><h2 class="grow">Ações</h2><button class="btn y" data-a="tela" data-x="analises">Tratar análises e pedidos</button><button class="btn" data-a="tela" data-x="criar">Criar EM / AA / Extra-Pauta</button><button class="agb" data-a="alertaGeral">${SIRENE}Emitir Alerta Geral</button></section>
  <div class="sec">SITUAÇÃO DO PLANTÃO</div>
- <div class="grid g4">${`<div class="stat" style="--c:#0E9384"><b>${its.length}</b><span>Itens do plantão (8 Bases)</span></div>`+statGo('#6941C6',pedidosPara('CEC').length+its.filter(i=>i.status==='Em Análise').length,'Análises e pedidos','analises')+statGo('#D92D20',alertasAtivos().length,'Alertas ativos','mapa')+statGo('#F5B700',semConf,'Cancelamento sem confirmação','analises')}</div>
+ <div class="grid g4">${`<div class="stat" style="--c:#0E9384"><b>${its.length}</b><span>Itens do plantão (8 Bases)</span></div>`+statGo('#6941C6',pedidosPara('CEC').length+its.filter(i=>i.status==='Em Análise').length,'Análises e pedidos','analises')+statGo('#D92D20',alertasAtivos().length,'Alertas ativos','mapa')+statGo('#53B1FD',semConf,'Cancelamento sem confirmação','analises')}</div>
  <div class="two"><section class="a col"><h2>Bases · ${fdl(S.dia)}</h2>${basesCards()}</section><aside class="b col"><div class="card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.tipo==='G'&&a.porK==='CEC')}</div><div class="card pad col"><h2>Avisos recentes</h2>${S.avisos.filter(a=>a.para==='CEC').slice(0,5).map(a=>`<div class="sm"><b>${a.em}</b> · ${esc(a.t)}</div>`).join('')||'<span class="mut sm">Nenhum aviso.</span>'}</div></aside></div>`;
 };
 function basesCards(click){
  return `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${BASES.map(b=>{const its=itensDia(b[0]);const done=its.filter(i=>['Realizado','Encerrado'].includes(i.status)).length;const pct=its.length?Math.round(done*100/its.length):0;const al=alertasAtivos().some(a=>a.base===b[0]);
-  return `<div class="card" style="overflow:hidden"><div style="position:relative"><img src="${IMG.icBASE}" alt="" style="width:100%;height:64px;object-fit:cover;display:block">${al?'<span style="position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:6px;background:#D92D20;color:#fff;font-size:11px;font-weight:800">ALERTA</span>':''}</div><div class="col" style="gap:6px;padding:10px 12px"><span class="row" style="gap:6px"><b class="grow">${b[1]}</b><b style="color:#6CE9A6">${pct}%</b></span><span style="height:8px;border-radius:4px;background:#1E3A63;overflow:hidden;display:block"><span style="height:100%;width:${pct}%;background:#0E9384;display:block"></span></span><span class="sm mut">${its.length} itens · ${done} realizados · ${its.filter(i=>i.status==='Não Realizado').length} não realizados</span></div></div>`}).join('')}</div>`;
+  const atr=its.filter(atrasado).length,nal=alertasAtivos().filter(a=>a.base===b[0]).length,alV=alertasAtivos().some(a=>a.base===b[0]&&a.tipo==='V');
+  return `<div class="card bcard${alV?' alv':al?' ala':''}"><div class="row" style="gap:8px"><b class="grow t16">${b[1]}</b><b class="t16">${pct}%</b></div><span class="bar"><span style="width:${pct}%"></span></span><div class="bnum"><span><b>${its.length}</b>${pl(its.length,'item','itens')}</span><span><b>${done}</b>${pl(done,'realizado','realizados')}</span><span class="${atr?'atr':''}"><b>${atr}</b>${pl(atr,'atrasado','atrasados')}</span><span class="${nal?(alV?'alv':'ala'):''}"><b>${nal}</b>${pl(nal,'alerta','alertas')}</span></div></div>`}).join('')}</div>`;
 }
 V.CEC.analises=()=>{
  const ps=pedidosPara('CEC');const em=S.itens.filter(i=>i.status==='Em Análise');
@@ -787,7 +910,7 @@ function vModal(){
  const lista=its.length?`<div class="col" style="gap:4px">${its.map(i=>`<div class="sm"><b>${esc(i.hora)}</b> · ${esc(i.interno||i.qtd+' internos')} · ${esc(i.origem)} → ${esc(i.destino)} ${stTag(i.status)}</div>`).join('')}</div>`:'';
  const just=(ph,v)=>`<label class="f">Justificativa (obrigatória)<textarea id="mjust" placeholder="${esc(ph||'')}">${esc(v||'')}</textarea></label>`;
  switch(m.k){
- case 'designar':h=`<h2>Designar VTR</h2>${lista}<div class="col" style="gap:6px">${VTRS.filter(v=>v.base==='NIT').map(v=>{const n=vtrItens(v.id).filter(i=>!['Encerrado','Cancelado','Não Realizado'].includes(i.status)).length;return `<label class="pf" style="cursor:pointer;color:var(--ink);background:var(--panel2);border-color:var(--line2)"><input type="radio" name="mvtr" value="${v.id}" ${v.id===(m.v||'06-2590')?'checked':''}><img src="${IMG.icVTR}" alt=""><span class="col grow" style="gap:0"><b>VTR ${v.id} · ${v.tipo}</b><span class="sm mut">${v.cap} · ${n} item(ns) em aberto · ${S.vtr[v.id].op?'em operação':'fora de operação'}</span></span></label>`}).join('')}</div>${fim('Designar')}`;break;
+ case 'designar':h=`<h2>Designar VTR</h2>${lista}<div class="col" style="gap:6px">${VTRS.filter(v=>v.base==='NIT').map(v=>{const n=vtrItens(v.id).filter(i=>!['Encerrado','Cancelado','Não Realizado'].includes(i.status)).length;return `<label class="pf" style="cursor:pointer;color:var(--ink);background:var(--panel2);border-color:var(--line2)"><input type="radio" name="mvtr" value="${v.id}" ${v.id===(m.v||'06-2590')?'checked':''}><img src="${IMG.icVTR}" alt=""><span class="col grow" style="gap:0"><b>VTR ${v.id} · ${v.tipo}</b><span class="sm mut">${v.cap} · ${n} ${pl(n,'item','itens')} em aberto · ${S.vtr[v.id].op?'em operação':'fora de operação'}</span></span></label>`}).join('')}</div>${fim('Designar')}`;break;
  case 'just':h=`<h2>${esc(m.titulo)}</h2>${lista}${m.motivos?`<label class="f">Motivo<select id="mmot">${opt(m.motivos)}</select></label>`:''}${just(m.ph,m.def)}${m.nota?`<span class="sm mut">${esc(m.nota)}</span>`:''}${fim(m.btn||'Confirmar',m.cls)}`;break;
  case 'altSt':h=`<h2>Alterar status (registro para auditoria)</h2>${lista}<label class="f">Novo status<select id="mst">${opt(STLIST.filter(s=>!['Criado','Enviado','Retirado da Pauta','Cancelado','Em Análise'].includes(s)))}</select></label>${just('Ex.: registro tardio, equipe informou por rádio.')}<span class="sm mut">Todos os status podem ser alterados até o fechamento do plantão. Cancelamento só pelo Planejamento ou CECOPEN; Em Análise só pelo CECOPEN.</span>${fim('Registrar')}`;break;
  case 'hist':{const i=item(m.id),d=doc(i.doc);h=`<h2>${esc(i.interno||i.qtd+' internos')} · ${esc(docNum(d))}</h2><div class="sm mut">${i.acaut?`<span class="amb">Recolher em ${esc(locNome(i.acaut))}</span> · origem ${esc(locNome(i.origem))}`:esc(locNome(i.origem))} → ${esc(locNome(i.destino))}${i.acautDest?' · destino final '+esc(locNome(i.acautDest)):''} · ${esc(i.motivo)} · ${esc(i.hora)} · Base ${BN[i.base]}${i.vtr?' · VTR '+i.vtr:''} · ${stTag(i.status)}</div>${i.acaut?`<div class="notice" style="--c:#F5B700"><span>Depois da audiência, a volta para a acauteladora (${esc(locNome(i.acaut))}) é um <b>Recolhimento de Pauta</b>. Depois, o <b>Retorno de Acautelado</b> leva o interno à Unidade de origem (${esc(locNome(i.origem))}).</span></div>`:''}${i.verif?`<div class="notice"><span>Verificação: “${esc(i.verif.just)}”${i.verif.resp?' · resposta da Base: “'+esc(i.verif.resp)+'”':' · aguardando a Base'}</span></div>`:''}<h3>Histórico (quem, quando, de onde)</h3><div class="tbl"><table><thead><tr><th>Quando</th><th>Status / ação</th><th>Quem</th><th>De onde</th><th>Justificativa</th></tr></thead><tbody>${i.hist.map(x=>`<tr><td>${esc(x.em)}</td><td>${x.st?stTag(x.st):esc(x.acao)}</td><td>${esc(x.por)}</td><td>${esc(x.de)}</td><td>${esc(x.just||'')}</td></tr>`).join('')}</tbody></table></div><div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;m.wide=1;break}
@@ -796,19 +919,19 @@ function vModal(){
  case 'tratar':{const i=item(m.id);const p=m.p?S.pedidos.find(x=>x.id===m.p):null;h=`<h2>Tratar item · ${esc(i.interno||i.qtd+' internos')}</h2><div class="sm mut">Base ${BN[i.base]} · ${esc(docNum(doc(i.doc)))} · ${i.hora} · ${esc(i.origem)} → ${esc(i.destino)} · ${stTag(i.status)}</div>${p?`<div class="notice"><span>Pedido: ${esc(p.tipo)} · “${esc(p.just)}” · ${esc(p.de)}</span></div>`:''}
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">${i.status!=='Em Análise'?`<button class="btn p" data-a="cecAcao" data-x="analise">Pôr Em Análise</button>`:`<button class="btn" data-a="cecAcao" data-x="voltar">Voltar ao status anterior (${esc(i.prev||'')})</button>`}<button class="btn" data-a="cecAcao" data-x="troca">Trocar de Base</button><button class="btn" data-a="corrigir" data-x="${i.id}" ${p?`data-p="${p.id}"`:''}>Corrigir item</button><button class="btn r" data-a="cecAcao" data-x="cancelar">Cancelar item</button>${p?`<button class="btn" data-a="cecAcao" data-x="negar">Responder sem alterar</button>`:''}</div>
   <label class="f">Nova Base (para troca)<select id="mbase">${opt(BASES.filter(b=>b[0]!==i.base).map(b=>[b[0],b[1]]),'GRR')}</select></label>${just('Decisão do CECOPEN',p?'':'Verificação de rotina pelo CECOPEN.')}<span class="sm mut">Em Análise: a Base é informada. Troca de Base: o Item vira Retirado da Pauta e nasce um Item novo na outra Base, sem formalização do Planejamento.</span><div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;break}
- case 'alertaA':h=`<h2>Alerta Amarelo · grau reduzido</h2><label class="f">DESCRIÇÃO DA OCORRÊNCIA (obrigatório)<textarea id="adesc" placeholder="Ex.: pneu furado na Av. Exemplo, equipe segura."></textarea></label><div class="col" style="gap:6px"><span class="sm" style="font-weight:800">OCUPAÇÃO DA VTR (obrigatório)</span><div class="row" style="gap:6px">${OCUP.map(o=>`<label class="tab" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="aocup" value="${o}">${o}</label>`).join('')}</div></div>${fim('Emitir Alerta Amarelo')}`;break;
+ case 'alertaA':h=`<h2>Alerta Amarelo · grau reduzido</h2><label class="f">DESCRIÇÃO DA OCORRÊNCIA (obrigatório)<textarea id="adesc" placeholder="Ex.: pneu furado na Av. Exemplo, equipe segura."></textarea></label><div class="col" style="gap:6px"><span class="sm" style="font-weight:800">OCUPAÇÃO DA VTR (obrigatório)</span><div class="row" style="gap:6px">${OCUP.map(o=>`<label class="tab" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="aocup" value="${o}">${o}</label>`).join('')}</div></div>${fim('Emitir Alerta Amarelo','ya')}`;break;
  case 'baseAlerta':h=`<h2>Novo alerta por uma VTR da Base</h2><span class="mut sm">Use quando a VTR não consegue emitir. Vai para todas as VTRs, Bases, CECOPEN e Supervisão.</span><div class="grid g3"><label class="f">Tipo<select id="atipo"><option value="V">Vermelho</option><option value="A">Amarelo</option></select></label><label class="f">VTR<select id="avtr">${opt(VTRS.filter(v=>v.base==='NIT').map(v=>[v.id,'VTR '+v.id]))}</select></label><label class="f">Ocupação (Amarelo)<select id="aocup2">${opt(OCUP)}</select></label></div><label class="f">Descrição<textarea id="adesc">Equipe não responde há 15 min.</textarea></label>${fim('Emitir alerta','r')}`;break;
  case 'geral':h=`<h2>Alerta Geral</h2><span class="mut sm">Comunicado a todas as equipes. Dura 24 horas; quem gerou pode desativar.</span><label class="f">Mensagem<textarea id="adesc">Interdição na Ponte Rio-Niterói. Usem rota alternativa.</textarea></label>${fim('Emitir Alerta Geral','p')}`;break;
  case 'incluir':h=`<h2>Solicitar Inclusão à Base</h2><span class="mut sm">A VTR não cria documentos: pede à Base, que aceita ou recusa. O Item aceito já sai designado a esta VTR.</span><div class="grid g3"><label class="f">Tipo<select id="itipo">${opt([['EP','Extra-Pauta'],['RET','Retorno de Acautelado'],['AA','Atendimento Ambulatorial'],['EM','Emergência Médica']])}</select></label><label class="f" id="wint">Interno (nome)<input id="iint" value="Interno Exemplo 71"></label><label class="f" id="wqtd" hidden>Quantidade de internos<input id="iqtd" type="number" min="1" value="1"></label><label class="f"><span id="lorig">Origem</span><select id="iorig">${opt(LOCAIS.map(l=>[l,locNome(l)]),'Fórum Niterói')}</select></label><label class="f" id="wdest">Destino<select id="idest">${opt(LOCAIS.map(l=>[l,locNome(l)]),'SEPPENTD')}</select></label><label class="f" id="wreg" hidden>Região de Destino<select id="ireg">${opt([...BASES].sort((a,b)=>a[1].localeCompare(b[1],'pt')).map(b=>[b[0],b[1]]),'NIT')}</select></label></div>${just('','Interno liberado no fórum precisa retornar à Unidade.')}${fim('Enviar à Base')}`;break;
  case 'ligarEsc':{const vt=m.x==='?VTR';const ops=vt?VTRS.filter(v=>P()!=='BASE'||v.base==='NIT').map(v=>['VTR '+v.id,'VTR '+v.id+(P()==='BASE'?'':' · '+v.base)]):BASES.map(b=>['Base '+b[1],'Base '+b[1]]);h=`<h2>${vt?'Ligar para qual VTR?':'Ligar para qual Base?'}</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px">${ops.map(o=>`<button class="btn" data-a="ligar" data-x="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div><div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Cancelar</button></div>`;break}
  case 'ligar':h=`<h2>Ligando para ${esc(m.x)}</h2><div class="card pad col" style="align-items:center;text-align:center"><span style="font-size:44px;font-weight:900">${m.x==='SAMU 192'?'192':'(número a informar)'}</span><span class="mut">${m.x==='SAMU 192'?'SAMU':m.x.startsWith('VTR ')?'Tablet da '+esc(m.x):'Celular funcional d'+(m.x==='CECOPEN'?'o ':'a ')+esc(m.x)}${P()==='VTR'?' · o tablet faz a ligação':''}</span></div><span class="sm mut">No protótipo a ligação não é feita. No sistema fica registrado o efeito sobre o Item.</span><div class="row"><span class="grow"></span><button class="btn r" data-a="fechar">Encerrar ligação</button></div>`;break;
- case 'passar':{const its=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia&&i.status==='Realizado');h=`<h2>Passar plantão · Turma ${S.pl.NIT.turma}</h2><span class="mut">Confirme que tudo foi encerrado ou justificado.</span>${its.length?`<div class="warn">${its.length} Item(ns) Realizado(s) e não Encerrado(s). Sem justificativa viram alerta ao Chefe de Plantão que sai e ao Chefe de Base.</div>${its.map(i=>`<label class="f">${esc(i.hora)} · ${esc(i.interno)} → ${esc(i.destino)}<input id="pj_${i.id}" placeholder="Justificativa (opcional)"></label>`).join('')}`:'<div class="ok">Nenhum Item Realizado sem encerramento.</div>'}${fim('Passar plantão','n')}`;break}
+ case 'passar':{const its=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia&&i.status==='Realizado');h=`<h2>Passar plantão · Turma ${S.pl.NIT.turma}</h2><span class="mut">Confirme que tudo foi encerrado ou justificado.</span>${its.length?`<div class="warn">${its.length} ${pl(its.length,'item Realizado e não Encerrado','itens Realizados e não Encerrados')}. Sem justificativa viram alerta ao Chefe de Plantão que sai e ao Chefe de Base.</div>${its.map(i=>`<label class="f">${esc(i.hora)} · ${esc(i.interno)} → ${esc(i.destino)}<input id="pj_${i.id}" placeholder="Justificativa (opcional)"></label>`).join('')}`:'<div class="ok">Nenhum Item Realizado sem encerramento.</div>'}${fim('Passar plantão','n')}`;break}
  case 'resp':h=`<h2>${esc(m.titulo)}</h2>${lista}<label class="f">Resposta<textarea id="mjust">${esc(m.def||'')}</textarea></label>${fim('Enviar')}`;break;
  case 'retif':{const d=doc(m.id);h=`<h2>Retificação da ${esc(docNum(d))}</h2><span class="mut sm">Documento novo, disponibilizado a quem executa. Precisa ser recebido pela Base e não altera os Itens já distribuídos: a Base faz as substituições.</span><label class="f">Item a substituir<select id="rsub">${opt(d.itens.map(item).map(i=>[i.id,i.hora+' · '+i.interno]))}</select></label><label class="f">Novo interno (SIPEN simulado)<select id="rnovo">${opt(S.sipen.filter(s=>!s.usado).map(s=>[s.id,s.interno+' · '+s.origem+' → '+s.destino]))}</select></label><label class="f">Observação<textarea id="mjust">Substituição por determinação judicial.</textarea></label>${fim('Emitir Retificação','p')}`;break}
- case 'recReal':{const nr=m.nr.map(item).filter(Boolean),um=nr.length===1,i0=nr[0];const por=m.quem==='VTR'?'por esta VTR':'pela VTR '+(i0.vtr||'designada');h=`<h2>Confirmar recolhimento e entrega</h2><div class="warn">${um?`O interno <b>${esc(quemItem(i0))}</b> (${esc(locNome(i0.origem))} → ${esc(locNome(i0.destino))}) ainda não consta como <b>RECOLHIDO</b> ${por}.`:`Os internos abaixo ainda não constam como <b>RECOLHIDOS</b> ${m.quem==='VTR'?'por esta VTR':'pela VTR'}:`}</div>${um?'':`<div class="col" style="gap:6px">${nr.map(i=>`<div class="notice" style="--c:#F5B700"><span class="grow"><b>${esc(quemItem(i))}</b> (${esc(i.hora||'--:--')}) · ${esc(locNome(i.origem))} → ${esc(locNome(i.destino))}${m.quem==='BASE'&&i.vtr?` · VTR ${i.vtr}`:''}</span></div>`).join('')}</div>`}<span>Ao confirmar, você declara que ${um?'ele foi':'eles foram'} <b>RECOLHIDO${um?'':'S'}</b> na origem e <b>APRESENTADO${um?'':'S'}/ENTREGUE${um?'':'S'}</b> no destino. Os dois registros ficam gravados no histórico, com o seu nome e o horário de agora.</span>${m.ids.length>nr.length?`<span class="sm mut">Os outros ${m.ids.length-nr.length} item(ns) selecionado(s) já estavam recolhidos e serão marcados como Realizado normalmente.</span>`:''}<b style="font-size:17px">Você confirma que ${um?'o interno foi RECOLHIDO e ENTREGUE':'os internos foram RECOLHIDOS e ENTREGUES'}?</b><div class="row"><button class="btn" data-a="fechar">Voltar</button><span class="grow"></span><button class="btn y" data-a="ok">Confirmar recolhimento e entrega</button></div>`;break}
- case 'trocaVtr':{const tr=m.tr.map(item);h=`<h2>Confirmar troca de VTR</h2><div class="warn">${tr.length===1?'Este item já se encontra designado para outra VTR.':'Estes itens já se encontram designados para outra VTR.'}</div><div class="col" style="gap:6px">${tr.map(i=>`<div class="notice" style="--c:#F5B700"><span class="grow"><b>${esc(quemItem(i))}</b> (${esc(i.hora||'--:--')}) · ${esc(locNome(i.origem))} → ${esc(locNome(i.destino))}<br><span class="sm">Hoje na <b>VTR ${i.vtr}</b> → vai para a <b>VTR ${m.v}</b></span></span></div>`).join('')}</div>${m.ids.length>tr.length?`<span class="sm mut">Os outros ${m.ids.length-tr.length} item(ns) selecionado(s) ainda não tinham VTR e serão designados normalmente.</span>`:''}<b style="font-size:17px">Você deseja trocar ${tr.length===1?'o item':'os itens'} de VTR? Você confirma a troca?</b><div class="row"><button class="btn" data-a="fechar">Cancelar</button><span class="grow"></span><button class="btn y" data-a="ok">Confirmar troca</button></div>`;break}
- case 'cor':{const claroOn=S.tema[P()]==='claro';const atual=claroOn?'claro':((S.cor||{})[P()]||'neon');h=`<h2>Temas</h2><span class="mut sm">Vale para este perfil. Cores de alerta, de status e o amarelo de ação não mudam.</span><div class="col" style="gap:8px">${CORES.map(c=>`<button class="sw" data-a="setCor" data-x="${c[0]}" aria-pressed="${atual===c[0]}"><i><b style="background:${c[2]}"></b><b style="background:${c[3]}"></b></i><span class="col" style="gap:0"><b>${c[1]}</b><span class="sm mut">${c[2]} · ${c[3]} · ${c[4]}</span></span></button>`).join('')}<button class="sw" data-a="setCor" data-x="claro" aria-pressed="${atual==='claro'}"><i><b style="background:#E6ECF3"></b><b style="background:#FFFFFF"></b></i><span class="col" style="gap:0"><b>Modo claro</b><span class="sm mut">#E6ECF3 · #FFFFFF · Para ambientes muito iluminados.</span></span></button></div><div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;break}
- case 'avisos':{const k=avisosKey();const av=S.avisos.filter(a=>a.para===k);h=`<h2>Avisos</h2>${av.map(a=>`<div class="notice" style="--c:${a.lido?'#475467':'#F5B700'}"><span class="grow sm"><b>${a.em}</b> · ${esc(a.t)}</span></div>`).join('')||'<p class="mut">Nenhum aviso.</p>'}<div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;av.forEach(a=>a.lido=true);break}
+ case 'recReal':{const nr=m.nr.map(item).filter(Boolean),um=nr.length===1,i0=nr[0];const por=m.quem==='VTR'?'por esta VTR':'pela VTR '+(i0.vtr||'designada');h=`<h2>Confirmar recolhimento e entrega</h2><div class="warn">${um?`O interno <b>${esc(quemItem(i0))}</b> (${esc(locNome(i0.origem))} → ${esc(locNome(i0.destino))}) ainda não consta como <b>RECOLHIDO</b> ${por}.`:`Os internos abaixo ainda não constam como <b>RECOLHIDOS</b> ${m.quem==='VTR'?'por esta VTR':'pela VTR'}:`}</div>${um?'':`<div class="col" style="gap:6px">${nr.map(i=>`<div class="notice" style="--c:#F5B700"><span class="grow"><b>${esc(quemItem(i))}</b> (${esc(i.hora||'--:--')}) · ${esc(locNome(i.origem))} → ${esc(locNome(i.destino))}${m.quem==='BASE'&&i.vtr?` · VTR ${i.vtr}`:''}</span></div>`).join('')}</div>`}<span>Ao confirmar, você declara que ${um?'ele foi':'eles foram'} <b>RECOLHIDO${um?'':'S'}</b> na origem e <b>APRESENTADO${um?'':'S'}/ENTREGUE${um?'':'S'}</b> no destino. Os dois registros ficam gravados no histórico, com o seu nome e o horário de agora.</span>${m.ids.length>nr.length?`<span class="sm mut">${m.ids.length-nr.length===1?'O outro item selecionado já estava rec':'Os outros '+(m.ids.length-nr.length)+' itens selecionados já estavam rec'}olhidos e serão marcados como Realizado normalmente.</span>`:''}<b style="font-size:17px">Você confirma que ${um?'o interno foi RECOLHIDO e ENTREGUE':'os internos foram RECOLHIDOS e ENTREGUES'}?</b><div class="row"><button class="btn" data-a="fechar">Voltar</button><span class="grow"></span><button class="btn y" data-a="ok">Confirmar recolhimento e entrega</button></div>`;break}
+ case 'trocaVtr':{const tr=m.tr.map(item);h=`<h2>Confirmar troca de VTR</h2><div class="warn">${tr.length===1?'Este item já se encontra designado para outra VTR.':'Estes itens já se encontram designados para outra VTR.'}</div><div class="col" style="gap:6px">${tr.map(i=>`<div class="notice" style="--c:#F5B700"><span class="grow"><b>${esc(quemItem(i))}</b> (${esc(i.hora||'--:--')}) · ${esc(locNome(i.origem))} → ${esc(locNome(i.destino))}<br><span class="sm">Hoje na <b>VTR ${i.vtr}</b> → vai para a <b>VTR ${m.v}</b></span></span></div>`).join('')}</div>${m.ids.length>tr.length?`<span class="sm mut">${m.ids.length-tr.length===1?'O outro item selecionado ainda não tinh':'Os outros '+(m.ids.length-tr.length)+' itens selecionados ainda não tinh'}am VTR e serão designados normalmente.</span>`:''}<b style="font-size:17px">Você deseja trocar ${tr.length===1?'o item':'os itens'} de VTR? Você confirma a troca?</b><div class="row"><button class="btn" data-a="fechar">Cancelar</button><span class="grow"></span><button class="btn y" data-a="ok">Confirmar troca</button></div>`;break}
+ case 'cor':{const claroOn=S.tema[P()]==='claro';const atual=claroOn?'claro':((S.cor||{})[P()]||'neon');h=`<h2>Temas</h2><span class="mut sm">Vale para este perfil. Cores de alerta e de status não mudam.</span><div class="col" style="gap:8px">${CORES.map(c=>`<button class="sw" data-a="setCor" data-x="${c[0]}" aria-pressed="${atual===c[0]}"><i><b style="background:${c[2]}"></b><b style="background:${c[3]}"></b></i><span class="col" style="gap:0"><b>${c[1]}</b><span class="sm mut">${c[2]} · ${c[3]} · ${c[4]}</span></span></button>`).join('')}<button class="sw" data-a="setCor" data-x="claro" aria-pressed="${atual==='claro'}"><i><b style="background:#E6ECF3"></b><b style="background:#FFFFFF"></b></i><span class="col" style="gap:0"><b>Modo claro</b><span class="sm mut">#E6ECF3 · #FFFFFF · Para ambientes muito iluminados.</span></span></button></div><div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;break}
+ case 'avisos':{const k=avisosKey();const av=S.avisos.filter(a=>a.para===k);h=`<h2>Avisos</h2>${av.map(a=>`<div class="notice" style="--c:${a.lido?'#475467':'#53B1FD'}"><span class="grow sm"><b>${a.em}</b> · ${esc(a.t)}</span></div>`).join('')||'<p class="mut">Nenhum aviso.</p>'}<div class="row"><span class="grow"></span><button class="btn" data-a="fechar">Fechar</button></div>`;av.forEach(a=>a.lido=true);break}
  }
  return `<div class="ov" data-a="ovl"><div class="dlg${m.wide?' wide':''}" role="dialog" aria-modal="true">${h}</div></div>`;
 }
@@ -843,16 +966,17 @@ const A={};
 A.loginSel=x=>{U.loginSel=x};
 A.instalar=()=>{const e=window.__instalar;if(e){e.prompt();e.userChoice.finally(()=>{window.__instalar=null;render()})}};
 A.entrar=()=>{const p=U.loginSel||'BASE';if(p==='VTR'){const v=val('lvtr');if(v)U.vtr=v}U.perfil=p;U.sel=[];U.criar=null;if(p==='SUP')U.supViu=true};
-A.sair=()=>{if(P()==='VTR')lidReset();U.perfil=null;U.modal=null};
+A.sair=()=>{U.mais=false;if(P()==='VTR')lidReset();U.perfil=null;U.modal=null};
 A.reset=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=seed();U.perfil=null;U.modal=null;U.sel=[];U.criar=null;U.tela={};U.supViu=false;toast('Demonstração reiniciada.')};
 A.abrir=(x,e)=>{const k=e&&e.dataset.k;A.tela(x);if(!k)return;if(k.startsWith('pd:'))U.filtro.pd=k.slice(3);else U.fSt=k};
 A.limpaFSt=()=>{U.fSt=null};
-A.tela=x=>{U.chatAberto=false;U.fSt=null;U.tela[P()]=x;U.sel=[];U.fRSD=null;if(x==='criar')U.criar=null;lidReset();if(P()==='SUP'&&x==='relatorios')U.supViu=true;window.scrollTo(0,0)};
+A.tela=(x)=>{U.mais=false;return A._tela(x)};A._tela=x=>{U.chatAberto=false;U.fSt=null;U.tela[P()]=x;U.sel=[];U.fRSD=null;if(x==='criar')U.criar=null;lidReset();if(P()==='SUP'&&x==='relatorios')U.supViu=true;window.scrollTo(0,0)};
 const CORES=[['neon','Azul neon (atual)','#050D1C','#0A1C36','Fundo de circuitos da prancheta.'],['marinho','Azul-marinho / azul profundo','#101C2C','#172638','Profissionalismo, estabilidade e organização.'],['grafite','Grafite / cinza-escuro','#202830','#29343D','Interface discreta, menos estímulo visual.'],['petroleo','Verde-petróleo','#153D3A','#20534C','Alternativa para navegação e indicadores.'],['camuflagem','Camuflagem noturna','#1C1C1E','#4E5A63','Estampa de fundo em preto, grafite, cinza-azulado e cáqui.']];
-A.corMenu=()=>{U.modal={k:'cor'}};
+A.corMenu=(x)=>{U.mais=false;return A._corMenu(x)};A._corMenu=()=>{U.modal={k:'cor'}};
 A.setCor=x=>{if(x==='claro'){S.tema[P()]='claro'}else{S.tema[P()]='escuro';S.cor=S.cor||{};S.cor[P()]=x}U.modal=null;toast('Tema salvo no perfil.')};
 A.tema=()=>{S.tema[P()]=S.tema[P()]==='claro'?'escuro':'claro'};
 A.roteiro=()=>{U.roteiro=!U.roteiro};
+A.mais=()=>{U.mais=!U.mais};
 A.ir=x=>{const r=ROT[+x];U.perfil=r[0];if(r[0]==='VTR')U.vtr='06-2590';U.tela[r[0]]=r[1];U.sel=[];U.criar=null;U.roteiro=false;if(r[0]==='SUP')U.supViu=true;lidReset()};
 A.filtro=(x,e)=>{U.filtro[e.dataset.k]=x;U.fRSD=null};
 A.rsdF=x=>{U.fRSD=x||null};
@@ -895,8 +1019,8 @@ A.distribuir=()=>{const cs=S.docs.filter(d=>d.estado==='Criado');if(!cs.length)r
  cs.forEach(d=>{d.estado='Distribuído';d.distEm=S.dia+' '+hhmm();d.itens.map(item).forEach(i=>{i.status='Enviado';i.hist.push({st:'Enviado',por:ator(),em:hhmm(),de:'Liberação do Planejamento'})});if(d.base==='NIT')aviso('NIT',docNum(d)+' chegou e precisa ser recebido.')});
  let di=S.diarias.find(x=>x.data===amanha);if(!di){di={data:amanha,em:S.dia+' '+hhmm(),docs:[]};S.diarias.push(di)}
  S.docs.filter(d=>d.estado==='Distribuído'&&d.data===amanha&&d.tipo!=='RETIF'&&d.tipo!=='CI').forEach(d=>{if(!di.docs.includes(d.id))di.docs.push(d.id)});
- ['NIT','CEC'].forEach(k=>aviso(k,'Planejamento liberou '+cs.length+' documento(s) e Diária de '+fdl(amanha)+'.'));
- toast(cs.length+' OS(s) liberada(s). Diária de '+fdl(amanha)+' publicada.')};
+ ['NIT','CEC'].forEach(k=>aviso(k,'Planejamento liberou '+cs.length+' '+pl(cs.length,'documento','documentos')+' e Diária de '+fdl(amanha)+'.'));
+ toast(cs.length+' '+pl(cs.length,'OS liberada','OSs liberadas')+'. Diária de '+fdl(amanha)+' publicada.')};
 A.retificar=x=>{U.modal={k:'retif',id:x}};
 A.alertaGeral=()=>{U.modal={k:'geral'}};
 A.corrigir=(x,e)=>{U.modal={k:'corrigir',id:x,p:e.dataset.p||null}};
@@ -904,7 +1028,7 @@ A.cancelar=x=>{U.modal={k:'just',titulo:'Cancelar item',ids:[x],btn:'Cancelar it
 A.responder=x=>{U.modal={k:'resp',titulo:'Responder pedido',pid:x,def:'Dados conferidos com o SIPEN: estão corretos.',acao:'responder'}};
 /* Base */
 A.designar=()=>{U.modal={k:'designar',ids:[...U.sel]}};
-A.baseSt=x=>{const its=selItens();if(x==='Realizado'&&pedeRecReal(its,'BASE'))return;its.forEach(i=>{setSt(i,x);if(x==='Encerrado')i.encJust=null});U.sel=[];toast(its.length+' item(ns): '+x+'.')};
+A.baseSt=x=>{const its=selItens();if(x==='Realizado'&&pedeRecReal(its,'BASE'))return;its.forEach(i=>{setSt(i,x);if(x==='Encerrado')i.encJust=null});U.sel=[];toast(its.length+' '+pl(its.length,'item','itens')+': '+x+'.')};
 A.regNRsel=()=>{U.modal={k:'just',titulo:'Registrar Não Realizado',ids:[...U.sel],motivos:NR_MOT,acao:'regNR',ph:'Ex.: interno desistiu, termo assinado vai ao papel.'}};
 A.regNR=x=>{const i=item(x);U.modal={k:'just',titulo:'Registrar Não Realizado apontado pela VTR',ids:[x],motivos:NR_MOT,acao:'regNR',def:i.nr?i.nr.just:''}};
 A.altSt=()=>{U.modal={k:'altSt',ids:[...U.sel]}};
@@ -923,7 +1047,7 @@ A.encAlerta=x=>{const a=S.alertas.find(q=>q.id===x);if(a.tipo==='V')U.modal={k:'
 function fecharAlerta(a,just){a.ativo=false;a.fimEm=hhmm();a.fimPor=ator();a.fimJust=just;if(a.tipo==='A'){aviso('CEC','Alerta Amarelo da VTR '+a.vtr+' encerrado por '+ator()+' (aviso automático).');sysMsg('CEC|'+a.base,'Alerta Amarelo da VTR '+a.vtr+' encerrado (aviso automático).')}if(a.vtr&&S.vtr[a.vtr]&&a.tipo==='V'&&!vtrItens(a.vtr).some(i=>['Designação Recebida','Em Andamento'].includes(i.status)))S.vtr[a.vtr].op=S.vtr[a.vtr].opAntes||false;toast('Alerta encerrado.')}
 /* VTR */
 A.receberMissao=()=>{vtrItens(U.vtr).filter(i=>i.status==='Designado').forEach(i=>setSt(i,'Designação Recebida'));S.vtr[U.vtr].op=true;S.vtr[U.vtr].etapaEm=null;aviso('NIT','VTR '+U.vtr+' recebeu a missão.');toast('Missão recebida. Localização ligada.')};
-A.vtrSt=x=>{const its=selItens();if(x==='Realizado'&&pedeRecReal(its,'VTR'))return;its.forEach(i=>setSt(i,x));U.sel=[];toast(its.length+' item(ns): '+x+'. Base e CECOPEN já veem.')};
+A.vtrSt=x=>{const its=selItens();if(x==='Realizado'&&pedeRecReal(its,'VTR'))return;its.forEach(i=>setSt(i,x));U.sel=[];toast(its.length+' '+pl(its.length,'item','itens')+': '+x+'. Base e CECOPEN já veem.')};
 A.vtrNR=()=>{U.modal={k:'just',titulo:'Apontar Não Realizado',ids:[...U.sel],motivos:NR_MOT,acao:'vtrNR',ph:'O que aconteceu',nota:'A Base registra o Não Realizado. Desistência: o termo assinado vai à documentação em papel.'}};
 A.vtrPedir=x=>{const t={verificacao:'Solicitar verificação à Base',vtrCorrecao:'Pedir correção (via Base)',vtrCancel:'Pedir cancelamento (via Base)'}[x];U.modal={k:'just',titulo:t,ids:[...U.sel],acao:'vtrPedido',tipo:x,def:x==='verificacao'?'Unidade informa que o interno não está na lista.':''}};
 A.confCancelVtr=x=>{const i=item(x);i.cancel.vtr=true;nota(i,'Cancelamento confirmado pela VTR');toast('Cancelamento confirmado pela VTR '+U.vtr+'.')};
@@ -945,14 +1069,14 @@ A.cecAcao=x=>{const m=U.modal,i=item(m.id),p=m.p?S.pedidos.find(q=>q.id===m.p):n
 A.conv=x=>{U.conv[{BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC'}[P()]]=x;U.chatAberto=true};
 A.chatVoltar=()=>{U.chatAberto=false};
 
-function designarItens(its,v){its.forEach(i=>{const ant=i.vtr&&i.vtr!==v?i.vtr:null;i.vtr=v;setSt(i,'Designado','',ant?{de:'Troca de VTR (antes: VTR '+ant+')'}:{});if(ant)aviso('VTR:'+ant,(i.interno||quemItem(i))+' foi trocado para a VTR '+v+'.')});aviso('VTR:'+v,its.length+' item(ns) designado(s) pela Base.');U.sel=[];toast(its.length+' item(ns) designado(s) à VTR '+v+'.')}
+function designarItens(its,v){its.forEach(i=>{const ant=i.vtr&&i.vtr!==v?i.vtr:null;i.vtr=v;setSt(i,'Designado','',ant?{de:'Troca de VTR (antes: VTR '+ant+')'}:{});if(ant)aviso('VTR:'+ant,(i.interno||quemItem(i))+' foi trocado para a VTR '+v+'.')});aviso('VTR:'+v,its.length+' '+pl(its.length,'item designado','itens designados')+' pela Base.');U.sel=[];toast(its.length+' '+pl(its.length,'item designado','itens designados')+' à VTR '+v+'.')}
 /* Confirmação dos modais */
 A.ok=()=>{const m=U.modal;const j=val('mjust');const its=(m.ids||[]).map(item).filter(Boolean);
  const need=()=>{if(!j){toast('A justificativa é obrigatória.');return true}return false};
  switch(m.k){
  case 'designar':{const r=document.querySelector('input[name=mvtr]:checked');if(!r)return;const v=r.value;const tr=its.filter(i=>i.vtr&&i.vtr!==v);if(tr.length){U.modal={k:'trocaVtr',ids:m.ids,v,tr:tr.map(i=>i.id)};render();return}designarItens(its,v);break}
  case 'trocaVtr':{designarItens(its,m.v);break}
- case 'recReal':{its.forEach(i=>{if(m.nr.includes(i.id)){setSt(i,'Em Andamento','Recolhimento confirmado junto com a entrega')}setSt(i,'Realizado')});U.sel=[];toast(its.length+' item(ns): Realizado.'+(m.quem==='VTR'?' Base e CECOPEN já veem.':''));break}
+ case 'recReal':{its.forEach(i=>{if(m.nr.includes(i.id)){setSt(i,'Em Andamento','Recolhimento confirmado junto com a entrega')}setSt(i,'Realizado')});U.sel=[];toast(its.length+' '+pl(its.length,'item','itens')+': Realizado.'+(m.quem==='VTR'?' Base e CECOPEN já veem.':''));break}
  case 'altSt':{if(need())return;const st=val('mst');if(st==='Encerrado'&&its.some(i=>i.status!=='Realizado'&&!i.hist.some(h=>h.st==='Realizado'))){toast('Encerrado só depois de Realizado.');return}its.forEach(i=>setSt(i,st,j,{de:origemAcao()+' · alteração para auditoria'}));fechaPedido(m);U.sel=[];toast('Status alterado e registrado.');break}
  case 'just':{
   if(m.acao==='encV'){if(need())return;fecharAlerta(S.alertas.find(a=>a.id===m.aid),j);break}
@@ -967,10 +1091,10 @@ A.ok=()=>{const m=U.modal;const j=val('mjust');const its=(m.ids||[]).map(item).f
  case 'alertaA':{const d=val('adesc');const o=document.querySelector('input[name=aocup]:checked');if(!d||!o){toast('Descrição e ocupação são obrigatórias.');return}S.alertas.push({id:'a'+Date.now(),tipo:'A',vtr:U.vtr,base:'NIT',desc:d,ocup:o.value,em:hhmm(),ativo:true,por:'VTR '+U.vtr});aviso('CEC','Alerta Amarelo da VTR '+U.vtr+'.');aviso('NIT','Alerta Amarelo da VTR '+U.vtr+'.');toast('Alerta Amarelo enviado a todas as VTRs, Bases, CECOPEN e Supervisão.');break}
  case 'baseAlerta':{const t=val('atipo'),v=val('avtr');if(t==='V'){S.vtr[v].opAntes=S.vtr[v].op;S.vtr[v].op=true}S.alertas.push({id:'a'+Date.now(),tipo:t,vtr:v,base:'NIT',desc:'Emitido pela Base Niterói: '+val('adesc'),ocup:t==='A'?val('aocup2'):'',em:hhmm(),ativo:true,por:'Base Niterói'});aviso('VTR:'+v,'A Base criou um alerta por esta VTR. A VTR pode encerrá-lo.');aviso('CEC','Base Niterói criou alerta pela VTR '+v+'.');toast('Alerta emitido.');break}
  case 'geral':{const d=val('adesc');if(!d)return;S.alertas.push({id:'a'+Date.now(),tipo:'G',desc:d,em:hhmm(),ativo:true,por:PERFIS[P()].nome,porK:P()});toast('Alerta Geral enviado a todos por 24 h.');break}
- case 'incluir':{if(need())return;const tp=val('itipo');const dd=tp==='RET'?{tipo:tp,qtd:+val('iqtd')||1,interno:(+val('iqtd')||1)+' interno(s)',origem:val('iorig'),destino:'Região '+BN[val('ireg')]}:{tipo:tp,interno:val('iint'),origem:val('iorig'),destino:val('idest')};S.pedidos.push({id:'p'+Date.now(),tipo:'inclusao',para:'NIT',de:'VTR '+U.vtr,vtr:U.vtr,dados:dd,just:j,em:hhmm(),st:'aberto'});aviso('NIT','VTR '+U.vtr+' solicitou inclusão: '+TIPOS[dd.tipo]+'.');toast('Solicitação enviada à Base.');break}
+ case 'incluir':{if(need())return;const tp=val('itipo');const dd=tp==='RET'?{tipo:tp,qtd:+val('iqtd')||1,interno:(+val('iqtd')||1)+' '+pl(+val('iqtd')||1,'interno','internos'),origem:val('iorig'),destino:'Região '+BN[val('ireg')]}:{tipo:tp,interno:val('iint'),origem:val('iorig'),destino:val('idest')};S.pedidos.push({id:'p'+Date.now(),tipo:'inclusao',para:'NIT',de:'VTR '+U.vtr,vtr:U.vtr,dados:dd,just:j,em:hhmm(),st:'aberto'});aviso('NIT','VTR '+U.vtr+' solicitou inclusão: '+TIPOS[dd.tipo]+'.');toast('Solicitação enviada à Base.');break}
  case 'passar':{const its2=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia&&i.status==='Realizado');const pend=[],js=[];its2.forEach(i=>{const v=val('pj_'+i.id);const nm=i.hora+' '+i.interno;if(v){js.push(nm+': '+v);nota(i,'Realizado não Encerrado justificado no fim do plantão',v)}else pend.push(nm)});
   const doDia=S.itens.filter(i=>i.base==='NIT'&&i.data===S.dia);const r={base:'NIT',data:S.dia,turma:S.pl.NIT.turma,em:hhmm(),cont:contagem(doDia),pend,just:js};S.relatorios.push(r);
-  if(pend.length){aviso('NIT','Alerta ao Chefe de Plantão que sai: '+pend.length+' item(ns) Realizado(s) e não Encerrado(s) sem justificativa.');aviso('CHEFEBASE','Base Niterói, plantão de '+fdl(S.dia)+': '+pend.length+' item(ns) Realizado(s) e não Encerrado(s) sem justificativa.')}
+  if(pend.length){aviso('NIT','Alerta ao Chefe de Plantão que sai: '+pend.length+' '+pl(pend.length,'item Realizado e não Encerrado','itens Realizados e não Encerrados')+' sem justificativa.');aviso('CHEFEBASE','Base Niterói, plantão de '+fdl(S.dia)+': '+pend.length+' '+pl(pend.length,'item Realizado e não Encerrado','itens Realizados e não Encerrados')+' sem justificativa.')}
   aviso('SUP','Relatório de fim de plantão da Base Niterói ('+fdl(S.dia)+').');S.pl.NIT.st='passado';toast('Plantão passado. Relatório enviado à Supervisão.');break}
  case 'resp':{if(need())return;const p=S.pedidos.find(q=>q.id===m.pid);p.resp=j;
   if(m.acao==='respVerif'){p.st='resolvido';const i=item(p.item);i.verif.resp=j;nota(i,'Verificação respondida pela Base',j);aviso('VTR:'+p.vtr,'Base respondeu a verificação: '+j)}
