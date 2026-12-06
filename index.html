@@ -379,6 +379,9 @@ body:has(.vbar) .toast{bottom:calc(var(--vbh) + 76px)}
 .nomes{grid-column:1/-1}
 [hidden]{display:none!important}
 .it>img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.rtl{background:transparent;color:#22D3EE;border-color:rgba(34,211,238,.55)}
+.rtl[aria-pressed="true"]{background:rgba(34,211,238,.14)}
+@media (min-width:761px) and (max-height:940px){.rail{gap:2px;padding:12px 10px}.rail .nav{padding:7px 4px;gap:3px}.rail .logo{padding:0 0 6px}.rail .logo img{width:64px;height:64px}}
 
 </style>
 
@@ -440,7 +443,7 @@ const NAVS={
  VTR:[['plantao','Plantão','clock'],['inicio','Início','home'],['missao','Missão','list'],['mensagem','Contatos','chat'],['alertas','Mapa e alertas','map']],
  CEC:[['plantao','Plantão','clock'],['painel','Painel','grid'],['analises','Análises','search'],['criar','Criar','plus'],['mapa','Mapa e alertas','map'],['chat','Contatos','chat']],
  SUP:[['painel','Painel','grid'],['relatorios','Relatórios','doc'],['mapa','Mapa e alertas','map']]};
-const ICO={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',plus:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/>',doc:'<path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h8M9 17h6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',tri:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',grid:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',out:'<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',phone:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>'};
+const ICO={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',plus:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/>',doc:'<path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h8M9 17h6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',tri:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',grid:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',rote:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',out:'<path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h11"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',phone:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>'};
 const svg=(k,s)=>`<svg width="${s||26}" height="${s||26}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 
 /* ===== Utilidades ===== */
@@ -525,7 +528,6 @@ function render(){
  else h=vShell();
  if(U.modal)h+=vModal();
  if(U.roteiro)h+=vRoteiro();
- if(!U.mais&&!(U.chatAberto&&window.matchMedia('(max-width:760px)').matches))h+=`<button class="fab" data-a="roteiro">${U.roteiro?'Fechar roteiro':'Roteiro da demonstração'}</button>`;
  if(U.toast)h+=`<div class="toast" role="status">${esc(U.toast)}</div>`;
  app.innerHTML=h;
  const w=app.querySelector('.wall');if(w&&!w.classList.contains('claro')&&!/cor-/.test(w.className))w.style.backgroundImage=`url(${IMG.bg})`;
@@ -551,7 +553,7 @@ function vLogin(){
  <div class="col" style="gap:8px">${opts.map(o=>`<button class="pf" data-a="loginSel" data-x="${o[0]}" aria-pressed="${sel===o[0]}"><img src="${IMG[o[3]]}" alt=""><span class="col" style="gap:0"><b style="font-size:16px">${o[1]}</b><span style="font-size:14px;color:#C7D1E0">${o[2]}</span></span></button>`).join('')}</div>
  ${sel==='VTR'?`<label class="f" style="color:#C7D1E0">Viatura deste tablet<select id="lvtr" class="inp">${opt(VTRS.filter(v=>v.base==='NIT').map(v=>[v.id,'VTR '+v.id+' · '+v.tipo+' · '+v.cap]),U.vtr)}</select></label>`:''}
  <button class="btn big c" data-a="entrar">ENTRAR</button>${window.__instalar?'<button class="btn" style="background:transparent;color:#22D3EE;border-color:#22D3EE" data-a="instalar">Instalar o app neste aparelho</button>':''}
- <div class="row" style="justify-content:space-between"><span style="font-size:14px;color:#C7D1E0">Plantão de ${fdl(S.dia)} · piloto Base Niterói</span><button class="btn sm" style="background:transparent;color:#C7D1E0;border-color:rgba(199,209,224,.4)" data-a="reset">Reiniciar demonstração</button></div>
+ <div class="row" style="justify-content:space-between"><span style="font-size:14px;color:#C7D1E0">Plantão de ${fdl(S.dia)} · piloto Base Niterói</span><span class="col" style="gap:8px;align-items:stretch"><button class="btn sm rtl" data-a="roteiro" ${U.roteiro?'aria-pressed="true"':''}>Roteiro da demonstração</button><button class="btn sm" style="background:transparent;color:#C7D1E0;border-color:rgba(199,209,224,.4)" data-a="reset">Reiniciar demonstração</button></span></div>
  </div></div></div>`;
 }
 
@@ -571,7 +573,7 @@ function vShell(){
  const cor=(S.cor||{})[p]||'neon';
  return `<div class="wall${claro?' claro':(cor!=='neon'?' cor-'+cor:'')}"><div class="shell${p==='VTR'?' isvtr':''}">
  <nav class="rail" aria-label="${pf.nome}"><button class="logo" data-a="sair" aria-label="Voltar à entrada do SICOPE"><img src="${IMG['ic'+p]}" alt=""></button>${nav}<button class="nav mo" data-a="mais" ${maisSel?'aria-current="page"':''}>${svg('grid')}Mais</button><span class="sp" style="flex-grow:1"></span>
- <button class="nav mh" data-a="corMenu">${svg('drop')}Temas</button><button class="nav mh" data-a="sair">${svg('out')}Sair</button></nav>
+ <button class="nav mh" data-a="corMenu">${svg('drop')}Temas</button><button class="nav mh" data-a="roteiro" ${U.roteiro?'aria-current="page"':''}>${svg('rote')}Roteiro</button><button class="nav mh" data-a="sair">${svg('out')}Sair</button></nav>
  <div class="body"><header class="hd"><div class="col grow" style="gap:1px"><span class="eyebrow" style="color:${pf.cor}">${eb}</span><h1>${title}</h1></div>
  <span class="chip hd-x">${fdl(S.dia)}</span>${plTxt?`<span class="chip hd-pl">${plTxt}</span>`:''}${navigator.onLine?'<span class="chip on hd-x">● online</span>':'<span class="chip" style="background:#7A2E0E;color:#FEDF89">○ offline · dados ficam no aparelho</span>'}
  ${p==='VTR'?`<span class="chip hd-x" style="${S.vtr[U.vtr].op?'background:#0B4A6F;color:#7CD4FD':''}">${S.vtr[U.vtr].op?'● Em operação · enviando localização':'Fora de Operação de Escolta'}</span>`:''}
@@ -579,7 +581,7 @@ function vShell(){
  <span class="sm mut hd-x" style="font-weight:600">${esc(p==='VTR'?PERFIS.VTR.quem+' (operador)':pf.quem)}</span></header>
  ${vStrip()}<main>${body}</main>${lid}</div></div>${U.mais?maisSheet(p,mob):''}</div>`.replace('<div class="body">',lid?'<div class="body hasbar">':'<div class="body">');
 }
-function maisSheet(p,mob){const t=U.tela[p]||PERFIS[p].ini;return `<div class="mscrim" data-a="mais"></div><div class="msheet" role="dialog" aria-label="Mais opções"><div class="mgrid">${NAVS[p].filter(n=>!mob.includes(n[0])).map(n=>`<button class="nav" data-a="tela" data-x="${n[0]}" ${t===n[0]?'aria-current="page"':''}>${svg(n[2])}${n[1]}</button>`).join('')}<button class="nav" data-a="corMenu">${svg('drop')}Temas</button><button class="nav" data-a="sair">${svg('out')}Sair</button></div></div>`}
+function maisSheet(p,mob){const t=U.tela[p]||PERFIS[p].ini;return `<div class="mscrim" data-a="mais"></div><div class="msheet" role="dialog" aria-label="Mais opções"><div class="mgrid">${NAVS[p].filter(n=>!mob.includes(n[0])).map(n=>`<button class="nav" data-a="tela" data-x="${n[0]}" ${t===n[0]?'aria-current="page"':''}>${svg(n[2])}${n[1]}</button>`).join('')}<button class="nav" data-a="corMenu">${svg('drop')}Temas</button><button class="nav" data-a="roteiro">${svg('rote')}Roteiro</button><button class="nav" data-a="sair">${svg('out')}Sair</button></div></div>`}
 function avisosKey(){return {PLAN:'PLAN',BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC',SUP:'SUP'}[P()]}
 function vStrip(){
  const al=alertasAtivos();if(!al.length)return '';
@@ -983,7 +985,7 @@ const CORES=[['neon','Azul neon (atual)','#050D1C','#0A1C36','Fundo de circuitos
 A.corMenu=(x)=>{U.mais=false;return A._corMenu(x)};A._corMenu=()=>{U.modal={k:'cor'}};
 A.setCor=x=>{if(x==='claro'){S.tema[P()]='claro'}else{S.tema[P()]='escuro';S.cor=S.cor||{};S.cor[P()]=x}U.modal=null;toast('Tema salvo no perfil.')};
 A.tema=()=>{S.tema[P()]=S.tema[P()]==='claro'?'escuro':'claro'};
-A.roteiro=()=>{U.roteiro=!U.roteiro};
+A.roteiro=()=>{U.roteiro=!U.roteiro;U.mais=false};
 A.mais=()=>{U.mais=!U.mais};
 A.ir=x=>{const r=ROT[+x];U.perfil=r[0];if(r[0]==='VTR')U.vtr='06-2590';U.tela[r[0]]=r[1];U.sel=[];U.criar=null;U.roteiro=false;if(r[0]==='SUP')U.supViu=true;lidReset()};
 A.filtro=(x,e)=>{U.filtro[e.dataset.k]=x;U.fRSD=null};
