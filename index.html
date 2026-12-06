@@ -93,6 +93,10 @@ h3{margin:0;font-size:16px;font-weight:800}
 .stat span{font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px}
 .stat span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#0E9384);flex-shrink:0}
 .claro .stat{background:rgba(255,255,255,.6)!important}
+.stat.go{cursor:pointer;text-align:left;color:inherit;font:inherit;position:relative;padding-right:30px;transition:filter .15s,border-color .15s}
+.stat.go::after{content:'›';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:26px;line-height:1;color:var(--mut)}
+.stat.go:hover,.stat.go:focus-visible{filter:brightness(1.25);border-color:var(--acc)!important}
+.fst{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .acts{border:2px solid rgba(245,183,0,.55)!important}
 .sec{font-size:13px;font-weight:800;letter-spacing:1.2px;color:var(--mut);margin:4px 0 -4px}
 .st{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
@@ -277,6 +281,10 @@ const ST={
  'Em Análise':['#7A5AF8','#fff','?'],'Retirado da Pauta':['#667085','#fff','↷']};
 const STLIST=Object.keys(ST);
 const ATIVOS=['Pautado','Designado','Designação Recebida','Em Andamento','Em Análise'];
+/* cards informativos clicáveis: levam ao destino (k = filtro) */
+const statGo=(c,n,t,dest,k)=>`<button class="stat go" style="--c:${c}" data-a="abrir" data-x="${dest}"${k?` data-k="${k}"`:''} title="Abrir ${esc(dest)}"><b>${n}</b><span>${t}</span></button>`;
+const fStOk=i=>!U.fSt||(U.fSt==='Pendentes'?(ATIVOS.includes(i.status)||i.status==='Enviado'):i.status===U.fSt);
+const fStBar=()=>U.fSt?`<div class="fst"><span class="chip on">Filtro: ${esc(U.fSt)}</span><button class="btn sm" data-a="limpaFSt" style="padding:4px 10px;font-size:12px">MOSTRAR TUDO</button></div>`:'';
 
 /* ===== Perfis ===== */
 const PERFIS={
@@ -491,7 +499,7 @@ V.PLAN.inicio=()=>{
  const tiles=['OS','CI','EP','RET','EM','AA'].map(t=>`<button class="tile" data-a="criarTipo" data-x="${t}"><img src="${IMG[TIMG[t]]}" alt=""><span><b>Criar ${TSIG[t]}</b><span class="sm mut">${TIPOS[t]}</span></span></button>`).join('');
  return `<section class="card pad col acts"><div class="row"><h2 class="grow">Criar documento</h2><button class="agb" data-a="alertaGeral">${SIRENE}Emitir Alerta Geral</button></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tiles}</div></section>
  <div class="sec">SITUAÇÃO DO DIA</div>
- <section class="grid g4"><div class="stat" style="--c:#BDB4FE"><b>${criados.length}</b><span>Criados, aguardando 19h</span></div><div class="stat" style="--c:#0E9384"><b>${S.docs.filter(d=>d.estado==='Distribuído').length}</b><span>Distribuídos</span></div><div class="stat" style="--c:#F5B700"><b>${pedidosPara('PLAN').length}</b><span>Pedidos das Bases${pedidosPara('PLAN').length?' · <a href="#" data-a="tela" data-x="pedidos">ver</a>':''}</span></div><div class="stat" style="--c:#D92D20"><b>${alertasAtivos().length}</b><span>Alertas ativos</span></div></section>
+ <section class="grid g4">${statGo('#BDB4FE',criados.length,'Criados, aguardando 19h','documentos','pd:criados')}${statGo('#0E9384',S.docs.filter(d=>d.estado==='Distribuído').length,'Distribuídos','documentos','pd:dist')}${statGo('#F5B700',pedidosPara('PLAN').length,'Pedidos das Bases','pedidos')}${statGo('#D92D20',alertasAtivos().length,'Alertas ativos','mapa')}</section>
  <section class="card pad col"><div class="row"><h2 class="grow">Distribuição das 19h</h2><button class="btn y" data-a="distribuir" ${criados.length?'':'disabled'}>DISTRIBUIR AGORA (${criados.length})</button></div><span class="mut">Distribui por um botão todos os documentos criados e publica a Diária do dia seguinte (${fdl(addDia(S.dia,1))}). Cada Base recebe os seus.</span>${criados.map(d=>`<div class="notice" style="--c:#BDB4FE"><b class="grow">${docNum(d)} · Base ${BN[d.base]} · ${d.itens.length} itens · para ${fd(d.data)}</b><span class="chip">Criado · distribui às 19h</span></div>`).join('')}</section>`;
 };
 V.PLAN.criar=()=>criarWizard();
@@ -565,7 +573,9 @@ V.BASE.plantao=()=>{
  if(st==='passado'){const r=S.relatorios[S.relatorios.length-1];return `<section class="card pad col"><span class="chip on" style="align-self:flex-start">TRABALHOS ENCERRADOS</span><h2 style="font-size:26px">Plantão de ${fdl(r.data)} passado às ${r.em}</h2><span class="mut">Relatório registrado e enviado à Supervisão${r.pend.length?'. '+r.pend.length+' Item(ns) Realizado(s) e não Encerrado(s) sem justificativa viraram alerta ao Chefe de Plantão que sai e ao Chefe de Base.':'.'}</span>${relResumo(r)}<button class="btn big c" data-a="proxPl" style="align-self:flex-start">RECEBER PRÓXIMO PLANTÃO (${fdl(addDia(S.dia,1))} · TURMA ${String.fromCharCode(S.pl.NIT.turma.charCodeAt(0)===68?65:S.pl.NIT.turma.charCodeAt(0)+1)})</button></section>`}
  const c=contagem(doDia);
  return `<section class="card pad row"><img src="${IMG.icBASE}" alt="" style="width:80px;height:80px;border-radius:18px;object-fit:cover"><span class="col grow" style="gap:2px;flex:1 1 260px"><b style="font-size:19px">Plantão recebido às ${S.pl.NIT.em} · Turma ${S.pl.NIT.turma}</b><span class="mut">Plantão de 7h às 7h. Documento que chegar depois (inclusive Retificação) precisa ser recebido.</span></span><button class="btn b" data-a="tela" data-x="missoes">Abrir missões ›</button></section>
- <section class="card pad col"><div class="row"><h2 class="grow">Passar plantão (último ato)</h2><span class="sm" style="color:#F79009;font-weight:700">Relatório automático</span></div><div class="grid g4">${[['Realizado',c.Realizado],['Encerrado',c.Encerrado],['Não Realizado',c['Não Realizado']],['Cancelado',c.Cancelado],['Pendentes',doDia.filter(i=>ATIVOS.includes(i.status)||i.status==='Enviado').length]].map(x=>`<div class="stat" style="--c:${(ST[x[0]]||['#F79009'])[0]}"><b>${x[1]||0}</b><span>${x[0]}</span></div>`).join('')}</div><span class="mut sm">Confirme que tudo está encerrado ou justificado. Realizado não Encerrado sem justificativa vira alerta ao Chefe de Plantão que sai e ao Chefe de Base, e o relatório acusa. Passar não é bloqueado.</span><button class="btn n big" data-a="passPlBase" style="align-self:flex-start">PASSAR PLANTÃO</button></section>`;
+ <div class="sec">SITUAÇÃO DO DIA</div>
+ <div class="grid g4">${[['Realizado',c.Realizado],['Encerrado',c.Encerrado],['Não Realizado',c['Não Realizado']],['Cancelado',c.Cancelado],['Pendentes',doDia.filter(i=>ATIVOS.includes(i.status)||i.status==='Enviado').length]].map(x=>statGo((ST[x[0]]||['#F79009'])[0],x[1]||0,x[0],'missoes',x[0])).join('')}</div>
+ <section class="card pad col"><div class="row"><h2 class="grow">Passar plantão (último ato)</h2><span class="sm" style="color:#F79009;font-weight:700">Relatório automático</span></div><span class="mut sm">Confirme que tudo está encerrado ou justificado. Realizado não Encerrado sem justificativa vira alerta ao Chefe de Plantão que sai e ao Chefe de Base, e o relatório acusa. Passar não é bloqueado.</span><button class="btn n big" data-a="passPlBase" style="align-self:flex-start">PASSAR PLANTÃO</button></section>`;
 };
 function contagem(its){const c={};its.forEach(i=>c[i.status]=(c[i.status]||0)+1);return c}
 function relResumo(r){return `<div class="grid g4">${Object.entries(r.cont).map(([k,v])=>`<div class="stat" style="--c:${(ST[k]||['#475467'])[0]}"><b>${v}</b><span>${esc(k)}</span></div>`).join('')}</div>${r.pend.length?`<div class="warn">Realizado e não Encerrado sem justificativa: ${r.pend.map(esc).join('; ')}</div>`:''}${r.just.length?`<div class="notice" style="--c:#12B76A"><span>Justificados: ${r.just.map(esc).join('; ')}</span></div>`:''}`}
@@ -575,7 +585,7 @@ V.BASE.missoes=()=>{
  const modo=U.filtro.rsd||'geral';
  const ativos=all.filter(i=>!['Encerrado','Cancelado','Retirado da Pauta'].includes(i.status));
  const grp={};ativos.forEach(i=>{const k=(modo==='vtr'?(i.vtr?'VTR '+i.vtr:'Sem VTR')+' · ':'')+i.origem+' → '+i.destino;grp[k]=(grp[k]||0)+(i.qtd||1)});
- const f=U.fRSD;const lista=all.filter(i=>!f||((modo==='vtr'?(i.vtr?'VTR '+i.vtr:'Sem VTR')+' · ':'')+i.origem+' → '+i.destino)===f);
+ const f=U.fRSD;const lista=all.filter(fStOk).filter(i=>!f||((modo==='vtr'?(i.vtr?'VTR '+i.vtr:'Sem VTR')+' · ':'')+i.origem+' → '+i.destino)===f);
  const sel=selItens();const ss=sel.map(i=>i.status);
  const can=(...l)=>sel.length&&ss.every(s=>l.includes(s));
  const pend=pedidosPara('NIT');
@@ -588,7 +598,7 @@ V.BASE.missoes=()=>{
  ${pend.map(p=>pedidoBase(p)).join('')}
  <div class="two"><section class="a col"><div class="card pad col"><div class="row"><h2 class="grow">RSD · Resumo de Serviço Designado</h2><div class="tabs"><button class="tab" data-a="filtro" data-k="rsd" data-x="geral" aria-pressed="${modo==='geral'}">Geral</button><button class="tab" data-a="filtro" data-k="rsd" data-x="vtr" aria-pressed="${modo==='vtr'}">Por VTR</button></div></div>
  <div class="row" style="gap:6px">${Object.entries(grp).map(([k,n])=>`<button class="tab" data-a="rsdF" data-x="${esc(k)}" aria-pressed="${f===k}"><b>${n} ×</b>&nbsp;${esc(k)}</button>`).join('')||'<span class="mut sm">Nada em aberto.</span>'}${f?'<button class="btn sm" data-a="rsdF" data-x="">Limpar filtro</button>':''}</div></div>
- <div class="lst">${lista.map(i=>itemRow(i)).join('')||'<p class="mut">Nenhum item.</p>'}</div></section>
+ ${fStBar()}<div class="lst">${lista.map(i=>itemRow(i)).join('')||'<p class="mut">Nenhum item.</p>'}</div></section>
  <aside class="b card pad col" style="position:sticky;top:12px"><h2>Ações (${sel.length} selecionado${sel.length===1?'':'s'})</h2>
  <button class="btn y" data-a="designar" ${can('Pautado','Designado','Designação Recebida')?'':'disabled'}>Designar VTR / trocar VTR</button>
  <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px"><button class="btn g sm" data-a="baseSt" data-x="Realizado" ${can('Em Andamento','Designação Recebida','Designado')?'':'disabled'}>Realizado</button><button class="btn n sm" data-a="baseSt" data-x="Encerrado" ${can('Realizado')?'':'disabled'}>Encerrar</button></div>
@@ -630,7 +640,7 @@ V.VTR.inicio=()=>{
  const g=vtrGuard();if(g)return g;
  const its=vtrItens(U.vtr);const novos=its.filter(i=>i.status==='Designado');const c=contagem(its);
  return `<div class="two"><section class="a col">${novos.length?`<div class="card pad row" style="border:2px solid #F5B700"><span class="col grow" style="gap:2px"><span class="eyebrow" style="color:#F5B700">NOVA MISSÃO DESIGNADA PELA BASE</span><b style="font-size:24px">${novos.length} ${novos.length===1?'item':'itens'} para receber</b></span><button class="btn y big" data-a="tela" data-x="missao">Ver missão</button></div>`:`<div class="card pad"><b style="font-size:20px">${its.length?'Missão em andamento':'Sem missão no momento'}</b><p class="mut" style="margin:4px 0 0">${its.length?'Acompanhe os itens na tela Missão.':'A VTR abre sem missão. Aguarde a designação da Base.'}</p></div>`}
- <div class="grid g4">${['Designação Recebida','Em Andamento','Realizado','Encerrado'].map(s=>`<div class="stat" style="--c:${ST[s][0]}"><b>${c[s]||0}</b><span>${s}</span></div>`).join('')}</div>
+ <div class="grid g4">${['Designação Recebida','Em Andamento','Realizado','Encerrado'].map(s=>statGo(ST[s][0],c[s]||0,s,'missao',s)).join('')}</div>
  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"><button class="btn big" data-a="incluir">Solicitar Inclusão</button><button class="btn big" data-a="tela" data-x="mensagem">Mensagem</button></div></section>
  <aside class="b card pad col"><h3>Ligações do tablet</h3>${ligar()}<span class="sm mut">Números funcionais do CECOPEN e da Base ainda a informar (dúvida 113).</span></aside></div>`;
 };
@@ -648,7 +658,7 @@ V.VTR.missao=()=>{
  const sel=selItens();const ss=sel.map(i=>i.status);const can=(...l)=>sel.length&&ss.every(s=>l.includes(s));
  const rec=vis.filter(i=>i.hist.some(x=>x.st==='Em Andamento'||x.st==='Realizado'));
  const podeEtapa=st.op&&rec.length&&rec.every(i=>['Realizado','Encerrado','Não Realizado','Cancelado'].includes(i.status)||i.nr);
- return h+`<div class="two"><section class="a lst"><span class="sm mut" style="font-weight:700">RSD · ${Object.entries(rsd).map(([k,n])=>n+' × '+esc(k)).join(' · ')||'tudo encerrado'} · toque nos itens para selecionar</span>${vis.map(i=>itemRow(i)).join('')}</section>
+ return h+`<div class="two"><section class="a lst"><span class="sm mut" style="font-weight:700">RSD · ${Object.entries(rsd).map(([k,n])=>n+' × '+esc(k)).join(' · ')||'tudo encerrado'} · toque nos itens para selecionar</span>${fStBar()}${vis.filter(fStOk).map(i=>itemRow(i)).join('')||(U.fSt?'<p class="mut">Nenhum item com este status.</p>':'')}</section>
  <aside class="b card pad col"><h2>Atualizar status</h2><div class="grid" style="grid-template-columns:1fr 1fr;gap:6px">
  <button class="btn b" data-a="vtrSt" data-x="Em Andamento" ${can('Designação Recebida')?'':'disabled'}>Recolher</button>
  <button class="btn g" data-a="vtrSt" data-x="Realizado" ${can('Em Andamento','Designação Recebida')?'':'disabled'}>Apresentar / Entregar</button>
@@ -700,7 +710,7 @@ V.CEC.painel=()=>{
  const its=itensDia();const semConf=S.itens.filter(i=>i.cancel&&(!i.cancel.base||i.cancel.vtr===false)).length;
  return `<section class="card pad row acts"><h2 class="grow">Ações</h2><button class="btn y" data-a="tela" data-x="analises">Tratar análises e pedidos</button><button class="btn" data-a="tela" data-x="criar">Criar EM / AA / Extra-Pauta</button><button class="agb" data-a="alertaGeral">${SIRENE}Emitir Alerta Geral</button></section>
  <div class="sec">SITUAÇÃO DO PLANTÃO</div>
- <div class="grid g4">${[[its.length,'Itens do plantão (8 Bases)','#0E9384'],[pedidosPara('CEC').length+its.filter(i=>i.status==='Em Análise').length,'Análises e pedidos','#6941C6'],[alertasAtivos().length,'Alertas ativos','#D92D20'],[semConf,'Cancelamento sem confirmação','#F5B700']].map(s=>`<div class="stat" style="--c:${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+ <div class="grid g4">${`<div class="stat" style="--c:#0E9384"><b>${its.length}</b><span>Itens do plantão (8 Bases)</span></div>`+statGo('#6941C6',pedidosPara('CEC').length+its.filter(i=>i.status==='Em Análise').length,'Análises e pedidos','analises')+statGo('#D92D20',alertasAtivos().length,'Alertas ativos','mapa')+statGo('#F5B700',semConf,'Cancelamento sem confirmação','analises')}</div>
  <div class="two"><section class="a col"><h2>Bases · ${fdl(S.dia)}</h2>${basesCards()}</section><aside class="b col"><div class="card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.tipo==='G'&&a.porK==='CEC')}</div><div class="card pad col"><h2>Avisos recentes</h2>${S.avisos.filter(a=>a.para==='CEC').slice(0,5).map(a=>`<div class="sm"><b>${a.em}</b> · ${esc(a.t)}</div>`).join('')||'<span class="mut sm">Nenhum aviso.</span>'}</div></aside></div>`;
 };
 function basesCards(click){
@@ -713,6 +723,7 @@ V.CEC.analises=()=>{
  const busca=q?S.itens.filter(i=>i.data===S.dia&&((i.interno||'').toLowerCase().includes(q)||docNum(doc(i.doc)).toLowerCase().includes(q))).slice(0,8):[];
  return `<section class="card pad col"><h2>Pedidos para o CECOPEN</h2>${ps.map(p=>{const it=item(p.item);const nm={analise:'ANÁLISE',trocaBase:'TROCA DE BASE',cancelamento:'CANCELAMENTO',vtrCancel:'CANCELAMENTO (VTR via Base)'}[p.tipo];return `<div class="notice" style="--c:#7A5AF8"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>${nm} · Base ${BN[it.base]} · ${p.em}</b><span class="sm">${esc(it.interno||it.qtd+' internos')} · ${it.hora} · ${esc(it.origem)} → ${esc(it.destino)} · ${stTag(it.status)}</span><span class="sm mut">“${esc(p.just)}” · ${esc(p.de)}</span></span><button class="btn sm y" data-a="tratar" data-x="${it.id}" data-p="${p.id}">Tratar</button></div>`}).join('')||'<span class="mut sm">Nenhum pedido aberto.</span>'}</section>
  <section class="card pad col"><h2>Itens Em Análise</h2>${em.map(i=>`<div class="notice" style="--c:#7A5AF8"><span class="grow"><b>${esc(i.interno)}</b> · Base ${BN[i.base]} · ${i.hora} · ${esc(i.origem)} → ${esc(i.destino)} · antes: ${esc(i.prev||'')}</span><button class="btn sm y" data-a="tratar" data-x="${i.id}">Decidir</button></div>`).join('')||'<span class="mut sm">Nenhum item em análise.</span>'}</section>
+ <section class="card pad col"><h2>Cancelamentos sem confirmação</h2>${S.itens.filter(i=>i.cancel&&(!i.cancel.base||i.cancel.vtr===false)).map(i=>`<div class="notice" style="--c:#F5B700"><span class="grow"><b>${esc(i.interno||i.qtd+' internos')}</b> · Base ${BN[i.base]} · ${i.hora} · cancelado por ${esc(i.cancel.por)} · aguardando ${!i.cancel.base?'a Base':'a VTR'}</span></div>`).join('')||'<span class="mut sm">Todos os cancelamentos foram confirmados.</span>'}<span class="sm mut">A Base (e a VTR, se designada) confirma o cancelamento.</span></section>
  <section class="card pad col"><h2>Buscar item (agir por conta própria)</h2><form class="row" data-f="busca" style="flex-wrap:nowrap"><input id="busca" class="inp grow" value="${esc(U.filtro.busca||'')}" placeholder="Nome do interno ou nº do documento" aria-label="Buscar"><button class="btn" type="submit">Buscar</button></form>${busca.map(i=>`<div class="notice" style="--c:#22D3EE"><span class="grow"><b>${esc(i.interno||i.qtd+' internos')}</b> · ${BN[i.base]} · ${esc(docNum(doc(i.doc)))} · ${i.hora} ${stTag(i.status)}</span><button class="btn sm" data-a="tratar" data-x="${i.id}">Abrir ações</button></div>`).join('')}</section>`;
 };
 V.CEC.criar=()=>S.pl.CEC.st!=='ativo'?'<div class="warn">Receba o plantão do CECOPEN para criar documentos.</div>':criarWizard();
@@ -722,7 +733,7 @@ V.CEC.chat=()=>chatView('CEC',[...BASES.map(b=>[b[0],'Base '+b[1],'icBASE']),...
 /* ---------- SUPERVISÃO ---------- */
 V.SUP.painel=()=>{
  const its=itensDia();const c=contagem(its);
- return `<div class="sec">ITENS DO DIA POR STATUS · 8 BASES</div><div class="grid g4">${STLIST.filter(s=>c[s]).map(s=>`<div class="stat" style="--c:${ST[s][0]}"><b>${c[s]}</b><span>${ST[s][2]} ${s}</span></div>`).join('')}<div class="stat" style="--c:#D92D20"><b>${alertasAtivos().length}</b><span>Alertas ativos</span></div></div>
+ return `<div class="sec">ITENS DO DIA POR STATUS · 8 BASES</div><div class="grid g4">${STLIST.filter(s=>c[s]).map(s=>`<div class="stat" style="--c:${ST[s][0]}"><b>${c[s]}</b><span>${ST[s][2]} ${s}</span></div>`).join('')}${statGo('#D92D20',alertasAtivos().length,'Alertas ativos','mapa')}</div>
  <div class="two"><section class="a col">${basesCards()}</section><aside class="b col"><div class="card" style="overflow:hidden">${mapa()}</div><div class="card pad col"><h2>Alertas ativos</h2>${alertList(()=>false)}<span class="sm mut">A Supervisão só lê. Não opera itens e não acessa o chat.</span></div></aside></div>`;
 };
 V.SUP.relatorios=()=>{
@@ -796,7 +807,9 @@ A.instalar=()=>{const e=window.__instalar;if(e){e.prompt();e.userChoice.finally(
 A.entrar=()=>{const p=U.loginSel||'BASE';if(p==='VTR'){const v=val('lvtr');if(v)U.vtr=v}U.perfil=p;U.sel=[];U.criar=null;if(p==='SUP')U.supViu=true};
 A.sair=()=>{if(P()==='VTR')lidReset();U.perfil=null;U.modal=null};
 A.reset=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=seed();U.perfil=null;U.modal=null;U.sel=[];U.criar=null;U.tela={};U.supViu=false;toast('Demonstração reiniciada.')};
-A.tela=x=>{U.chatAberto=false;U.tela[P()]=x;U.sel=[];U.fRSD=null;if(x==='criar')U.criar=null;lidReset();if(P()==='SUP'&&x==='relatorios')U.supViu=true;window.scrollTo(0,0)};
+A.abrir=(x,e)=>{const k=e&&e.dataset.k;A.tela(x);if(!k)return;if(k.startsWith('pd:'))U.filtro.pd=k.slice(3);else U.fSt=k};
+A.limpaFSt=()=>{U.fSt=null};
+A.tela=x=>{U.chatAberto=false;U.fSt=null;U.tela[P()]=x;U.sel=[];U.fRSD=null;if(x==='criar')U.criar=null;lidReset();if(P()==='SUP'&&x==='relatorios')U.supViu=true;window.scrollTo(0,0)};
 const CORES=[['neon','Azul neon (atual)','#050D1C','#0A1C36','Fundo de circuitos da prancheta.'],['marinho','Azul-marinho / azul profundo','#101C2C','#172638','Profissionalismo, estabilidade e organização.'],['grafite','Grafite / cinza-escuro','#202830','#29343D','Interface discreta, menos estímulo visual.'],['petroleo','Verde-petróleo','#153D3A','#20534C','Alternativa para navegação e indicadores.']];
 A.corMenu=()=>{U.modal={k:'cor'}};
 A.setCor=x=>{S.cor=S.cor||{};S.cor[P()]=x;U.modal=null;toast('Cor salva no perfil.')};
