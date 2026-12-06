@@ -26,6 +26,10 @@
 :root{color-scheme:dark;--bg:#050D1C;--panel:rgba(10,28,54,.88);--panel2:rgba(6,16,32,.85);--line:rgba(56,189,248,.28);--line2:#2D4D7C;--ink:#F2F6FB;--mut:#B6C3D6;--soft:#13315C;--field:#07152A;--rail:rgba(3,11,23,.8);--hd:rgba(10,28,54,.88);--acc:#53B1FD;--yel:#F5B700;--navy:#0B1F3A}
 .cor-marinho{--bg:#101C2C;--panel:rgba(23,38,56,.97);--panel2:#13202F;--rail:#172638;--hd:#172638;--soft:#22354C;--field:#0C1622;--line:rgba(120,160,210,.24);--line2:#2B4260}
 .cor-grafite{--bg:#202830;--panel:rgba(41,52,61,.97);--panel2:#232C35;--rail:#29343D;--hd:#29343D;--soft:#36434F;--field:#1A2128;--line:rgba(170,185,200,.22);--line2:#47555F}
+.cor-camuflagem{--bg:#1C1C1E;--panel:rgba(40,40,45,.90);--panel2:rgba(30,30,34,.90);--rail:rgba(24,24,27,.94);--hd:rgba(28,28,31,.92);--soft:#3B4048;--field:#18181A;--line:rgba(138,130,102,.34);--line2:#4E5A63;--acc:#A39A78;--mut:#C2BFB3}
+.cor-camuflagem.wall{background-image:linear-gradient(rgba(14,14,16,.52),rgba(14,14,16,.52)),url(img/15f110530fcd7781f34f3153f627d203.png)!important;background-size:auto,900px!important;background-repeat:repeat!important;background-attachment:fixed!important}
+.cor-camuflagem .sec{color:#B8AF8A;text-shadow:0 1px 2px #000}
+.cor-camuflagem .stat{background:rgba(30,30,34,.88)!important}
 .cor-petroleo{--bg:#153D3A;--panel:rgba(32,83,76,.96);--panel2:#184640;--rail:#20534C;--hd:#20534C;--soft:#2A6259;--field:#10302D;--line:rgba(110,231,208,.22);--line2:#2F6B62}
 .sw{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:2px solid var(--line2);background:transparent;color:inherit;text-align:left;width:100%}
 .sw[aria-pressed=true]{border-color:#F5B700}
@@ -820,7 +824,7 @@ A.reset=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=seed();U.perfil=null;U
 A.abrir=(x,e)=>{const k=e&&e.dataset.k;A.tela(x);if(!k)return;if(k.startsWith('pd:'))U.filtro.pd=k.slice(3);else U.fSt=k};
 A.limpaFSt=()=>{U.fSt=null};
 A.tela=x=>{U.chatAberto=false;U.fSt=null;U.tela[P()]=x;U.sel=[];U.fRSD=null;if(x==='criar')U.criar=null;lidReset();if(P()==='SUP'&&x==='relatorios')U.supViu=true;window.scrollTo(0,0)};
-const CORES=[['neon','Azul neon (atual)','#050D1C','#0A1C36','Fundo de circuitos da prancheta.'],['marinho','Azul-marinho / azul profundo','#101C2C','#172638','Profissionalismo, estabilidade e organização.'],['grafite','Grafite / cinza-escuro','#202830','#29343D','Interface discreta, menos estímulo visual.'],['petroleo','Verde-petróleo','#153D3A','#20534C','Alternativa para navegação e indicadores.']];
+const CORES=[['neon','Azul neon (atual)','#050D1C','#0A1C36','Fundo de circuitos da prancheta.'],['marinho','Azul-marinho / azul profundo','#101C2C','#172638','Profissionalismo, estabilidade e organização.'],['grafite','Grafite / cinza-escuro','#202830','#29343D','Interface discreta, menos estímulo visual.'],['petroleo','Verde-petróleo','#153D3A','#20534C','Alternativa para navegação e indicadores.'],['camuflagem','Camuflagem noturna','#1C1C1E','#4E5A63','Estampa de fundo em preto, grafite, cinza-azulado e cáqui.']];
 A.corMenu=()=>{U.modal={k:'cor'}};
 A.setCor=x=>{if(x==='claro'){S.tema[P()]='claro'}else{S.tema[P()]='escuro';S.cor=S.cor||{};S.cor[P()]=x}U.modal=null;toast('Tema salvo no perfil.')};
 A.tema=()=>{S.tema[P()]=S.tema[P()]==='claro'?'escuro':'claro'};
