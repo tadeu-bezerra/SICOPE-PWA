@@ -123,7 +123,9 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:
 .tab[aria-pressed=true]{background:#F5B700;border-color:#F5B700;color:#0B1F3A}
 .tile{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--panel);border:2px solid var(--line);color:var(--ink);text-align:left;padding:0}
 .tile[aria-pressed=true]{border-color:#F5B700;box-shadow:0 0 0 2px #F5B700}
-.tile img{width:100%;height:96px;object-fit:cover;display:block;background:#0B1F3A}
+.tile img{width:100%;height:110px;object-fit:cover;object-position:center 40%;display:block;background:#0B1F3A}
+.agb{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:6px;border:1.5px solid #FF2A2A;background:linear-gradient(180deg,#2A0507,#140204);color:#fff;font-weight:800;font-size:10px;line-height:1.2;box-shadow:0 0 8px rgba(255,42,42,.55),inset 0 0 5px rgba(255,42,42,.2);cursor:pointer;white-space:nowrap}
+.agb svg{width:16px;height:16px;flex:none}
 .tile span{padding:10px 12px;display:flex;flex-direction:column;gap:1px}
 .ok{padding:10px 14px;border-radius:12px;background:#053321;color:#A6F4C5;font-weight:700;font-size:14px}
 .claro .ok{background:#D1FADF;color:#05603A}
@@ -242,7 +244,7 @@ body:has(.vbar) .chatwin{bottom:var(--vbh)}
 <script>
 {
 /* ===== Imagens (arte da prancheta rev. 7) ===== */
-const IMG={bg:'img/4f28ec142c1b7d4c2b2f62422acf816d.svg',hero:'img/7bfb804ccf00a3b2e6f3d5e90520ff15.jpg',icPLAN:'img/e139ab133b72981eb7894cc0c3e620f8.jpg',icCEC:'img/073dab24c28d2a4c52bc5ce7db80f741.jpg',icVTR:'img/050bed26d6f49d0e2ce557e2ca7e9172.jpg',icBASE:'img/d9dde5c2f0e1cb78621ed21a3cd732a1.jpg',icSUP:'img/6d8ac9f9c88a0e6ddb7018c05e8f57b8.jpg',mapa:'img/4c3393e176243065b98589df68272c8a.svg',lidF:'img/6e4f109c901f85402bb59161d26ea829.png',lidT:'img/165b50601fdd712c76a959c821cf1a68.png',lidA:'img/a2416730c195d9c9d78ef29c39b4ed3d.png',tOS:'img/423228eb30e4e1939371a035a0f312fb.svg',tCI:'img/ef0884c99bae1032bc17ebbd5819b1f2.svg',tEP:'img/f247b5ac615273c8b3e3fdd11381c78c.svg',tEM:'img/6e7999cd6ecbd33b7a54fc49086a1952.svg',tAA:'img/23e6847a01445fedfd073e6d6dc0da60.svg',iHosp:'img/ae396f8c4e69db2f5c92e98c3dac7d75.svg',iForum:'img/dca505c6e2d775d9314217a9d0e0e016.svg',iUnid:'img/d166273f487b262db8f23ec3f0de8e93.svg'};
+const IMG={nOS:'img/96130d7fd68b2d4997ddfa48075de7fd.png',nCI:'img/3b06ebd834f2cb846a43c22765842ac2.png',nEP:'img/44b55123ebad90266ae0135c9e1d01cb.png',nRET:'img/51e59fddc1d98c653f434f46ff6db5f8.png',nEM:'img/074f19a61aa52b1d5fba228117447d1f.png',nAA:'img/c1656392dc36a0417d71cd1ab152b092.png',bg:'img/4f28ec142c1b7d4c2b2f62422acf816d.svg',hero:'img/7bfb804ccf00a3b2e6f3d5e90520ff15.jpg',icPLAN:'img/e139ab133b72981eb7894cc0c3e620f8.jpg',icCEC:'img/073dab24c28d2a4c52bc5ce7db80f741.jpg',icVTR:'img/050bed26d6f49d0e2ce557e2ca7e9172.jpg',icBASE:'img/d9dde5c2f0e1cb78621ed21a3cd732a1.jpg',icSUP:'img/6d8ac9f9c88a0e6ddb7018c05e8f57b8.jpg',mapa:'img/4c3393e176243065b98589df68272c8a.svg',lidF:'img/6e4f109c901f85402bb59161d26ea829.png',lidT:'img/165b50601fdd712c76a959c821cf1a68.png',lidA:'img/a2416730c195d9c9d78ef29c39b4ed3d.png',tOS:'img/423228eb30e4e1939371a035a0f312fb.svg',tCI:'img/ef0884c99bae1032bc17ebbd5819b1f2.svg',tEP:'img/f247b5ac615273c8b3e3fdd11381c78c.svg',tEM:'img/6e7999cd6ecbd33b7a54fc49086a1952.svg',tAA:'img/23e6847a01445fedfd073e6d6dc0da60.svg',iHosp:'img/ae396f8c4e69db2f5c92e98c3dac7d75.svg',iForum:'img/dca505c6e2d775d9314217a9d0e0e016.svg',iUnid:'img/d166273f487b262db8f23ec3f0de8e93.svg'};
 
 /* ===== Cadastros do piloto (listas_referencia_piloto.md) ===== */
 const BASES=[['GER','Gericinó'],['GRR','Grande Rio'],['NIT','Niterói'],['JAP','Japeri'],['MAG','Magé'],['CAM','Campos'],['ITA','Itaperuna'],['VLR','Volta Redonda']];
@@ -266,7 +268,8 @@ const VTRS=[
  {id:'08-1415',tipo:'Ranger',cap:'6 internos',base:'VLR',x:18,y:70}];
 const TIPOS={OS:'Ordem de Serviço',CI:'C.I. de Acautelamento',EP:'Extra-Pauta',RET:'Retorno de Acautelado',REC:'Recolhimento de Pauta',EM:'Emergência Médica',AA:'Atendimento Ambulatorial',RETIF:'Retificação'};
 const TSIG={OS:'OS',CI:'CI',EP:'Extra-Pauta',RET:'Retorno',REC:'Recolhimento',EM:'Emerg. Médica',AA:'Atend. Ambulatorial',RETIF:'Retificação'};
-const TIMG={OS:'tOS',CI:'tCI',EP:'tEP',RET:'tCI',REC:'tEP',EM:'tEM',AA:'tAA',RETIF:'tCI'};
+const SIRENE='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24v-8a8 8 0 0116 0v8z" fill="#FF2A2A"/><rect x="5" y="24" width="22" height="4" rx="1" fill="#FF2A2A"/><path d="M16 2v4M5 6l3 3M27 6l-3 3M1 15h4M27 15h4" stroke="#FF2A2A" stroke-width="2.4" stroke-linecap="round"/><path d="M12 18a4 4 0 014-4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+const TIMG={OS:'nOS',CI:'nCI',EP:'nEP',RET:'nRET',REC:'tEP',EM:'nEM',AA:'nAA',RETIF:'tCI'};
 const ST={
  'Criado':['#344054','#D0D8E6','✎'],'Enviado':['#475467','#fff','↗'],'Pautado':['#6941C6','#fff','▤'],'Designado':['#0E7090','#fff','➔'],
  'Designação Recebida':['#2E90FA','#fff','✓'],'Em Andamento':['#1570EF','#fff','▶'],'Realizado':['#12B76A','#fff','✔'],
@@ -486,7 +489,7 @@ V.PLAN.plantao=()=>plantaoSimples('PLAN','icPLAN','O Planejamento monta as OSs e
 V.PLAN.inicio=()=>{
  const criados=S.docs.filter(d=>d.estado==='Criado');
  const tiles=['OS','CI','EP','RET','EM','AA'].map(t=>`<button class="tile" data-a="criarTipo" data-x="${t}"><img src="${IMG[TIMG[t]]}" alt=""><span><b>Criar ${TSIG[t]}</b><span class="sm mut">${TIPOS[t]}</span></span></button>`).join('');
- return `<section class="card pad col acts"><div class="row"><h2 class="grow">Criar documento</h2><button class="btn p" data-a="alertaGeral">Emitir Alerta Geral</button></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tiles}</div></section>
+ return `<section class="card pad col acts"><div class="row"><h2 class="grow">Criar documento</h2><button class="agb" data-a="alertaGeral">${SIRENE}Emitir Alerta Geral</button></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tiles}</div></section>
  <div class="sec">SITUAÇÃO DO DIA</div>
  <section class="grid g4"><div class="stat" style="--c:#BDB4FE"><b>${criados.length}</b><span>Criados, aguardando 19h</span></div><div class="stat" style="--c:#0E9384"><b>${S.docs.filter(d=>d.estado==='Distribuído').length}</b><span>Distribuídos</span></div><div class="stat" style="--c:#F5B700"><b>${pedidosPara('PLAN').length}</b><span>Pedidos das Bases${pedidosPara('PLAN').length?' · <a href="#" data-a="tela" data-x="pedidos">ver</a>':''}</span></div><div class="stat" style="--c:#D92D20"><b>${alertasAtivos().length}</b><span>Alertas ativos</span></div></section>
  <section class="card pad col"><div class="row"><h2 class="grow">Distribuição das 19h</h2><button class="btn y" data-a="distribuir" ${criados.length?'':'disabled'}>DISTRIBUIR AGORA (${criados.length})</button></div><span class="mut">Distribui por um botão todos os documentos criados e publica a Diária do dia seguinte (${fdl(addDia(S.dia,1))}). Cada Base recebe os seus.</span>${criados.map(d=>`<div class="notice" style="--c:#BDB4FE"><b class="grow">${docNum(d)} · Base ${BN[d.base]} · ${d.itens.length} itens · para ${fd(d.data)}</b><span class="chip">Criado · distribui às 19h</span></div>`).join('')}</section>`;
@@ -551,7 +554,7 @@ V.PLAN.pedidos=()=>{
  const ps=S.pedidos.filter(p=>p.para==='PLAN').slice().reverse();
  return `<section class="card pad col"><h2>Pedidos de correção das Bases</h2><span class="mut sm">A Base e a VTR não alteram dados recebidos: pedem correção. O Planejamento e o CECOPEN corrigem o Item.</span>${ps.map(p=>{const it=item(p.item);return `<div class="notice" style="--c:${p.st==='aberto'?'#F5B700':'#12B76A'}"><span class="col grow" style="gap:2px;flex:1 1 300px"><b>Correção · ${esc(it.interno||it.qtd+' internos')} · ${esc(docNum(doc(it.doc)))} · Base ${BN[it.base]}</b><span class="sm mut">“${esc(p.just)}” · ${esc(p.de)} · ${p.em}</span>${p.resp?`<span class="sm">Resposta: ${esc(p.resp)}</span>`:''}</span>${p.st==='aberto'?`<button class="btn sm y" data-a="corrigir" data-x="${it.id}" data-p="${p.id}">Corrigir item</button><button class="btn sm" data-a="responder" data-x="${p.id}">Responder sem alterar</button>`:'<span class="chip on">Resolvido</span>'}</div>`}).join('')||'<p class="mut">Nenhum pedido.</p>'}</section>`;
 };
-V.PLAN.mapa=()=>`<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><div class="row"><h2 class="grow">Alertas ativos</h2><button class="btn sm p" data-a="alertaGeral">Alerta Geral</button></div>${alertList(a=>a.tipo==='G'&&a.porK==='PLAN')}</div></div>`;
+V.PLAN.mapa=()=>`<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><div class="row"><h2 class="grow">Alertas ativos</h2><button class="agb" data-a="alertaGeral">${SIRENE}Alerta Geral</button></div>${alertList(a=>a.tipo==='G'&&a.porK==='PLAN')}</div></div>`;
 
 /* ---------- BASE ---------- */
 V.BASE.plantao=()=>{
@@ -695,7 +698,7 @@ function vLidInner(){
 V.CEC.plantao=()=>plantaoSimples('CEC','icCEC','O CECOPEN recebe toda a documentação do plantão, acompanha as 8 Bases, trata exceções e cria Emergência Médica, Atendimento Ambulatorial e Extra-Pauta.',[[itensDia().length,'Itens do plantão (8 Bases)'],[pedidosPara('CEC').length,'Pedidos pendentes'],[alertasAtivos().length,'Alertas ativos'],[S.docs.filter(d=>d.data===S.dia&&d.estado==='Distribuído').length,'Documentos do dia']]);
 V.CEC.painel=()=>{
  const its=itensDia();const semConf=S.itens.filter(i=>i.cancel&&(!i.cancel.base||i.cancel.vtr===false)).length;
- return `<section class="card pad row acts"><h2 class="grow">Ações</h2><button class="btn y" data-a="tela" data-x="analises">Tratar análises e pedidos</button><button class="btn" data-a="tela" data-x="criar">Criar EM / AA / Extra-Pauta</button><button class="btn p" data-a="alertaGeral">Emitir Alerta Geral</button></section>
+ return `<section class="card pad row acts"><h2 class="grow">Ações</h2><button class="btn y" data-a="tela" data-x="analises">Tratar análises e pedidos</button><button class="btn" data-a="tela" data-x="criar">Criar EM / AA / Extra-Pauta</button><button class="agb" data-a="alertaGeral">${SIRENE}Emitir Alerta Geral</button></section>
  <div class="sec">SITUAÇÃO DO PLANTÃO</div>
  <div class="grid g4">${[[its.length,'Itens do plantão (8 Bases)','#0E9384'],[pedidosPara('CEC').length+its.filter(i=>i.status==='Em Análise').length,'Análises e pedidos','#6941C6'],[alertasAtivos().length,'Alertas ativos','#D92D20'],[semConf,'Cancelamento sem confirmação','#F5B700']].map(s=>`<div class="stat" style="--c:${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
  <div class="two"><section class="a col"><h2>Bases · ${fdl(S.dia)}</h2>${basesCards()}</section><aside class="b col"><div class="card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.tipo==='G'&&a.porK==='CEC')}</div><div class="card pad col"><h2>Avisos recentes</h2>${S.avisos.filter(a=>a.para==='CEC').slice(0,5).map(a=>`<div class="sm"><b>${a.em}</b> · ${esc(a.t)}</div>`).join('')||'<span class="mut sm">Nenhum aviso.</span>'}</div></aside></div>`;
@@ -713,7 +716,7 @@ V.CEC.analises=()=>{
  <section class="card pad col"><h2>Buscar item (agir por conta própria)</h2><form class="row" data-f="busca" style="flex-wrap:nowrap"><input id="busca" class="inp grow" value="${esc(U.filtro.busca||'')}" placeholder="Nome do interno ou nº do documento" aria-label="Buscar"><button class="btn" type="submit">Buscar</button></form>${busca.map(i=>`<div class="notice" style="--c:#22D3EE"><span class="grow"><b>${esc(i.interno||i.qtd+' internos')}</b> · ${BN[i.base]} · ${esc(docNum(doc(i.doc)))} · ${i.hora} ${stTag(i.status)}</span><button class="btn sm" data-a="tratar" data-x="${i.id}">Abrir ações</button></div>`).join('')}</section>`;
 };
 V.CEC.criar=()=>S.pl.CEC.st!=='ativo'?'<div class="warn">Receba o plantão do CECOPEN para criar documentos.</div>':criarWizard();
-V.CEC.mapa=()=>`<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><div class="row"><h2 class="grow">Alertas ativos</h2><button class="btn sm p" data-a="alertaGeral">Alerta Geral</button></div>${alertList(a=>a.tipo==='G'&&a.porK==='CEC')}<span class="sm mut">Vermelho e Amarelo são encerrados pela VTR ou pela Base. Alerta Geral dura 24 h e quem gerou pode desativar.</span></div></div>`;
+V.CEC.mapa=()=>`<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><div class="row"><h2 class="grow">Alertas ativos</h2><button class="agb" data-a="alertaGeral">${SIRENE}Alerta Geral</button></div>${alertList(a=>a.tipo==='G'&&a.porK==='CEC')}<span class="sm mut">Vermelho e Amarelo são encerrados pela VTR ou pela Base. Alerta Geral dura 24 h e quem gerou pode desativar.</span></div></div>`;
 V.CEC.chat=()=>chatView('CEC',[...BASES.map(b=>[b[0],'Base '+b[1],'icBASE']),...VTRS.map(v=>['VTR:'+v.id,'VTR '+v.id+' · '+v.base,'icVTR'])]);
 
 /* ---------- SUPERVISÃO ---------- */
