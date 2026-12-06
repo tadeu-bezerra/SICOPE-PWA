@@ -249,6 +249,22 @@ body:has(.vbar) .chatwin{bottom:var(--vbh)}
 .brand b{font-size:40px}
 }
 @media (prefers-reduced-motion:reduce){.pin.pulse i,.lid.segurando .prog{animation:none}}
+
+/* botões de ligar (modelo do PO) */
+.call{--c1:#2F7A34;--c2:#123D17;--c3:#4CB050;position:relative;display:block;width:100%;border:0;padding:2px;cursor:pointer;background:linear-gradient(180deg,#9AA3AD,#4A525B 45%,#2A3038 55%,#8A939D);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);transition:filter .15s}
+.call:hover{filter:brightness(1.12)}.call:active{filter:brightness(.95)}
+.call>span{position:relative;display:flex;align-items:center;gap:14px;height:56px;padding:0 10px 0 22px;clip-path:inherit;background:linear-gradient(180deg,var(--c1),var(--c2));overflow:hidden;color:#fff}
+.call>span::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px)}
+.call>span::after{content:"";position:absolute;right:86px;bottom:-6px;width:70px;height:34px;background:repeating-linear-gradient(-60deg,var(--c3) 0 5px,transparent 5px 11px);opacity:.75;transform:skewX(-30deg)}
+.call .ci{width:34px;height:34px;flex:none;position:relative;z-index:1;display:grid;place-items:center}.call .ci svg{width:32px;height:32px}
+.call .sep{width:2px;height:28px;background:rgba(255,255,255,.55);flex:none;position:relative;z-index:1}
+.call.r .sep{background:#F5B700}
+.call .lb{flex:1;text-align:left;font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase;position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.call .ph{position:relative;z-index:1;width:72px;height:42px;flex:none;display:grid;place-items:center;background:linear-gradient(180deg,#151A20,#07090C);border:1.5px solid rgba(255,255,255,.18);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.call .ph svg{width:24px;height:24px}
+.call.b{--c1:#1F5AA8;--c2:#0B2752;--c3:#3B82F6}.call.r{--c1:#B3261E;--c2:#4F0B08;--c3:#EF4444}.call.n{--c1:#475467;--c2:#1D2939;--c3:#98A2B3}
+.calls{display:flex;flex-direction:column;gap:8px}
+.calls.sm .call>span{height:44px;gap:10px;padding-left:16px}.calls.sm .call .lb{font-size:14px}.calls.sm .call .ci,.calls.sm .call .ci svg{width:24px;height:24px}.calls.sm .call .ph{width:54px;height:32px}.calls.sm .call .ph svg{width:18px;height:18px}.calls.sm .call>span::after{right:64px;width:50px;height:26px}.calls.sm .call .sep{height:22px}
 </style>
 
 </head>
@@ -658,7 +674,15 @@ V.VTR.inicio=()=>{
  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"><button class="btn big" data-a="incluir">Solicitar Inclusão</button><button class="btn big" data-a="tela" data-x="mensagem">Mensagem</button></div></section>
  <aside class="b card pad col"><h3>Ligações do tablet</h3>${ligar()}<span class="sm mut">Números funcionais do CECOPEN e da Base ainda a informar (dúvida 113).</span></aside></div>`;
 };
-function ligar(){return `<div class="col" style="gap:6px"><button class="btn g" data-a="ligar" data-x="CECOPEN">${svg('phone',18)} Ligar CECOPEN</button><button class="btn b" data-a="ligar" data-x="Base Niterói">${svg('phone',18)} Ligar Base</button><button class="btn r" data-a="ligar" data-x="SAMU 192">${svg('phone',18)} SAMU 192</button></div>`}
+
+const CALLIC={
+grupo:'<svg viewBox="0 0 32 32" fill="#fff"><circle cx="16" cy="10" r="4.6"/><path d="M8 25c0-5 3.6-8 8-8s8 3 8 8z"/><circle cx="7" cy="12" r="3.4"/><path d="M1 24c0-4 2.6-6.4 6-6.4 1.2 0 2.3.3 3.2.9C8.3 20 7.3 22 7.1 24z"/><circle cx="25" cy="12" r="3.4"/><path d="M31 24c0-4-2.6-6.4-6-6.4-1.2 0-2.3.3-3.2.9 1.9 1.5 2.9 3.5 3.1 5.5z"/></svg>',
+torre:'<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="9" r="2" fill="#fff"/><path d="M11.5 4.5a6.5 6.5 0 0 0 0 9M20.5 4.5a6.5 6.5 0 0 1 0 9M8 1.5a11 11 0 0 0 0 15M24 1.5a11 11 0 0 1 0 15"/><path d="M16 11l-6 19M16 11l6 19M12.3 22h7.4M11 26.5h10M13.5 17.5h5"/></svg>',
+samu:'<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2h6v8.8l7.6-4.4 3 5.2-7.6 4.4 7.6 4.4-3 5.2-7.6-4.4V30h-6v-8.8l-7.6 4.4-3-5.2 7.6-4.4-7.6-4.4 3-5.2 7.6 4.4z"/><path d="M16 8v20"/><path d="M18 11c-3 0-3 3 0 3.3s2.6 3.2-.4 3.2-2.4 3 .6 3"/></svg>',
+tel:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'};
+const callBtn=(cls,ic,label,x)=>`<button class="call ${cls}" data-a="ligar" data-x="${x}"><span><span class="ci">${CALLIC[ic]}</span><span class="sep"></span><span class="lb">${label}</span><span class="ph">${CALLIC.tel}</span></span></button>`;
+const callsHTML=sm=>`<div class="calls${sm?' sm':''}">${callBtn('g','grupo','Ligar CECOPEN','CECOPEN')}${callBtn('b','torre','Ligar Base','Base Niterói')}${callBtn('r','samu','SAMU 192','SAMU 192')}</div>`;
+function ligar(){return callsHTML(false)}
 V.VTR.missao=()=>{
  const g=vtrGuard();if(g)return g;
  const st=S.vtr[U.vtr];const its=vtrItens(U.vtr);
@@ -681,7 +705,7 @@ V.VTR.missao=()=>{
  <button class="btn sm" style="border-color:#F5B700;color:#F5B700" data-a="vtrPedir" data-x="verificacao" ${sel.length?'':'disabled'}>Solicitar verificação à Base</button>
  <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" data-a="vtrPedir" data-x="vtrCorrecao" ${sel.length?'':'disabled'}>Pedir correção</button><button class="btn sm" data-a="vtrPedir" data-x="vtrCancel" ${sel.length?'':'disabled'}>Pedir cancelamento</button></div>
  <button class="btn y big" data-a="encEtapa" ${podeEtapa?'':'disabled'}>ENCERRAR ETAPA</button>${podeEtapa?'':'<span class="sm mut">Libera quando todos os itens recolhidos por esta VTR estiverem Realizados.</span>'}
- <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px"><button class="btn sm g" data-a="ligar" data-x="CECOPEN">CECOPEN</button><button class="btn sm b" data-a="ligar" data-x="Base Niterói">Base</button><button class="btn sm r" data-a="ligar" data-x="SAMU 192">SAMU 192</button></div></aside></div>`;
+ ${callsHTML(true)}</aside></div>`;
 };
 V.VTR.mensagem=()=>{const g=vtrGuard();if(g)return g;return chatView('VTR:'+U.vtr,[['NIT','Base Niterói','icBASE'],['CEC','CECOPEN','icCEC']])};
 V.VTR.alertas=()=>{const g=vtrGuard();if(g)return g;return `<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.vtr===U.vtr)}<span class="sm mut">A VTR encerra o próprio alerta, inclusive o criado pela Base. Vermelho exige justificativa; Amarelo avisa o CECOPEN.</span></div></div>`};
