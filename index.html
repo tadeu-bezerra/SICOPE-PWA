@@ -258,6 +258,8 @@ body:has(.vbar) .chatwin{bottom:var(--vbh)}
 .call .ph{flex:none;display:grid;place-items:center}.call .ph svg{width:22px;height:22px;opacity:.8}
 .call.b{--c1:#46607F}.call.r{--c1:#7F4A47}.call.n{--c1:#475467}
 .calls{display:flex;flex-direction:column;gap:8px}
+.calls.row1{flex-direction:row;justify-content:center;gap:10px;margin:0 0 12px}.calls.row1 .call{width:auto;flex:0 1 240px;min-width:0;height:48px;font-size:15px;gap:10px;padding:0 14px}.calls.row1 .call .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calls.row1 .call .ci,.calls.row1 .call .ci svg{width:24px;height:24px}
+@media(max-width:620px){.calls.row1{gap:6px}.calls.row1 .call{flex:1 1 0;height:44px;padding:0 8px;gap:6px;font-size:12px;justify-content:center}.calls.row1 .call .lb{flex:0 1 auto}.calls.row1 .call .ph{display:none}.calls.row1 .lw{display:none}.calls.row1 .call .ci,.calls.row1 .call .ci svg{width:18px;height:18px}}
 .calls.sm .call{height:44px;font-size:14px;gap:10px;padding:0 12px;border-radius:10px}.calls.sm .call .ci,.calls.sm .call .ci svg{width:22px;height:22px}.calls.sm .call .ph svg{width:18px;height:18px}
 </style>
 
@@ -663,10 +665,9 @@ function vtrGuard(){if(S.vtr[U.vtr].pl!=='ativo')return `<div class="warn">Receb
 V.VTR.inicio=()=>{
  const g=vtrGuard();if(g)return g;
  const its=vtrItens(U.vtr);const novos=its.filter(i=>i.status==='Designado');const c=contagem(its);
- return `<div class="two"><section class="a col">${novos.length?`<div class="card pad row" style="border:2px solid #F5B700"><span class="col grow" style="gap:2px"><span class="eyebrow" style="color:#F5B700">NOVA MISSÃO DESIGNADA PELA BASE</span><b style="font-size:24px">${novos.length} ${novos.length===1?'item':'itens'} para receber</b></span><button class="btn y big" data-a="tela" data-x="missao">Ver missão</button></div>`:`<div class="card pad"><b style="font-size:20px">${its.length?'Missão em andamento':'Sem missão no momento'}</b><p class="mut" style="margin:4px 0 0">${its.length?'Acompanhe os itens na tela Missão.':'A VTR abre sem missão. Aguarde a designação da Base.'}</p></div>`}
+ return `<div><section class="col">${novos.length?`<div class="card pad row" style="border:2px solid #F5B700"><span class="col grow" style="gap:2px"><span class="eyebrow" style="color:#F5B700">NOVA MISSÃO DESIGNADA PELA BASE</span><b style="font-size:24px">${novos.length} ${novos.length===1?'item':'itens'} para receber</b></span><button class="btn y big" data-a="tela" data-x="missao">Ver missão</button></div>`:`<div class="card pad"><b style="font-size:20px">${its.length?'Missão em andamento':'Sem missão no momento'}</b><p class="mut" style="margin:4px 0 0">${its.length?'Acompanhe os itens na tela Missão.':'A VTR abre sem missão. Aguarde a designação da Base.'}</p></div>`}
  <div class="grid g4">${['Designação Recebida','Em Andamento','Realizado','Encerrado'].map(s=>statGo(ST[s][0],c[s]||0,s,'missao',s)).join('')}</div>
- <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"><button class="btn big" data-a="incluir">Solicitar Inclusão</button><button class="btn big" data-a="tela" data-x="mensagem">Mensagem</button></div></section>
- <aside class="b card pad col"><h3>Ligações do tablet</h3>${ligar()}<span class="sm mut">Números funcionais do CECOPEN e da Base ainda a informar (dúvida 113).</span></aside></div>`;
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"><button class="btn big" data-a="incluir">Solicitar Inclusão</button><button class="btn big" data-a="tela" data-x="mensagem">Mensagem</button></div></section></div>`;
 };
 
 const CALLIC={
@@ -675,7 +676,7 @@ torre:'<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" strok
 samu:'<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2h6v8.8l7.6-4.4 3 5.2-7.6 4.4 7.6 4.4-3 5.2-7.6-4.4V30h-6v-8.8l-7.6 4.4-3-5.2 7.6-4.4-7.6-4.4 3-5.2 7.6 4.4z"/><path d="M16 8v20"/><path d="M18 11c-3 0-3 3 0 3.3s2.6 3.2-.4 3.2-2.4 3 .6 3"/></svg>',
 tel:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'};
 const callBtn=(cls,ic,label,x)=>`<button class="call ${cls}" data-a="ligar" data-x="${x}"><span class="ci">${CALLIC[ic]}</span><span class="lb">${label}</span><span class="ph">${CALLIC.tel}</span></button>`;
-const callsHTML=sm=>`<div class="calls${sm?' sm':''}">${callBtn('g','grupo','Ligar CECOPEN','CECOPEN')}${callBtn('b','torre','Ligar Base','Base Niterói')}${callBtn('r','samu','SAMU 192','SAMU 192')}</div>`;
+const callsHTML=sm=>`<div class="calls${sm==='row'?' row1':sm?' sm':''}">${callBtn('g','grupo','<span class="lw">Ligar </span>CECOPEN','CECOPEN')}${callBtn('b','torre','<span class="lw">Ligar </span>Base','Base Niterói')}${callBtn('r','samu','SAMU 192','SAMU 192')}</div>`;
 function ligar(){return callsHTML(false)}
 V.VTR.missao=()=>{
  const g=vtrGuard();if(g)return g;
@@ -698,10 +699,9 @@ V.VTR.missao=()=>{
  <button class="btn" style="background:#B54708;border-color:#B54708;color:#fff" data-a="vtrNR" ${can('Designação Recebida','Em Andamento')?'':'disabled'}>Apontar Não Realizado</button></div>
  <button class="btn sm" style="border-color:#F5B700;color:#F5B700" data-a="vtrPedir" data-x="verificacao" ${sel.length?'':'disabled'}>Solicitar verificação à Base</button>
  <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" data-a="vtrPedir" data-x="vtrCorrecao" ${sel.length?'':'disabled'}>Pedir correção</button><button class="btn sm" data-a="vtrPedir" data-x="vtrCancel" ${sel.length?'':'disabled'}>Pedir cancelamento</button></div>
- <button class="btn y big" data-a="encEtapa" ${podeEtapa?'':'disabled'}>ENCERRAR ETAPA</button>${podeEtapa?'':'<span class="sm mut">Libera quando todos os itens recolhidos por esta VTR estiverem Realizados.</span>'}
- ${callsHTML(true)}</aside></div>`;
+ <button class="btn y big" data-a="encEtapa" ${podeEtapa?'':'disabled'}>ENCERRAR ETAPA</button>${podeEtapa?'':'<span class="sm mut">Libera quando todos os itens recolhidos por esta VTR estiverem Realizados.</span>'}</aside></div>`;
 };
-V.VTR.mensagem=()=>{const g=vtrGuard();if(g)return g;return chatView('VTR:'+U.vtr,[['NIT','Base Niterói','icBASE'],['CEC','CECOPEN','icCEC']])};
+V.VTR.mensagem=()=>{const g=vtrGuard();if(g)return g;return callsHTML('row')+chatView('VTR:'+U.vtr,[['NIT','Base Niterói','icBASE'],['CEC','CECOPEN','icCEC']])};
 V.VTR.alertas=()=>{const g=vtrGuard();if(g)return g;return `<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.vtr===U.vtr)}<span class="sm mut">A VTR encerra o próprio alerta, inclusive o criado pela Base. Vermelho exige justificativa; Amarelo avisa o CECOPEN.</span></div></div>`};
 const OPER={nome:'Policial Exemplo 12',mat:'0000-12'};
 setInterval(()=>{const e=document.getElementById('vbClock');if(e)e.textContent=hhmm()},1000);
