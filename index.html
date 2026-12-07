@@ -260,6 +260,18 @@ body:has(.vbar) .chatwin{bottom:var(--vbh)}
 .calls{display:flex;flex-direction:column;gap:8px}
 .calls.row1{flex-direction:row;justify-content:center;gap:10px;margin:0 0 12px}.calls.row1 .call{width:auto;flex:0 1 240px;min-width:0;height:48px;font-size:15px;gap:10px;padding:0 14px}.calls.row1 .call .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calls.row1 .call .ci,.calls.row1 .call .ci svg{width:24px;height:24px}
 @media(max-width:620px){.calls.row1{gap:6px}.calls.row1 .call{flex:1 1 0;height:44px;padding:0 8px;gap:6px;font-size:12px;justify-content:center}.calls.row1 .call .lb{flex:0 1 auto}.calls.row1 .call .ph{display:none}.calls.row1 .lw{display:none}.calls.row1 .call .ci,.calls.row1 .call .ci svg{width:18px;height:18px}}
+.ctabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
+.ctabs button{height:56px;border:0;border-radius:12px;background:transparent;color:var(--mut);font:800 18px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
+.ctabs button svg{width:24px;height:24px;flex-shrink:0}
+.ctabs button[aria-pressed=true]{background:var(--act);color:var(--actk)}
+.claro .ctabs button[aria-pressed=true]{background:#0891B2;color:#fff}
+.ctabs .nb{min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:var(--act);color:var(--actk);font-size:13px;display:inline-grid;place-items:center}
+.ctabs button[aria-pressed=true] .nb{background:var(--actk);color:var(--act)}
+.lig{gap:12px}
+.calls.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.calls.big .call{width:100%;height:84px;font-size:18px;gap:12px;padding:0 18px}
+.calls.big .call .ci,.calls.big .call .ci svg{width:28px;height:28px}
+@media(max-width:620px){.ctabs button{height:50px;font-size:16px}.calls.big{grid-template-columns:1fr;gap:10px}.calls.big .call{height:64px;font-size:17px}}
 .calls.sm .call{height:44px;font-size:14px;gap:10px;padding:0 12px;border-radius:10px}.calls.sm .call .ci,.calls.sm .call .ci svg{width:22px;height:22px}.calls.sm .call .ph svg{width:18px;height:18px}
 /* ===== maturidade visual (06/12) ===== */
 /* 1. amarelo e vermelho só para alerta; ação e seleção em ciano */
@@ -682,6 +694,13 @@ function alertList(podeEncerrar){
   const pode=podeEncerrar(a);
   return `<div class="notice" style="--c:${cor}"><span class="col grow" style="gap:2px"><b>${nome} · ${a.tipo==='G'?esc(a.por):'VTR '+a.vtr+' · '+BN[a.base]} · ${a.em}</b><span class="sm mut">${esc(a.desc||'Emergência da equipe. Enviado sem preenchimento.')}${a.ocup?' · '+a.ocup:''}${a.por&&a.tipo!=='G'?' · emitido por '+esc(a.por):''}</span></span>${pode?`<button class="btn sm" data-a="encAlerta" data-x="${a.id}">${a.tipo==='V'?'Desativar (com justificativa)':a.tipo==='A'?'Encerrar (aviso ao CECOPEN)':'Desativar'}</button>`:''}</div>`}).join('');
 }
+function contatos(perf,eu,convs){
+ const t=(U.cTab||{})[perf]||'lig';
+ const n=S.msgs.filter(m=>m.c.split('|').includes(eu)&&m.de!==eu&&m.de!=='SYS'&&!(m.lido||[]).includes(eu)).length;
+ const tabs=`<div class="ctabs" role="tablist" aria-label="Contatos"><button role="tab" data-a="cTab" data-x="lig" aria-pressed="${t==='lig'}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Ligação</button><button role="tab" data-a="cTab" data-x="msg" aria-pressed="${t==='msg'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensagens${n?`<span class="nb">${n}</span>`:''}</button></div>`;
+ if(t==='lig')return tabs+`<div class="card pad col lig"><h2>Ligação</h2><span class="sm mut">Toque para ligar. A ligação sai pelo telefone do aparelho.</span>${callsHTML('big',perf)}</div>`;
+ return tabs+chatView(eu,convs);
+}
 function chatView(eu,convs){
  const cur=U.conv[eu]&&convs.find(c=>c[0]===U.conv[eu])?U.conv[eu]:convs[0][0];
  const key=[eu,cur].sort().join('|');
@@ -853,7 +872,7 @@ V.BASE.documentos=()=>{
 };
 V.BASE.criar=()=>S.pl.NIT.st!=='ativo'?'<div class="warn">Receba o plantão para criar documentos.</div>':criarWizard();
 V.BASE.mapa=()=>{const f=U.filtro.mapa||'todas';return `<div class="row"><div class="tabs grow">${[['todas','Todas as Bases'],['NIT','Só Niterói'],['alerta','Em alerta']].map(t=>`<button class="tab" data-a="filtro" data-k="mapa" data-x="${t[0]}" aria-pressed="${f===t[0]}">${t[1]}</button>`).join('')}</div><button class="btn r" data-a="baseAlerta">Criar alerta por uma VTR</button></div><div class="two"><div class="a">${mapa(f==='todas'?null:f)}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.base==='NIT'&&a.tipo!=='G')}${saiba('A Base encerra alertas das suas VTRs. Vermelho: com justificativa. Amarelo: sem justificativa, com aviso ao CECOPEN. VTR fora de operação não aparece no mapa.')}</div></div>`};
-V.BASE.chat=()=>callsHTML('row','BASE')+chatView('NIT',[['CEC','CECOPEN','icCEC'],...VTRS.filter(v=>v.base==='NIT').map(v=>['VTR:'+v.id,'VTR '+v.id,'icVTR']),...BASES.filter(b=>b[0]!=='NIT').map(b=>[b[0],'Base '+b[1],'icBASE'])]);
+V.BASE.chat=()=>contatos('BASE','NIT',[['CEC','CECOPEN','icCEC'],...VTRS.filter(v=>v.base==='NIT').map(v=>['VTR:'+v.id,'VTR '+v.id,'icVTR']),...BASES.filter(b=>b[0]!=='NIT').map(b=>[b[0],'Base '+b[1],'icBASE'])]);
 
 /* ---------- VTR ---------- */
 V.VTR.plantao=()=>{
@@ -881,7 +900,7 @@ const CALLSET={
  VTR:[['g','grupo','LWCECOPEN','CECOPEN'],['b','torre','LWBase','Base Niterói'],['r','samu','SAMU 192','SAMU 192']],
  BASE:[['g','grupo','LWCECOPEN','CECOPEN'],['n','vtr','LWVTR','?VTR'],['r','samu','SAMU 192','SAMU 192']],
  CEC:[['b','torre','LWBase','?BASE'],['n','vtr','LWVTR','?VTR']]};
-const callsHTML=(sm,perf)=>`<div class="calls${sm==='row'?' row1':sm?' sm':''}">${(CALLSET[perf||'VTR']).map(c=>callBtn(c[0],c[1],c[2].replace('LW','<span class="lw">Ligar </span>'),c[3])).join('')}</div>`;
+const callsHTML=(sm,perf)=>`<div class="calls${sm==='row'?' row1':sm==='big'?' big':sm?' sm':''}">${(CALLSET[perf||'VTR']).map(c=>callBtn(c[0],c[1],c[2].replace('LW','<span class="lw">Ligar </span>'),c[3])).join('')}</div>`;
 function ligar(){return callsHTML(false)}
 V.VTR.missao=()=>{
  const g=vtrGuard();if(g)return g;
@@ -906,7 +925,7 @@ V.VTR.missao=()=>{
  <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" data-a="vtrPedir" data-x="vtrCorrecao" ${sel.length?'':'disabled'}>Pedir correção</button><button class="btn sm" data-a="vtrPedir" data-x="vtrCancel" ${sel.length?'':'disabled'}>Pedir cancelamento</button></div>
  <button class="btn y big" data-a="encEtapa" ${podeEtapa?'':'disabled'}>ENCERRAR ETAPA</button>${podeEtapa?'':'<span class="sm mut">Libera quando todos os itens recolhidos por esta VTR estiverem Realizados.</span>'}</aside></div>`;
 };
-V.VTR.mensagem=()=>{const g=vtrGuard();if(g)return g;return callsHTML('row','VTR')+chatView('VTR:'+U.vtr,[['NIT','Base Niterói','icBASE'],['CEC','CECOPEN','icCEC']])};
+V.VTR.mensagem=()=>{const g=vtrGuard();if(g)return g;return contatos('VTR','VTR:'+U.vtr,[['NIT','Base Niterói','icBASE'],['CEC','CECOPEN','icCEC']])};
 V.VTR.alertas=()=>{const g=vtrGuard();if(g)return g;return `<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><h2>Alertas ativos</h2>${alertList(a=>a.vtr===U.vtr)}<span class="sm mut">A VTR encerra o próprio alerta, inclusive o criado pela Base. Vermelho exige justificativa; Amarelo avisa o CECOPEN.</span></div></div>`};
 const OPER={nome:'Policial Exemplo 12',mat:'0000-12'};
 setInterval(()=>{const e=document.getElementById('vbClock');if(e)e.textContent=hhmm()},1000);
@@ -944,7 +963,7 @@ V.CEC.analises=()=>{
 };
 V.CEC.criar=()=>S.pl.CEC.st!=='ativo'?'<div class="warn">Receba o plantão do CECOPEN para criar documentos.</div>':criarWizard();
 V.CEC.mapa=()=>`<div class="two"><div class="a">${mapa()}</div><div class="b card pad col"><div class="row"><h2 class="grow">Alertas ativos</h2><button class="agb" data-a="alertaGeral">${SIRENE}Alerta Geral</button></div>${alertList(a=>a.tipo==='G'&&a.porK==='CEC')}<span class="sm mut">Vermelho e Amarelo são encerrados pela VTR ou pela Base. Alerta Geral dura 24 h e quem gerou pode desativar.</span></div></div>`;
-V.CEC.chat=()=>callsHTML('row','CEC')+chatView('CEC',[...BASES.map(b=>[b[0],'Base '+b[1],'icBASE']),...VTRS.map(v=>['VTR:'+v.id,'VTR '+v.id+' · '+v.base,'icVTR'])]);
+V.CEC.chat=()=>contatos('CEC','CEC',[...BASES.map(b=>[b[0],'Base '+b[1],'icBASE']),...VTRS.map(v=>['VTR:'+v.id,'VTR '+v.id+' · '+v.base,'icVTR'])]);
 
 /* ---------- SUPERVISÃO ---------- */
 V.SUP.painel=()=>{
@@ -1123,7 +1142,7 @@ A.cecAcao=x=>{const m=U.modal,i=item(m.id),p=m.p?S.pedidos.find(q=>q.id===m.p):n
  if(p){p.st='resolvido';p.resp=j}
  U.modal=null;toast({analise:'Item Em Análise. Base informada.',voltar:'Item voltou ao status anterior.',troca:'Base trocada.',cancelar:'Item cancelado. Base e VTR confirmam.',negar:'Pedido respondido.'}[x])};
 A.conv=x=>{U.conv[{BASE:'NIT',VTR:'VTR:'+U.vtr,CEC:'CEC'}[P()]]=x;U.chatAberto=true};
-A.chatVoltar=()=>{U.chatAberto=false};
+A.chatVoltar=()=>{U.chatAberto=false}; A.cTab=x=>{U.cTab=U.cTab||{};U.cTab[P()]=x;U.chatAberto=false};
 
 function designarItens(its,v){its.forEach(i=>{const ant=i.vtr&&i.vtr!==v?i.vtr:null;i.vtr=v;setSt(i,'Designado','',ant?{de:'Troca de VTR (antes: VTR '+ant+')'}:{});if(ant)aviso('VTR:'+ant,(i.interno||quemItem(i))+' foi trocado para a VTR '+v+'.')});aviso('VTR:'+v,its.length+' '+pl(its.length,'item designado','itens designados')+' pela Base.');U.sel=[];toast(its.length+' '+pl(its.length,'item designado','itens designados')+' à VTR '+v+'.')}
 /* Confirmação dos modais */
