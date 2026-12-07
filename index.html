@@ -402,6 +402,38 @@ body:has(.vbar) .toast{bottom:calc(var(--vbh) + 76px)}
 .vbar.hud2 .hb:has(.lid.aberta) .led{opacity:1;transition:opacity .25s ease .35s}
 </style>
 
+<style id="ajustes-acabamento">
+/* Ajustes de acabamento aprovados pelo PO em 07/12/2026 (não altera layout) */
+/* 1) mais espaço */
+main{gap:22px!important;padding-top:24px!important}
+main .grid{gap:16px!important}
+main .row{gap:12px 14px}
+/* 2) sombras suaves no lugar de bordas brilhantes */
+:root{--line:rgba(148,170,200,.13);--line2:#33445A}
+.lst{gap:8px!important}
+.card,.dlg{border-color:rgba(148,170,200,.10)!important;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 30px -14px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.18)!important}
+.stat{border-color:rgba(148,170,200,.10)!important;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)!important}
+.acts,.irec{border-color:rgba(148,170,200,.14)!important}
+.hero{box-shadow:0 18px 40px -16px rgba(0,0,0,.6)!important}
+.claro .card,.claro .stat{border-color:rgba(15,40,70,.08)!important;box-shadow:0 10px 26px -14px rgba(30,60,100,.35),0 1px 3px rgba(30,60,100,.08)!important}
+/* 3) menos neon */
+.rail .logo img{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.4)!important}
+.hero .pic img{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 16px 36px rgba(0,0,0,.45)!important}
+.lcard{border:1px solid rgba(148,170,200,.22)!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)!important}
+.hero .mini{border-color:rgba(148,170,200,.16)!important}
+.fab{box-shadow:0 8px 20px rgba(0,0,0,.4)!important}
+/* 4) ciano só nas ações e no item ativo */
+.hd .eyebrow,.lcard .eyebrow{color:#9FB2CC!important}
+.dhead,.dtd,.it .hr .dtc{color:#9FB2CC!important}
+.sec{color:#8FA3BD!important}
+.cor-camuflagem .sec{color:#B8AF8A!important}
+.claro .hd .eyebrow,.claro .dhead,.claro .dtd,.claro .it .hr .dtc,.claro .sec{color:#5B6B82!important}
+/* marcas de alerta continuam como estão */
+.bcard{border-left:6px solid var(--line2)!important}
+.bcard.ala{border-left-color:#F5B700!important}
+.bcard.alv{border-left-color:#D92D20!important}
+.notice{border-left:6px solid var(--c,#53B1FD)!important}
+</style>
 </head>
 <body>
 <div id="app"></div>
