@@ -434,6 +434,25 @@ main .row{gap:12px 14px}
 .bcard.alv{border-left-color:#D92D20!important}
 .notice{border-left:6px solid var(--c,#53B1FD)!important}
 </style>
+<style id="tema-vidro">
+/* Tema Glassmorphism Dark (.cor-vidro) */
+.cor-vidro{--bg:#050B17;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.045);--rail:rgba(8,18,36,.42);--hd:rgba(8,18,36,.30);--soft:rgba(255,255,255,.08);--field:rgba(2,8,20,.55);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.18)}
+.cor-vidro.wall{background:radial-gradient(42% 52% at 8% 4%,rgba(56,189,248,.36),transparent 70%),radial-gradient(36% 44% at 96% 8%,rgba(30,64,175,.55),transparent 72%),radial-gradient(46% 50% at 78% 100%,rgba(13,148,136,.30),transparent 70%),radial-gradient(38% 40% at 24% 100%,rgba(30,58,138,.5),transparent 72%),linear-gradient(160deg,#071225,#040A16)!important;background-attachment:fixed!important;background-size:auto!important}
+.cor-vidro .rail{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03))!important;backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border-right:1px solid rgba(255,255,255,.14)!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.05)}
+.cor-vidro .hd{background:rgba(255,255,255,.035)!important;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.12)!important}
+.cor-vidro .card{background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.028)) padding-box,linear-gradient(140deg,rgba(255,255,255,.40),rgba(255,255,255,.07) 38%,rgba(255,255,255,.03) 62%,rgba(103,232,249,.26)) border-box!important;border:1px solid transparent!important;backdrop-filter:blur(26px) saturate(140%)!important;-webkit-backdrop-filter:blur(26px) saturate(140%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -22px rgba(0,0,0,.65)!important}
+.cor-vidro .stat{background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.025))!important;border:1px solid rgba(255,255,255,.13)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 28px -18px rgba(0,0,0,.6)!important}
+.cor-vidro .it,.cor-vidro .ir{background:rgba(255,255,255,.055)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 22px -16px rgba(0,0,0,.6)}
+.cor-vidro .tile,.cor-vidro .ib,.cor-vidro .tab:not([aria-pressed=true]),.cor-vidro .btn:not(.y):not(.c):not(.r):not(.b):not(.g):not(.p):not(.n):not(.ya):not(:disabled){background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.cor-vidro .dlg{background:linear-gradient(155deg,rgba(22,36,60,.82),rgba(8,16,32,.86))!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(30px) saturate(150%)!important;-webkit-backdrop-filter:blur(30px) saturate(150%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 30px 70px -20px rgba(0,0,0,.7)!important}
+.cor-vidro .nav[aria-current=page]{background:linear-gradient(180deg,#A5F3FC,#22D3EE)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 18px -8px rgba(34,211,238,.6)}
+.cor-vidro .btn.y:not(:disabled),.cor-vidro .btn.c:not(:disabled){background:linear-gradient(180deg,#A5F3FC,#67E8F9 45%,#22D3EE)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 12px 24px -12px rgba(34,211,238,.7)!important}
+/* alertas e marcas de alerta continuam sólidos */
+.cor-vidro .bcard{border-left:6px solid rgba(255,255,255,.18)!important}
+.cor-vidro .bcard.ala{border-left-color:#F5B700!important}
+.cor-vidro .bcard.alv{border-left-color:#D92D20!important}
+.cor-vidro .notice{border-left:6px solid var(--c,#53B1FD)!important}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -619,7 +638,7 @@ function vShell(){
  let body='';
  try{body=(V[p][tela]||(()=>'<p>Tela em construção.</p>'))()}catch(e){body=`<div class="warn">Erro ao montar a tela: ${esc(e.message)}</div>`;console.error(e)}
  const lid=p==='VTR'&&tela!=='plantao'?vLid():'';
- const cor=(S.cor||{})[p]||'neon';
+ let cor=(S.cor||{})[p]||'neon';if(cor==='petroleo')cor='neon';
  return `<div class="wall${claro?' claro':(cor!=='neon'?' cor-'+cor:'')}"><div class="shell${p==='VTR'?' isvtr':''}">
  <nav class="rail" aria-label="${pf.nome}"><button class="logo" data-a="sair" aria-label="Voltar à entrada do SICOPE"><img src="${IMG['ic'+p]}" alt=""></button>${nav}<button class="nav mo" data-a="mais" ${maisSel?'aria-current="page"':''}>${svg('grid')}Mais</button><span class="sp" style="flex-grow:1"></span>
  <button class="nav mh" data-a="corMenu">${svg('drop')}Temas</button><button class="nav mh" data-a="roteiro" ${U.roteiro?'aria-current="page"':''}>${svg('rote')}Roteiro</button><button class="nav mh" data-a="sair">${svg('out')}Sair</button></nav>
@@ -1008,7 +1027,7 @@ A.reset=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=seed();U.perfil=null;U
 A.abrir=(x,e)=>{const k=e&&e.dataset.k;A.tela(x);if(!k)return;if(k.startsWith('pd:'))U.filtro.pd=k.slice(3);else U.fSt=k};
 A.limpaFSt=()=>{U.fSt=null};
 A.tela=(x)=>{U.mais=false;return A._tela(x)};A._tela=x=>{U.chatAberto=false;U.fSt=null;U.tela[P()]=x;U.sel=[];U.fRSD=null;if(x==='criar')U.criar=null;lidReset();if(P()==='SUP'&&x==='relatorios')U.supViu=true;window.scrollTo(0,0)};
-const CORES=[['neon','Azul neon (atual)','#050D1C','#0A1C36','Fundo de circuitos da prancheta.'],['marinho','Azul-marinho / azul profundo','#101C2C','#172638','Profissionalismo, estabilidade e organização.'],['grafite','Grafite / cinza-escuro','#202830','#29343D','Interface discreta, menos estímulo visual.'],['petroleo','Verde-petróleo','#153D3A','#20534C','Alternativa para navegação e indicadores.'],['camuflagem','Camuflagem noturna','#1C1C1E','#4E5A63','Estampa de fundo em preto, grafite, cinza-azulado e cáqui.']];
+const CORES=[['neon','Azul neon (atual)','#050D1C','#0A1C36','Fundo de circuitos da prancheta.'],['marinho','Azul-marinho / azul profundo','#101C2C','#172638','Profissionalismo, estabilidade e organização.'],['grafite','Grafite / cinza-escuro','#202830','#29343D','Interface discreta, menos estímulo visual.'],['camuflagem','Camuflagem noturna','#1C1C1E','#4E5A63','Estampa de fundo em preto, grafite, cinza-azulado e cáqui.'],['vidro','Glassmorph','#071225','#22D3EE','Painéis de vidro fosco sobre luzes em azul e ciano.']];
 A.corMenu=(x)=>{U.mais=false;return A._corMenu(x)};A._corMenu=()=>{U.modal={k:'cor'}};
 A.setCor=x=>{if(x==='claro'){S.tema[P()]='claro'}else{S.tema[P()]='escuro';S.cor=S.cor||{};S.cor[P()]=x}U.modal=null;toast('Tema salvo no perfil.')};
 A.tema=()=>{S.tema[P()]=S.tema[P()]==='claro'?'escuro':'claro'};
