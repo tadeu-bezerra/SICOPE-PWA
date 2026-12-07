@@ -465,6 +465,18 @@ main .row{gap:12px 14px}
 .cor-vidro .bcard.alv{border-left-color:#D92D20!important}
 .cor-vidro .notice{border-left:6px solid var(--c,#53B1FD)!important}
 </style>
+<style id="menu-rolagem">
+/* Celular (exceto VTR): menu de baixo com rolagem lateral, sem "Mais" */
+@media (max-width:760px){
+ .shell:not(.isvtr) .rail{justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:4px!important;padding:8px 8px max(8px,env(safe-area-inset-bottom,0px))!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .shell:not(.isvtr) .rail.fim{-webkit-mask-image:none;mask-image:none}
+ .shell:not(.isvtr) .rail::-webkit-scrollbar{display:none}
+ .shell:not(.isvtr) .rail .nav{flex:0 0 78px!important;scroll-snap-align:start;padding:8px 2px 6px!important}
+ .shell:not(.isvtr) .rail .nav.mh{display:flex!important}
+ .shell:not(.isvtr) .rail .nav.mo{display:none!important}
+ .shell:not(.isvtr) .rail .nav .badge{top:2px!important;right:10px!important}
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -601,9 +613,10 @@ function receberDoc(d){d.recebido=true;d.recebidoEm=hhmm();d.itens.map(item).for
 
 /* ===== Renderização ===== */
 const app=document.getElementById('app');
+function railScroll(prev){const r=app.querySelector('.shell:not(.isvtr) .rail');if(!r||r.scrollWidth<=r.clientWidth)return;if(prev!=null)r.scrollLeft=prev;const a=r.querySelector('.nav[aria-current=page]');if(a&&(a.offsetLeft<r.scrollLeft||a.offsetLeft+a.offsetWidth>r.scrollLeft+r.clientWidth))r.scrollLeft=a.offsetLeft-(r.clientWidth-a.offsetWidth)/2;const f=()=>r.classList.toggle('fim',r.scrollLeft+r.clientWidth>=r.scrollWidth-4);f();r.addEventListener('scroll',f,{passive:true})}
 function render(){
  save();
- let h='';
+ let h='';const _rl=(app.querySelector('.rail')||{}).scrollLeft;
  if(!U.perfil)h=vLogin();
  else h=vShell();
  if(U.modal)h+=vModal();
@@ -612,6 +625,7 @@ function render(){
  app.innerHTML=h;
  const w=app.querySelector('.wall');if(w&&!w.classList.contains('claro')&&!/cor-/.test(w.className))w.style.backgroundImage=`url(${IMG.bg})`;
  const ms=app.querySelector('.msgs');if(ms)ms.scrollTop=ms.scrollHeight;
+ railScroll(_rl);
 }
 let toastT;function toast(t){U.toast=t;clearTimeout(toastT);toastT=setTimeout(()=>{U.toast='';render()},4000)}
 function pl(n,a,b){return (+n===1?a:b)}
